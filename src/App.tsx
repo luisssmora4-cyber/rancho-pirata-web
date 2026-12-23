@@ -185,8 +185,8 @@ export default function App() {
           <GlobalFooter lang={lang} onNavigate={navigate} />
         )}
 
-        {/* Independent 4-Second Translucent Blur Modal (Vrinda Quote + Phone/Email) */}
-        <VrindaFourSecondModal lang={lang} />
+        {/* Independent 4-Second Translucent Blur Modal (fires 4s after scrolling into Page 1) */}
+        <VrindaFourSecondModal lang={lang} page={page} />
 
         {/* Pirata IA Sea-Drop Orb (positioned higher up!) */}
         <PirataAssistant page={page} lang={lang} onNavigate={navigate} />

@@ -9,18 +9,20 @@ import { buildWhatsAppUrl } from "@/lib/utils";
 
 interface VrindaFourSecondModalProps {
   lang: Lang;
+  page?: string;
 }
 
-// Fires once per page load (4s after arrival), never re-triggers while navigating tabs
+// Fires once per visit, 4 seconds AFTER scrolling down into Page 1 (never over hero/logo intro)
 let vrindaShownThisVisit = false;
 
 /**
- * Ventana independiente a los 4 segundos:
+ * Ventana independiente a los 4 segundos de lectura en Página 1:
+ * - Espera a que el cliente baje del video inicial y esté leyendo la información (scroll > 55% vh)
+ *   para iniciar el conteo de 4 s — así jamás choca con el video ni con el logo de portada.
  * - Cuadro puro con efecto blur transparente y opacidad suave (SIN imagen de playa y SIN logo arriba)
- * - Escritura rápida de la frase de Vrinda Hamal
- * - Pide teléfono y correo para recibir fechas y promociones
+ * - Escritura rápida de la frase de Vrinda Hamal + captura de teléfono y correo
  */
-export function VrindaFourSecondModal({ lang }: VrindaFourSecondModalProps) {
+export function VrindaFourSecondModal({ lang, page = "inicio" }: VrindaFourSecondModalProps) {
   const [open, setOpen] = useState(false);
   const [quoteDone, setQuoteDone] = useState(false);
   const [phone, setPhone] = useState("");
@@ -31,12 +33,32 @@ export function VrindaFourSecondModal({ lang }: VrindaFourSecondModalProps) {
 
   useEffect(() => {
     if (vrindaShownThisVisit) return;
-    const timer = setTimeout(() => {
-      vrindaShownThisVisit = true;
-      setOpen(true);
-    }, 4000);
-    return () => clearTimeout(timer);
-  }, []);
+    let timer: ReturnType<typeof setTimeout> | null = null;
+
+    const checkReadingPosition = () => {
+      if (vrindaShownThisVisit || timer) return;
+      const y = window.scrollY || 0;
+      const vh = window.innerHeight || 844;
+      // Only trigger once user has scrolled down from the hero video into Page 1 reading content
+      const isReadingPage1 = page === "inicio" && y >= vh * 0.55;
+      if (isReadingPage1) {
+        timer = setTimeout(() => {
+          if (!vrindaShownThisVisit) {
+            vrindaShownThisVisit = true;
+            setOpen(true);
+          }
+        }, 4000);
+      }
+    };
+
+    window.addEventListener("scroll", checkReadingPosition, { passive: true });
+    checkReadingPosition();
+
+    return () => {
+      window.removeEventListener("scroll", checkReadingPosition);
+      if (timer) clearTimeout(timer);
+    };
+  }, [page]);
 
   const quote = isEs
     ? "«Siempre nos encontramos a nosotros mismos en el mar»"

@@ -47,6 +47,7 @@ export function HomePage({
         caption="RANCHO PIRATA · SINCE 1997"
         showCenterLogo={true}
         showCaption={true}
+        enableScrollAudio={true}
         logoDocked={logoDocked}
       />
 

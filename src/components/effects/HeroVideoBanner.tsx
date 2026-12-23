@@ -1,5 +1,6 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { Volume2, VolumeX } from "lucide-react";
 import { LiquidGlassLogoReveal } from "./LiquidGlassLogoReveal";
 import { getBrushMaskStyle } from "@/lib/brushMask";
 
@@ -7,10 +8,12 @@ interface HeroVideoBannerProps {
   videoSrc: string;
   posterSrc: string;
   caption?: string;
-  /** ONLY true on HomePage (Inicio): shows centered liquid logo reveal */
+  /** ONLY true on HomePage (Inicio): shows centered logo opacity reveal */
   showCenterLogo?: boolean;
   /** ONLY true on HomePage (Inicio): shows the small edge phrase ("RANCHO PIRATA · SINCE 1997") */
   showCaption?: boolean;
+  /** ONLY true on HomePage (Inicio): plays real video audio and fades volume smoothly as user scrolls */
+  enableScrollAudio?: boolean;
   /** True when user has scrolled past the hero center so logo docks top-left */
   logoDocked: boolean;
   /** Soft continuous white mist BEHIND text (z-[1]) on MeridianMist pages — NEVER overlaps titles */
@@ -20,10 +23,10 @@ interface HeroVideoBannerProps {
 /**
  * Portada de Video Real 100% Pantalla (Móvil + Web PC):
  * - Arranca ocupando TODA la pantalla (100dvh) sin bordes blancos laterales jamás (w-full fijo)
- * - Al bajar el scroll, el encuadre hace un zoom-out suave + parallax mientras el borde orgánico
- *   Retina del PDF de Luis revela progresivamente lo de abajo SIN encoger el ancho
- * - El póster de precarga es SIEMPRE el primer frame exacto del mismo video (cero flash de otra foto)
- * - La animación del logo en el centro y la frase pequeña en el borde aparecen SOLO en la Portada de Inicio
+ * - Todos los videos tienen bucle continuo (loop) para jamás quedar congelados
+ * - En Portada principal reproduce el video completo con audio y atenúa el volumen gradualmente
+ *   al hacer scroll (nunca de golpe), respetando la política de autoplay móvil con reactivación
+ *   automática al primer toque y control discreto de sonido.
  */
 export function HeroVideoBanner({
   videoSrc,
@@ -31,10 +34,14 @@ export function HeroVideoBanner({
   caption = "RANCHO PIRATA · SINCE 1997",
   showCenterLogo = false,
   showCaption = false,
+  enableScrollAudio = false,
   logoDocked,
   bidirectionalMist = false,
 }: HeroVideoBannerProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const userMutedRef = useRef(false);
+  const [audioOn, setAudioOn] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -45,6 +52,100 @@ export function HeroVideoBanner({
   const videoScale = useTransform(scrollYProgress, [0, 1], [1.1, 1.0]);
   const videoParallaxY = useTransform(scrollYProgress, [0, 1], [0, 74]);
   const captionOpacity = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (!enableScrollAudio) {
+      video.muted = true;
+      video.volume = 0;
+      setAudioOn(false);
+      return;
+    }
+
+    const computeScrollVolume = () => {
+      const vh = window.innerHeight || 844;
+      const y = window.scrollY || 0;
+      // Smooth ease-out curve from 1.0 at top down to 0.0 as user scrolls past the hero
+      const t = Math.min(Math.max(y / (vh * 0.92), 0), 1);
+      return Math.pow(1 - t, 1.65);
+    };
+
+    const syncVolume = () => {
+      if (!video) return;
+      if (userMutedRef.current) {
+        video.muted = true;
+        return;
+      }
+      const vol = computeScrollVolume();
+      video.volume = Math.min(Math.max(vol, 0), 1);
+      if (vol <= 0.008 && !video.muted) {
+        video.volume = 0;
+      }
+    };
+
+    // Try unmuted autoplay first; if browser autoplay policy blocks sound, start muted and unlock on first tap
+    const tryPlayWithSound = async () => {
+      try {
+        video.muted = false;
+        video.volume = computeScrollVolume();
+        await video.play();
+        setAudioOn(true);
+      } catch {
+        video.muted = true;
+        setAudioOn(false);
+        try {
+          await video.play();
+        } catch {
+          // Wait for user interaction
+        }
+      }
+    };
+
+    void tryPlayWithSound();
+
+    const unlockOnInteraction = () => {
+      if (userMutedRef.current || !video) return;
+      const vol = computeScrollVolume();
+      if (vol <= 0.02) return;
+      video.muted = false;
+      video.volume = vol;
+      video
+        .play()
+        .then(() => setAudioOn(true))
+        .catch(() => {});
+    };
+
+    window.addEventListener("scroll", syncVolume, { passive: true });
+    window.addEventListener("pointerdown", unlockOnInteraction, { once: true, passive: true });
+    window.addEventListener("touchstart", unlockOnInteraction, { once: true, passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", syncVolume);
+      window.removeEventListener("pointerdown", unlockOnInteraction);
+      window.removeEventListener("touchstart", unlockOnInteraction);
+      video.muted = true;
+    };
+  }, [enableScrollAudio, videoSrc]);
+
+  const toggleAudio = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (audioOn) {
+      userMutedRef.current = true;
+      video.muted = true;
+      setAudioOn(false);
+    } else {
+      userMutedRef.current = false;
+      const vh = window.innerHeight || 844;
+      const t = Math.min(Math.max((window.scrollY || 0) / (vh * 0.92), 0), 1);
+      video.volume = Math.max(Math.pow(1 - t, 1.65), 0.15);
+      video.muted = false;
+      video.play().catch(() => {});
+      setAudioOn(true);
+    }
+  };
 
   return (
     <section
@@ -61,12 +162,13 @@ export function HeroVideoBanner({
           className="absolute -inset-y-8 inset-x-0 will-change-transform"
         >
           <video
+            ref={videoRef}
             key={videoSrc}
             src={videoSrc}
             poster={posterSrc}
             autoPlay
             loop
-            muted
+            muted={!enableScrollAudio}
             playsInline
             preload="auto"
             className="h-full w-full object-cover object-center"
@@ -83,18 +185,36 @@ export function HeroVideoBanner({
           }}
         />
 
-        {/* Centered Liquid Glass Logo Reveal — EXCLUSIVELY on Inicio (Portada)! */}
+        {/* Centered 5s Pure Opacity Logo Reveal — EXCLUSIVELY on Inicio (Portada)! */}
         {showCenterLogo && (
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 pb-10">
             <LiquidGlassLogoReveal visible={!logoDocked} />
           </div>
         )}
 
+        {/* Discreet Liquid-Glass Sound Control on Portada */}
+        {enableScrollAudio && (
+          <motion.button
+            type="button"
+            onClick={toggleAudio}
+            style={{ opacity: captionOpacity }}
+            aria-label={audioOn ? "Silenciar video" : "Activar audio del video"}
+            className="absolute bottom-[136px] lg:bottom-[102px] left-4 lg:left-8 z-30 flex items-center gap-1.5 rounded-full border border-white/45 bg-[#072329]/45 px-3 py-1.5 text-[10.5px] font-bold tracking-wide text-white backdrop-blur-xl shadow-md hover:bg-[#072329]/65 cursor-pointer"
+          >
+            {audioOn ? (
+              <Volume2 className="h-3.5 w-3.5 text-[#74C7D2]" />
+            ) : (
+              <VolumeX className="h-3.5 w-3.5 text-white/80" />
+            )}
+            <span>{audioOn ? "Audio" : "Activar audio"}</span>
+          </motion.button>
+        )}
+
         {/* Small Edge Caption — EXCLUSIVELY on Inicio (Portada)! */}
         {showCaption && (
           <motion.div
             style={{ opacity: captionOpacity }}
-            className="absolute bottom-[102px] inset-x-0 z-20 px-5 text-center"
+            className="absolute bottom-[102px] inset-x-0 z-20 px-5 text-center pointer-events-none"
           >
             <span className="text-[10.5px] lg:text-[12px] font-bold uppercase tracking-[0.32em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
               {caption}
