@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, Fish, MessageCircle, Shield } from "lucide-react";
-import { ShorelineWaveEdge } from "@/components/effects/ShorelineWaveEdge";
+import { HeroVideoBanner } from "@/components/effects/HeroVideoBanner";
+import { ScrollGradientPhoto } from "@/components/effects/ScrollGradientPhoto";
 import { TypedHeading } from "@/components/effects/TypedHeading";
 import { TextEffect } from "@/components/effects/TextEffect";
 import { ShinyButton } from "@/components/effects/ShinyButton";
+import { OriginButton } from "@/components/effects/OriginButton";
 import { MissingPhotoCard } from "@/components/ui/MissingPhotoCard";
 import type { Lang, PageId } from "@/components/effects/LiquidDockNavbar";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
@@ -19,7 +21,6 @@ interface FishingMode {
   species: string[];
   descEs: string;
   descEn: string;
-  /** Real verified photo path, or null when a real dedicated photo is pending ("Falta foto") */
   photo: string | null;
   missingLabelEs?: string;
   missingLabelEn?: string;
@@ -35,7 +36,7 @@ const MODES: FishingMode[] = [
     titleEn: "Sport Fishing",
     species: ["Barracuda", "Tarpon", "Jurel"],
     descEs:
-      "Estrategia, técnica y adrenalina frente a ejemplares potentes en aguas cristalinas del Parque Nacional, siempre con guías roqueños expertos.",
+      "Estrategia, técnica y adrenalina frente a ejemplares potentes en aguas cristalinas del Parque Nacional, guiados por expertos locales.",
     descEn:
       "Strategy, power and adrenaline against strong Caribbean gamefish guided by seasoned local captains.",
     photo: "./assets/images/pesca-barracuda.jpg",
@@ -49,9 +50,9 @@ const MODES: FishingMode[] = [
     titleEn: "Spinning",
     species: ["Barracuda", "Jurel", "Pargo"],
     descEs:
-      "Lanzamiento dinámico de señuelos sobre arrecifes y bajos turquesas; ideal tanto para principiantes como para pescadores con experiencia.",
+      "Lanzamiento dinámico de señuelos sobre arrecifes y bajos turquesas, ideal tanto para principiantes como para expertos.",
     descEn:
-      "Dynamic lure casting along turquoise coral reefs and shallow flats — fun for beginners and seasoned anglers alike.",
+      "Dynamic lure casting along turquoise coral reefs and shallow flats for every skill level.",
     photo: "./assets/images/pesca-hero-catch.jpg",
   },
   {
@@ -65,7 +66,7 @@ const MODES: FishingMode[] = [
     descEs:
       "Delicadeza, sigilo y lectura precisa de mareas y bajos de arena blanca en uno de los destinos de bonefish más respetados del mundo.",
     descEn:
-      "Precision stalking across gin-clear white sand flats in one of the world's most coveted bonefish fisheries.",
+      "Precision stalking across gin-clear white sand flats in one of the world's finest bonefish fisheries.",
     photo: null,
     missingLabelEs: "Foto real de Fly Fishing en los bajos de Los Roques",
     missingLabelEn: "Real Fly Fishing on Los Roques flats photo",
@@ -90,10 +91,11 @@ const MODES: FishingMode[] = [
 
 interface FishingPageProps {
   lang: Lang;
+  logoDocked: boolean;
   onNavigate: (page: PageId) => void;
 }
 
-export function FishingPage({ lang, onNavigate }: FishingPageProps) {
+export function FishingPage({ lang, logoDocked, onNavigate }: FishingPageProps) {
   const isEs = lang === "es";
   const [activeMode, setActiveMode] = useState<FishingMode>(MODES[0]);
 
@@ -116,53 +118,36 @@ export function FishingPage({ lang, onNavigate }: FishingPageProps) {
       ];
 
   return (
-    <div className="relative z-10 w-full">
-      {/* Hero Real Catch Photo */}
-      <section className="relative h-[365px] w-full overflow-hidden bg-[#0B343C]">
-        <motion.img
-          initial={{ scale: 1.09 }}
-          animate={{ scale: 1.01 }}
-          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-          src="./assets/images/pesca-hero-catch.jpg"
-          alt="Pesca deportiva en el Parque Nacional Los Roques"
-          className="h-full w-full object-cover"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(11,52,60,0.42) 0%, rgba(11,52,60,0.08) 46%, rgba(11,52,60,0.52) 100%)",
-          }}
-        />
-        <div className="absolute bottom-11 inset-x-0 z-20 text-center">
-          <span className="text-[10.5px] font-bold uppercase tracking-[0.26em] text-white drop-shadow">
-            {isEs ? "PESCA EN LOS BAJOS · LOS ROQUES" : "FLATS & REEF FISHING · LOS ROQUES"}
-          </span>
-        </div>
-        <ShorelineWaveEdge position="bottom" animated />
-      </section>
+    <div className="relative z-10 w-full pb-12">
+      {/* Big Distinct Hero Video + Smooth Gradient Dissolve */}
+      <HeroVideoBanner
+        videoSrc="./assets/video/hero-pesca.mp4"
+        posterSrc="./assets/images/pesca-barracuda.jpg"
+        caption={isEs ? "PESCA EN LOS BAJOS · LOS ROQUES" : "FLATS & REEF FISHING · LOS ROQUES"}
+        dissolveTo="#FAFBFB"
+        logoDocked={logoDocked}
+      />
 
-      {/* Intro + Catch & Release Seal */}
-      <section className="px-5 pt-3 pb-6 text-center">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#0F7D8B]">
+      <section className="px-5 pt-2 pb-7 text-center">
+        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0F7D8B]">
           {isEs ? "PRINCIPIANTES Y EXPERTOS" : "BEGINNERS & EXPERIENCED ANGLERS"}
         </p>
         <TypedHeading
           as="h1"
-          speed={34}
+          speed={32}
           text={
             isEs
               ? "Silencio, línea tensa\ny arrecife"
               : "Quiet flats, tight lines\nand coral reef"
           }
-          className="mt-1.5 text-[33px] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#0F7D8B]"
+          className="mt-2 text-[38px] font-extrabold leading-[1.07] tracking-[-0.025em] text-[#0F7D8B]"
         />
         <TextEffect
-          className="mx-auto mt-3 max-w-[340px] text-[13.6px] text-[#4B656C]"
+          className="mx-auto mt-3.5 max-w-[335px] text-[14.2px] leading-[1.68] tracking-[0.008em] text-[#4B656C]"
           text={
             isEs
-              ? "**No hace falta ser experto**: nuestros guías roqueños conocen cada bajo, marea y corriente para que vivas una jornada inolvidable."
-              : "**No experience required**: our local island guides read every flat, tide and current so you enjoy an unforgettable day on the water."
+              ? "**No hace falta ser experto**: nuestros guías roqueños conocen cada bajo, marea y corriente del parque."
+              : "**No experience required**: our local island guides read every flat, tide and current in the park."
           }
         />
 
@@ -173,13 +158,13 @@ export function FishingPage({ lang, onNavigate }: FishingPageProps) {
         </div>
       </section>
 
-      {/* Interactive 4 Modalities Selector */}
-      <section className="px-5 pb-6">
-        <h2 className="mb-3 text-center text-[22px] font-extrabold tracking-[-0.025em] text-[#114B54]">
+      {/* Interactive 4 Modalities */}
+      <section className="px-5 pb-7">
+        <h2 className="mb-3.5 text-center text-[27px] font-extrabold tracking-[-0.02em] text-[#114B54]">
           {isEs ? "Elige tu modalidad" : "Choose your modality"}
         </h2>
 
-        <div className="mb-3.5 flex flex-wrap justify-center gap-1.5">
+        <div className="mb-4 flex flex-wrap justify-center gap-1.5">
           {MODES.map((m) => (
             <button
               key={m.id}
@@ -207,7 +192,7 @@ export function FishingPage({ lang, onNavigate }: FishingPageProps) {
             className="overflow-hidden rounded-[28px] border border-[#114B54]/14 bg-white/90 shadow-[0_14px_34px_rgba(11,52,60,0.1)] backdrop-blur-md"
           >
             {activeMode.photo ? (
-              <div className="relative h-[225px] w-full overflow-hidden bg-[#0B343C]">
+              <div className="relative h-[238px] w-full overflow-hidden bg-[#0B343C]">
                 <img
                   src={activeMode.photo}
                   alt={isEs ? activeMode.titleEs : activeMode.titleEn}
@@ -223,17 +208,17 @@ export function FishingPage({ lang, onNavigate }: FishingPageProps) {
                   lang={lang}
                   labelEs={activeMode.missingLabelEs!}
                   labelEn={activeMode.missingLabelEn!}
-                  className="h-[205px]"
+                  className="h-[210px]"
                 />
               </div>
             )}
 
-            <div className="p-4.5">
+            <div className="p-5">
               <div className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#0F7D8B]">
                 <Fish className="h-3.5 w-3.5" />
                 {isEs ? `Modalidad ${activeMode.num}` : `Modality ${activeMode.num}`}
               </div>
-              <h3 className="mt-1 text-[21px] font-extrabold text-[#114B54]">
+              <h3 className="mt-1 text-[23px] font-extrabold text-[#114B54]">
                 {isEs ? activeMode.titleEs : activeMode.titleEn}
               </h3>
 
@@ -241,14 +226,14 @@ export function FishingPage({ lang, onNavigate }: FishingPageProps) {
                 {activeMode.species.map((sp) => (
                   <span
                     key={sp}
-                    className="rounded-full bg-[#E6F6F8] px-2.5 py-0.5 text-[10.8px] font-bold text-[#0F7D8B]"
+                    className="rounded-full bg-[#E6F6F8] px-2.5 py-0.5 text-[11px] font-bold text-[#0F7D8B]"
                   >
                     {sp}
                   </span>
                 ))}
               </div>
 
-              <p className="mt-2.5 text-[13.2px] leading-relaxed text-[#4B656C]">
+              <p className="mt-3 text-[13.6px] leading-[1.64] text-[#4B656C]">
                 {isEs ? activeMode.descEs : activeMode.descEn}
               </p>
 
@@ -264,9 +249,7 @@ export function FishingPage({ lang, onNavigate }: FishingPageProps) {
                   target="_blank"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  {isEs
-                    ? `Cotizar ${activeMode.labelEs}`
-                    : `Quote ${activeMode.labelEn}`}
+                  {isEs ? `Cotizar ${activeMode.labelEs}` : `Quote ${activeMode.labelEn}`}
                 </ShinyButton>
               </div>
             </div>
@@ -275,15 +258,15 @@ export function FishingPage({ lang, onNavigate }: FishingPageProps) {
       </section>
 
       {/* Checklist */}
-      <section className="px-5 pb-7">
-        <h2 className="mb-3.5 text-center text-[22px] font-extrabold tracking-[-0.025em] text-[#114B54]">
+      <section className="px-5 pb-8">
+        <h2 className="mb-4 text-center text-[27px] font-extrabold tracking-[-0.02em] text-[#114B54]">
           {isEs ? "¿Qué incluye la jornada?" : "What's included"}
         </h2>
         <div className="grid grid-cols-2 gap-2.5">
           {checklist.map((item) => (
             <div
               key={item}
-              className="flex items-start gap-2 rounded-[16px] border border-[#114B54]/12 bg-white/84 p-3 text-[12px] font-semibold leading-snug text-[#172E35]"
+              className="flex items-start gap-2 rounded-[18px] border border-[#114B54]/12 bg-white/84 p-3.5 text-[12.5px] font-semibold leading-snug text-[#172E35]"
             >
               <span className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#E6F6F8] text-[#0F7D8B]">
                 <Check className="h-3 w-3 stroke-[2.8]" />
@@ -294,23 +277,21 @@ export function FishingPage({ lang, onNavigate }: FishingPageProps) {
         </div>
       </section>
 
-      {/* Repaired Closing Reef Banner (Replaces broken clickHERE!) */}
-      <section className="relative h-[280px] w-full overflow-hidden">
-        <ShorelineWaveEdge position="top" />
-        <img
-          src="./assets/images/pesca-reef-banner.jpg"
-          alt="Arrecife y bancos de arena en Los Roques"
-          loading="lazy"
-          className="h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-[#0B343C]/68 flex flex-col items-center justify-center px-6 text-center text-white">
-          <h2 className="text-[24px] font-extrabold leading-tight drop-shadow">
-            {isEs ? "¡Reserva tu fecha de pesca ahora!" : "Reserve your fishing day now!"}
+      {/* Smooth Gradient Reef Close (ZERO jagged edges!) */}
+      <ScrollGradientPhoto
+        src="./assets/images/pesca-reef-banner.jpg"
+        alt="Arrecife y bancos de arena en Los Roques"
+        heightClass="h-[290px]"
+        dissolveColor="#FAFBFB"
+      >
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#0B343C]/62 px-6 text-center text-white">
+          <h2 className="text-[26px] font-extrabold leading-tight drop-shadow">
+            {isEs ? "¡Reserva tu fecha de pesca!" : "Reserve your fishing day!"}
           </h2>
-          <p className="mt-1.5 max-w-[300px] text-[13px] text-white/86">
+          <p className="mt-2 max-w-[300px] text-[13.5px] leading-relaxed text-white/88">
             {isEs
-              ? "Indícanos tu modalidad, nivel y fechas para preparar embarcación y guía."
-              : "Tell us your preferred technique, skill level and dates to set up your boat & guide."}
+              ? "Indícanos modalidad, nivel y fechas para preparar embarcación y guía."
+              : "Share your modality, level & dates to set up your boat & guide."}
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-2.5">
             <ShinyButton
@@ -326,17 +307,16 @@ export function FishingPage({ lang, onNavigate }: FishingPageProps) {
               {isEs ? "Reservar por WhatsApp" : "Book via WhatsApp"}
               <ArrowRight className="h-3.5 w-3.5" />
             </ShinyButton>
-            <ShinyButton
-              variant="petrol"
+            <OriginButton
+              variant="outline"
               size="sm"
               onClick={() => onNavigate("alojamiento")}
             >
               {isEs ? "Combinar con posada" : "Pair with a stay"}
-            </ShinyButton>
+            </OriginButton>
           </div>
         </div>
-        <ShorelineWaveEdge position="bottom" />
-      </section>
+      </ScrollGradientPhoto>
     </div>
   );
 }

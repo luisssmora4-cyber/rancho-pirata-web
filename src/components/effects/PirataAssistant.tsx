@@ -182,8 +182,8 @@ export function PirataAssistant({ page, lang, onNavigate }: PirataAssistantProps
 
   return (
     <>
-      {/* Compact Floating Sea-Drop Character Orb ("Pirata") */}
-      <div className="fixed bottom-4 right-3.5 z-[70] flex flex-col items-end">
+      {/* Compact Floating Sea-Drop Character Orb ("Pirata") — Positioned higher up & tucked neatly to the right edge */}
+      <div className="fixed bottom-[92px] left-1/2 -translate-x-1/2 w-full max-w-[440px] px-2.5 z-[70] pointer-events-none flex justify-end">
         <motion.button
           ref={orbRef}
           type="button"
@@ -199,13 +199,13 @@ export function PirataAssistant({ page, lang, onNavigate }: PirataAssistantProps
               mood === "excited"
                 ? ["48% 52% 52% 48% / 58% 58% 42% 42%", "52% 48% 46% 54% / 54% 60% 40% 46%"]
                 : ["50% 50% 48% 52% / 60% 60% 40% 40%", "48% 52% 50% 50% / 56% 58% 42% 44%"],
-            y: [0, -3.5, 0],
+            y: [0, -3, 0],
           }}
           transition={{
             y: { duration: 3.2, repeat: Infinity, ease: "easeInOut" },
             borderRadius: { duration: 3.8, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" },
           }}
-          className="relative flex h-[54px] w-[50px] items-center justify-center cursor-pointer shadow-[0_12px_28px_rgba(15,125,139,0.42),inset_0_2px_6px_rgba(255,255,255,0.65)] border border-[#74C7D2]/80"
+          className="pointer-events-auto relative flex h-[48px] w-[44px] items-center justify-center cursor-pointer shadow-[0_10px_24px_rgba(15,125,139,0.38),inset_0_2px_6px_rgba(255,255,255,0.65)] border border-[#74C7D2]/80 opacity-95 hover:opacity-100"
           style={{
             background:
               "radial-gradient(circle at 32% 24%, #C8F4F9 0%, #52C4D4 30%, #0F7D8B 68%, #093038 100%)",
@@ -265,7 +265,7 @@ export function PirataAssistant({ page, lang, onNavigate }: PirataAssistantProps
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 360, damping: 28 }}
-            className="fixed bottom-[78px] right-3 left-3 mx-auto max-w-[404px] z-[80] overflow-hidden rounded-[26px] border border-[#0F7D8B]/24 bg-white/95 shadow-[0_24px_60px_rgba(11,52,60,0.28)] backdrop-blur-xl"
+            className="fixed bottom-[150px] right-3 left-3 mx-auto max-w-[412px] z-[80] overflow-hidden rounded-[26px] border border-[#0F7D8B]/24 bg-white/95 shadow-[0_24px_60px_rgba(11,52,60,0.28)] backdrop-blur-xl"
           >
             {/* Header */}
             <div className="flex items-center justify-between bg-gradient-to-r from-[#0B343C] via-[#114B54] to-[#0F7D8B] px-4 py-3 text-white">

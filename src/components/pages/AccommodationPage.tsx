@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Expand, FileText, MessageCircle } from "lucide-react";
-import { ShorelineWaveEdge } from "@/components/effects/ShorelineWaveEdge";
+import { HeroVideoBanner } from "@/components/effects/HeroVideoBanner";
 import { TypedHeading } from "@/components/effects/TypedHeading";
 import { TextEffect } from "@/components/effects/TextEffect";
 import { ShinyButton } from "@/components/effects/ShinyButton";
+import { OriginButton } from "@/components/effects/OriginButton";
 import { LiquidGlassAccordion } from "@/components/effects/LiquidGlassAccordion";
 import type { Lang, PageId } from "@/components/effects/LiquidDockNavbar";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
@@ -31,9 +32,9 @@ const POSADAS: PosadaItem[] = [
     tagsEs: ["Frente al mar", "4 habitaciones", "Boutique"],
     tagsEn: ["Beachfront", "4 rooms", "Boutique"],
     descEs:
-      "Una posada boutique frente al mar en Gran Roque con solo cuatro elegantes habitaciones en blanco y madera natural. Ubicada directamente sobre la arena, con tumbonas de teca, camas de playa con sombra y terraza frente al Caribe.",
+      "Boutique frente al mar en Gran Roque con solo cuatro elegantes habitaciones en blanco y madera natural, tumbonas de teca y terraza frente al Caribe.",
     descEn:
-      "A beachfront boutique inn in Gran Roque featuring only four refined white-and-natural-wood rooms directly on the sand, with teak loungers, shaded daybeds and a terrace facing the Caribbean.",
+      "Beachfront boutique inn in Gran Roque featuring four refined white-and-natural-wood rooms directly on the sand with teak loungers and a Caribbean terrace.",
     photos: [
       "./assets/images/caracol-1.jpg",
       "./assets/images/caracol-2.jpg",
@@ -48,9 +49,9 @@ const POSADAS: PosadaItem[] = [
     tagsEs: ["Minimalismo Tropical", "Refugio Boutique", "Gran Roque"],
     tagsEn: ["Tropical Minimalist", "Boutique Hideaway", "Gran Roque"],
     descEs:
-      "Presenta un estilo minimalista tropical que combina tonos blancos nítidos, madera clara y textiles frescos para una atmósfera elegante y relajada, ideal para una escapada de playa sin esfuerzo.",
+      "Estilo minimalista tropical en blancos nítidos, madera clara y textiles frescos para una escapada elegante y relajada.",
     descEn:
-      "Clean tropical minimalism blending crisp whites, light wood and airy textiles for an effortless, refined island escape in Gran Roque.",
+      "Clean tropical minimalism blending crisp whites, light wood and airy textiles for an effortless island escape.",
     photos: [
       "./assets/images/villa-1.jpg",
       "./assets/images/villa-2.jpg",
@@ -66,9 +67,9 @@ const POSADAS: PosadaItem[] = [
     tagsEs: ["Hasta 13 personas", "5 hab. King", "Sede Kite Weeks"],
     tagsEn: ["Up to 13 guests", "5 King rooms", "Kite Weeks HQ"],
     descEs:
-      "Casa Mani combina una estética moderna con cálidos acentos rústicos en un ambiente acogedor y relajado. Diseñada para grupos o familias de hasta 13 huéspedes, cuenta con 5 cómodas habitaciones con baño privado y camas king-size.",
+      "Estética moderna con cálidos acentos rústicos para grupos o familias de hasta 13 huéspedes, con 5 habitaciones con baño privado y camas king-size.",
     descEn:
-      "Casa Mani blends modern aesthetics with warm rustic accents in a welcoming, relaxed setting. Crafted for groups or families up to 13 guests, offering 5 comfortable rooms with private bathrooms and king-size beds.",
+      "Modern aesthetics with warm rustic accents for groups or families up to 13 guests, offering 5 private-bath king rooms.",
     photos: [
       "./assets/images/mani-lounge.jpg",
       "./assets/images/mani-1.jpg",
@@ -86,9 +87,9 @@ const POSADAS: PosadaItem[] = [
     tagsEs: ["6 habitaciones", "Dobles / Triples / Cuádruples", "Mejor valor"],
     tagsEn: ["6 rooms", "Doubles / Triples / Quads", "Best value"],
     descEs:
-      "Ubicada detrás de la iglesia, casi frente al mar, cuenta con seis habitaciones divididas en dobles, triples y cuádruples. Su terraza es uno de los espacios más agradables para disfrutar la brisa al final del día.",
+      "Detrás de la iglesia y casi frente al mar: seis habitaciones versátiles y una terraza ideal para disfrutar la brisa al atardecer.",
     descEn:
-      "Located right behind the village church, steps from the beach, with six versatile double, triple and quad rooms and a breezy terrace ideal for golden hour.",
+      "Steps from the beach behind the church: six versatile rooms and a breezy terrace ideal for golden hour.",
     photos: [
       "./assets/images/terraza-1.jpg",
       "./assets/images/terraza-2.jpg",
@@ -99,12 +100,14 @@ const POSADAS: PosadaItem[] = [
 
 interface AccommodationPageProps {
   lang: Lang;
+  logoDocked: boolean;
   onNavigate: (page: PageId) => void;
   onOpenLightbox: (images: string[], index: number) => void;
 }
 
 export function AccommodationPage({
   lang,
+  logoDocked,
   onNavigate,
   onOpenLightbox,
 }: AccommodationPageProps) {
@@ -129,82 +132,65 @@ export function AccommodationPage({
       tag: "01 · DESAYUNO",
       title: isEs ? "Desayuno isleño recién hecho" : "Fresh island breakfast",
       content: isEs
-        ? "Café, frutas tropicales, panes artesanales y platos calientes servidos en la posada antes de zarpar hacia los cayos."
-        : "Fresh coffee, tropical fruit, artisanal breads and hot plates served each morning before heading out to the cays.",
+        ? "Café, frutas tropicales, panes artesanales y platos calientes servidos antes de zarpar hacia los cayos."
+        : "Fresh coffee, tropical fruit, artisanal breads and hot plates served each morning before sailing out.",
     },
     {
       id: "fb-2",
       tag: "02 · CAVA DE PLAYA",
       title: isEs ? "Almuerzo en tu cayo (cava equipada)" : "Beach cooler lunch on the cays",
       content: isEs
-        ? "Tu posada prepara una cava con hielo, hidratación y almuerzo frío/gourmet listo para disfrutar bajo el toldo estrella en el mar."
-        : "Your inn packs a chilled beach cooler with drinks and lunch ready to enjoy under your star canopy on a remote cay.",
+        ? "Cava con hielo, hidratación y almuerzo preparado para disfrutar bajo el toldo estrella en el mar."
+        : "Chilled beach cooler with drinks and lunch ready to enjoy under your star canopy on a remote cay.",
     },
     {
       id: "fb-3",
       tag: "03 · MERIENDA & CENA",
       title: isEs ? "Merienda al atardecer y cena caribeña" : "Sunset snacks & island dinner",
       content: isEs
-        ? "Al regresar de la playa te espera merienda fresca y por la noche una cena completa con pescado fresco del día y gastronomía local."
-        : "Fresh snacks greet you back from the ocean, followed by a full dinner featuring daily local catch and Caribbean cuisine.",
+        ? "Merienda fresca al volver del mar y cena completa con pescado fresco del día."
+        : "Fresh snacks upon returning from the beach, followed by a full dinner with daily local catch.",
     },
   ];
 
   return (
-    <div className="relative z-10 w-full">
-      {/* Hero Real Accommodation Photo */}
-      <section className="relative h-[345px] w-full overflow-hidden bg-[#0D5967]">
-        <motion.img
-          initial={{ scale: 1.09 }}
-          animate={{ scale: 1.01 }}
-          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-          src="./assets/images/stay-hero.jpg"
-          alt="Alojamiento con pensión completa en Gran Roque, Los Roques"
-          className="h-full w-full object-cover"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(11,52,60,0.42) 0%, rgba(11,52,60,0.08) 46%, rgba(11,52,60,0.52) 100%)",
-          }}
-        />
-        <div className="absolute bottom-11 inset-x-0 z-20 text-center">
-          <span className="text-[10.5px] font-bold uppercase tracking-[0.26em] text-white drop-shadow">
-            {isEs ? "PENSIÓN COMPLETA · GRAN ROQUE" : "FULL BOARD · GRAN ROQUE"}
-          </span>
-        </div>
-        <ShorelineWaveEdge position="bottom" animated />
-      </section>
+    <div className="relative z-10 w-full pb-12">
+      {/* Big Distinct Hero Video + Smooth Gradient Dissolve */}
+      <HeroVideoBanner
+        videoSrc="./assets/video/hero-posadas.mp4"
+        posterSrc="./assets/images/stay-hero.jpg"
+        caption={isEs ? "PENSIÓN COMPLETA · GRAN ROQUE" : "FULL BOARD · GRAN ROQUE"}
+        dissolveTo="#FAFBFB"
+        logoDocked={logoDocked}
+      />
 
-      {/* Intro + Interactive Vibe Filter Pills */}
-      <section className="px-5 pt-3 pb-4 text-center">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#0F7D8B]">
+      <section className="px-5 pt-2 pb-5 text-center">
+        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0F7D8B]">
           {isEs ? "4 REFUGIOS SELECCIONADOS A MANO" : "4 HANDPICKED ISLAND INNS"}
         </p>
         <TypedHeading
           as="h1"
-          speed={34}
+          speed={32}
           text={isEs ? "Dormir en\nGran Roque" : "Stay in\nGran Roque"}
-          className="mt-1.5 text-[35px] font-extrabold leading-[1.04] tracking-[-0.03em] text-[#0F7D8B]"
+          className="mt-2 text-[40px] font-extrabold leading-[1.06] tracking-[-0.025em] text-[#0F7D8B]"
         />
         <TextEffect
-          className="mx-auto mt-3 max-w-[340px] text-[13.6px] text-[#4B656C]"
+          className="mx-auto mt-3.5 max-w-[340px] text-[14.2px] leading-[1.68] tracking-[0.008em] text-[#4B656C]"
           text={
             isEs
-              ? "Todas nuestras posadas aliadas ofrecen **pensión completa, excelente gastronomía y atención personalizada**. Tarifas referenciales por persona y noche."
-              : "Every partner inn includes **full-board dining, comfort and attentive local hosting**. Indicative rates per guest, per night."
+              ? "Posadas aliadas con **pensión completa, excelente gastronomía y atención personalizada**. Tarifas por persona y noche."
+              : "Partner inns with **full-board dining, comfort and attentive local hosting**. Indicative rates per guest, per night."
           }
         />
 
-        <div className="mt-4 flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <div className="mt-4 flex flex-wrap justify-center gap-1.5">
           {filters.map((f) => (
             <button
               key={f.id}
               type="button"
               onClick={() => setFilter(f.id)}
               className={cn(
-                "shrink-0 rounded-full px-3.5 py-2 text-[12px] font-bold transition-all cursor-pointer",
+                "rounded-full px-3.5 py-2 text-[12px] font-bold transition-all cursor-pointer",
                 filter === f.id
                   ? "bg-[#114B54] text-white shadow-[0_6px_16px_rgba(17,75,84,0.24)]"
                   : "border border-[#114B54]/18 bg-white/85 text-[#114B54]"
@@ -216,8 +202,8 @@ export function AccommodationPage({
         </div>
       </section>
 
-      {/* 4 Curated Posadas with Real Multi-Photo Galleries & Lightbox */}
-      <section className="px-5 pb-6 space-y-5">
+      {/* 4 Curated Posadas */}
+      <section className="px-5 pb-7 space-y-5">
         {visiblePosadas.map((posada) => {
           const activeSlide = photoIdx[posada.id] ?? 0;
           const activeSrc = posada.photos[activeSlide] ?? posada.photos[0];
@@ -232,8 +218,7 @@ export function AccommodationPage({
               transition={{ duration: 0.45 }}
               className="overflow-hidden rounded-[28px] border border-[#114B54]/12 bg-white/90 shadow-[0_14px_34px_rgba(11,52,60,0.1)] backdrop-blur-md"
             >
-              {/* Main Photo + Expand to Fullscreen Lightbox */}
-              <div className="relative h-[230px] w-full overflow-hidden bg-[#0B343C]">
+              <div className="relative h-[238px] w-full overflow-hidden bg-[#0B343C]">
                 <img
                   src={activeSrc}
                   alt={posada.name}
@@ -250,7 +235,6 @@ export function AccommodationPage({
                   <Expand className="h-3.5 w-3.5" />
                 </button>
 
-                {/* Explicit Price Unit Badge */}
                 <div className="absolute bottom-3 left-3 rounded-full bg-[#0B343C]/88 px-3.5 py-1.5 text-[12px] font-extrabold text-white backdrop-blur-md">
                   {isEs ? "Desde " : "From "}
                   <span className="text-[#74C7D2]">${posada.priceUsd} USD</span>
@@ -260,7 +244,6 @@ export function AccommodationPage({
                 </div>
               </div>
 
-              {/* Real Thumbnail Strip */}
               <div className="flex gap-1.5 overflow-x-auto no-scrollbar bg-[#FAFBFB] px-3.5 pt-2.5">
                 {posada.photos.map((thumb, idx) => (
                   <button
@@ -279,22 +262,21 @@ export function AccommodationPage({
                 ))}
               </div>
 
-              {/* Content & Dedicated WhatsApp CTA */}
-              <div className="p-4 pt-3">
-                <h2 className="text-[21px] font-extrabold tracking-[-0.02em] text-[#114B54]">
+              <div className="p-4.5 pt-3.5">
+                <h2 className="text-[23px] font-extrabold tracking-[-0.02em] text-[#114B54]">
                   {posada.name}
                 </h2>
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                <div className="mt-2 flex flex-wrap gap-1.5">
                   {(isEs ? posada.tagsEs : posada.tagsEn).map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full bg-[#E6F6F8] px-2.5 py-0.5 text-[10.5px] font-bold text-[#0F7D8B]"
+                      className="rounded-full bg-[#E6F6F8] px-2.5 py-0.5 text-[11px] font-bold text-[#0F7D8B]"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-                <p className="mt-2.5 text-[13.2px] leading-relaxed text-[#4B656C]">
+                <p className="mt-3 text-[13.6px] leading-[1.64] text-[#4B656C]">
                   {isEs ? posada.descEs : posada.descEn}
                 </p>
 
@@ -314,16 +296,16 @@ export function AccommodationPage({
                   </ShinyButton>
 
                   {posada.hasDossier && (
-                    <ShinyButton
-                      variant="glass"
+                    <OriginButton
+                      variant="outline"
                       size="sm"
                       fullWidth
                       href="./assets/docs/Casa_Mani_Dossier.pdf"
                       target="_blank"
                     >
-                      <FileText className="h-3.5 w-3.5 text-[#0F7D8B]" />
+                      <FileText className="h-3.5 w-3.5" />
                       {isEs ? "Descargar Dossier Casa Mani (PDF)" : "Download Casa Mani Dossier (PDF)"}
-                    </ShinyButton>
+                    </OriginButton>
                   )}
                 </div>
               </div>
@@ -332,24 +314,23 @@ export function AccommodationPage({
         })}
       </section>
 
-      {/* Full Board Ritual Accordion */}
+      {/* Full Board Ritual */}
       <section className="px-5 pb-7">
-        <h2 className="mb-3 text-center text-[22px] font-extrabold tracking-[-0.025em] text-[#114B54]">
+        <h2 className="mb-3.5 text-center text-[26px] font-extrabold tracking-[-0.02em] text-[#114B54]">
           {isEs ? "¿Qué incluye la Pensión Completa?" : "What Full Board includes"}
         </h2>
         <LiquidGlassAccordion items={fullBoardFaq} defaultOpenId="fb-1" />
       </section>
 
-      {/* Undecided Concierge Close */}
-      <section className="px-5 pb-6">
+      <section className="px-5">
         <div className="rounded-[28px] bg-gradient-to-br from-[#0B343C] to-[#114B54] p-6 text-center text-white shadow-xl">
-          <h3 className="text-[21px] font-extrabold leading-tight">
+          <h3 className="text-[23px] font-extrabold leading-tight">
             {isEs ? "¿Indeciso entre posadas?" : "Not sure which inn fits best?"}
           </h3>
-          <p className="mt-2 text-[13px] text-white/80">
+          <p className="mt-2 text-[13.5px] leading-relaxed text-white/80">
             {isEs
-              ? "Dinos tus fechas, presupuesto y con quién viajas; te recomendamos la ideal y la combinamos con vuelos y lancha."
-              : "Tell us your dates, budget and group — we'll match you with the ideal inn plus flights & private boats."}
+              ? "Dinos tus fechas y con quién viajas; te recomendamos la ideal."
+              : "Share your dates and group — we'll match you with the ideal inn."}
           </p>
           <div className="mt-4">
             <ShinyButton variant="aqua" fullWidth onClick={() => onNavigate("contacto")}>

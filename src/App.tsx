@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Smartphone } from "lucide-react";
 import { TopographyBackground } from "@/components/effects/TopographyBackground";
+import { MeridianMistBackground } from "@/components/effects/MeridianMistBackground";
 import {
   LiquidDockNavbar,
   type Lang,
@@ -38,26 +39,33 @@ function parseHashPage(): PageId {
 export default function App() {
   const [page, setPage] = useState<PageId>(parseHashPage);
   const [lang, setLang] = useState<Lang>("es");
-  const [scrolled, setScrolled] = useState(false);
+  const [logoDocked, setLogoDocked] = useState(false);
   const [lightbox, setLightbox] = useState<{ images: string[]; index: number }>({
     images: [],
     index: 0,
   });
 
   const isInIframe = typeof window !== "undefined" && window.self !== window.top;
+  const useMeridianMist = page === "como-llegar" || page === "kite-weeks";
 
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
   useEffect(() => {
-    const onHash = () => setPage(parseHashPage());
+    const onHash = () => {
+      setPage(parseHashPage());
+      setLogoDocked(false);
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 46);
+    const onScroll = () => {
+      setLogoDocked(window.scrollY > 155);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
@@ -65,6 +73,7 @@ export default function App() {
 
   const navigate = (next: PageId) => {
     setPage(next);
+    setLogoDocked(false);
     const targetHash = next === "inicio" ? "#/" : `#/${next}`;
     if (window.location.hash !== targetHash) {
       window.history.pushState(null, "", targetHash);
@@ -78,7 +87,6 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen w-full bg-[#E6ECEE] flex justify-center">
-      {/* Desktop Simulator Shortcut Pill (Hidden inside iPhone iframe & on phones) */}
       {!isInIframe && (
         <a
           href="./simulador.html"
@@ -89,18 +97,20 @@ export default function App() {
         </a>
       )}
 
-      {/* Mobile-First 390–430px Shell */}
-      <div className="relative w-full max-w-[430px] min-h-screen bg-[#FAFBFB] shadow-[0_0_64px_rgba(11,52,60,0.16)] overflow-x-clip">
-        {/* Global Interactive Topographic Background (skyleen77/backgrounds-topography) */}
-        <TopographyBackground />
+      <div
+        className="relative w-full max-w-[440px] min-h-screen shadow-[0_0_64px_rgba(11,52,60,0.16)] overflow-x-clip transition-colors duration-500"
+        style={{ backgroundColor: useMeridianMist ? "#F5FAFB" : "#FAFBFB" }}
+      >
+        {/* Dynamic Touch-Only Background: Meridian Mist on Llegar & Kite, Topography on White pages */}
+        {useMeridianMist ? <MeridianMistBackground /> : <TopographyBackground />}
 
-        {/* Global Floating Liquid Dock Navbar + Official Animated Logo + ES/EN Liquid Toggle */}
+        {/* Fast Auto-Hiding Liquid Glass Navbar + ES/EN Toggle + Docked Top-Left Logo */}
         <LiquidDockNavbar
           page={page}
           onNavigate={navigate}
           lang={lang}
           onToggleLang={() => setLang((l) => (l === "es" ? "en" : "es"))}
-          scrolled={scrolled}
+          logoDocked={logoDocked}
         />
 
         {/* Active Page View */}
@@ -114,17 +124,31 @@ export default function App() {
             className="relative z-10 w-full"
           >
             {page === "inicio" && (
-              <HomePage lang={lang} onNavigate={navigate} onOpenLightbox={openLightbox} />
+              <HomePage
+                lang={lang}
+                logoDocked={logoDocked}
+                onNavigate={navigate}
+                onOpenLightbox={openLightbox}
+              />
             )}
             {page === "como-llegar" && (
-              <HowToGetPage lang={lang} onNavigate={navigate} />
+              <HowToGetPage
+                lang={lang}
+                logoDocked={logoDocked}
+                onNavigate={navigate}
+              />
             )}
             {page === "lanchas" && (
-              <BoatCharterPage lang={lang} onOpenLightbox={openLightbox} />
+              <BoatCharterPage
+                lang={lang}
+                logoDocked={logoDocked}
+                onOpenLightbox={openLightbox}
+              />
             )}
             {page === "alojamiento" && (
               <AccommodationPage
                 lang={lang}
+                logoDocked={logoDocked}
                 onNavigate={navigate}
                 onOpenLightbox={openLightbox}
               />
@@ -132,25 +156,36 @@ export default function App() {
             {page === "kite-weeks" && (
               <KiteWeeksPage
                 lang={lang}
+                logoDocked={logoDocked}
                 onNavigate={navigate}
                 onOpenLightbox={openLightbox}
               />
             )}
-            {page === "pesca" && <FishingPage lang={lang} onNavigate={navigate} />}
-            {page === "contacto" && <ContactPage lang={lang} />}
+            {page === "pesca" && (
+              <FishingPage
+                lang={lang}
+                logoDocked={logoDocked}
+                onNavigate={navigate}
+              />
+            )}
+            {page === "contacto" && (
+              <ContactPage lang={lang} logoDocked={logoDocked} />
+            )}
           </motion.main>
         </AnimatePresence>
 
-        {/* Global Footer on 100% of Pages */}
-        <GlobalFooter lang={lang} onNavigate={navigate} />
+        {/* Global Footer ONLY on the last page (Contacto) as requested */}
+        {page === "contacto" && (
+          <GlobalFooter lang={lang} onNavigate={navigate} />
+        )}
 
-        {/* Independent 4-Second Vrinda Hamal Popup */}
+        {/* Independent 4-Second Translucent Blur Modal (Vrinda Quote + Phone/Email) */}
         <VrindaFourSecondModal lang={lang} />
 
-        {/* Interactive Sea-Drop AI Assistant "Pirata" */}
+        {/* Pirata IA Sea-Drop Orb (positioned higher up!) */}
         <PirataAssistant page={page} lang={lang} onNavigate={navigate} />
 
-        {/* Full-Screen Touch Photo Lightbox */}
+        {/* Full-Screen Touch Lightbox */}
         <PhotoLightbox
           images={lightbox.images}
           index={lightbox.index}

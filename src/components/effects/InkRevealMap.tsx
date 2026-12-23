@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { MapPin, Navigation } from "lucide-react";
+import { OriginButton } from "./OriginButton";
 import type { Lang } from "./LiquidDockNavbar";
 
 interface CayPin {
@@ -63,10 +64,9 @@ interface InkRevealMapProps {
 
 /**
  * Página 2 — Mapa de Los Roques (aayush-duhan/ink-reveal):
- * - La imagen empieza deformada (filtro SVG turbulence/displacement)
- * - Una gota de agua turquesa revela progresivamente la imagen al hacer scroll
- * - Movimiento sutil del mar tipo toma aérea de noticias
- * - Imagen PNG completa de Los Roques + brújula original
+ * - Usa el nuevo mapa 8K limpio de PAGINA WEB VRINDA (map-los-roques-8k.png)
+ * - Empieza deformado y una gota revela la imagen progresivamente al hacer scroll
+ * - Movimiento sutil del mar tipo toma aérea de noticias + brújula original
  */
 export function InkRevealMap({ lang }: InkRevealMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -74,30 +74,28 @@ export function InkRevealMap({ lang }: InkRevealMapProps) {
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start 88%", "center 48%"],
+    offset: ["start 88%", "center 46%"],
   });
 
-  // Water-drop expanding clip circle + un-warping scale/blur as user scrolls
   const clipPath = useTransform(
     scrollYProgress,
     [0, 0.25, 0.65, 1],
     [
-      "circle(7% at 50% 18%)",
-      "circle(26% at 50% 42%)",
-      "circle(58% at 50% 50%)",
-      "circle(85% at 50% 50%)",
+      "circle(8% at 50% 18%)",
+      "circle(34% at 50% 44%)",
+      "circle(78% at 50% 50%)",
+      "circle(135% at 50% 50%)",
     ]
   );
-  const warpScale = useTransform(scrollYProgress, [0, 0.55, 1], [1.18, 1.06, 1]);
-  const warpSkew = useTransform(scrollYProgress, [0, 0.5, 1], [-5, -1.5, 0]);
-  const warpBlur = useTransform(scrollYProgress, [0, 0.5, 1], ["blur(7px)", "blur(2px)", "blur(0px)"]);
+  const warpScale = useTransform(scrollYProgress, [0, 0.55, 1], [1.16, 1.05, 1]);
+  const warpSkew = useTransform(scrollYProgress, [0, 0.5, 1], [-4.5, -1.2, 0]);
+  const warpBlur = useTransform(scrollYProgress, [0, 0.5, 1], ["blur(6px)", "blur(1.5px)", "blur(0px)"]);
   const dropletY = useTransform(scrollYProgress, [0, 0.35], [-18, 36]);
-  const dropletOpacity = useTransform(scrollYProgress, [0, 0.2, 0.42], [0.95, 0.9, 0]);
+  const dropletOpacity = useTransform(scrollYProgress, [0, 0.2, 0.42], [0.95, 0.88, 0]);
   const compassRotate = useTransform(scrollYProgress, [0, 1], [-22, 0]);
 
   return (
-    <div ref={containerRef} className="relative w-full py-3">
-      {/* Falling water drop that initiates the reveal */}
+    <div ref={containerRef} className="relative w-full py-4">
       <motion.div
         style={{ y: dropletY, opacity: dropletOpacity }}
         aria-hidden="true"
@@ -111,7 +109,6 @@ export function InkRevealMap({ lang }: InkRevealMapProps) {
         />
       </motion.div>
 
-      {/* Revealed Full PNG Map Container */}
       <div className="relative mx-auto w-full px-1">
         <motion.div
           style={{
@@ -122,15 +119,13 @@ export function InkRevealMap({ lang }: InkRevealMapProps) {
           }}
           className="relative w-full overflow-visible"
         >
-          {/* Subtle aerial ocean motion (toma aérea de noticias) */}
           <div className="rp-sea-float relative w-full">
             <img
-              src="./assets/images/map-los-roques.png"
-              alt="Mapa PNG completo del Parque Nacional Archipiélago Los Roques"
-              className="w-full h-auto object-contain select-none drop-shadow-[0_14px_24px_rgba(15,125,139,0.22)]"
+              src="./assets/images/map-los-roques-8k.png"
+              alt="Mapa 8K completo del Parque Nacional Archipiélago Los Roques"
+              className="w-full h-auto object-contain select-none drop-shadow-[0_14px_24px_rgba(15,125,139,0.2)]"
             />
 
-            {/* Interactive Cay Pins */}
             {CAY_PINS.map((pin) => {
               const isSelected = activePin?.id === pin.id;
               return (
@@ -158,20 +153,19 @@ export function InkRevealMap({ lang }: InkRevealMapProps) {
           </div>
         </motion.div>
 
-        {/* Original Rancho Pirata Compass Rose preserved */}
+        {/* Original Rancho Pirata Compass Rose */}
         <motion.div
           style={{ rotate: compassRotate }}
-          className="pointer-events-none absolute -top-5 right-1 z-20 h-[76px] w-[76px] rounded-full bg-white/80 p-1 shadow-[0_6px_18px_rgba(11,52,60,0.14)] backdrop-blur-sm"
+          className="pointer-events-none absolute -top-5 right-1 z-20 h-[76px] w-[76px] rounded-full bg-white/82 p-1 shadow-[0_6px_18px_rgba(11,52,60,0.14)] backdrop-blur-sm"
         >
           <img
             src="./assets/images/compass-original.png"
-            alt="Brújula original Rancho Pirata · Conciencia y Pertenencia"
+            alt="Brújula original Rancho Pirata"
             className="w-full h-full object-contain"
           />
         </motion.div>
       </div>
 
-      {/* Selected Cay Popover Card */}
       <AnimatePresence mode="wait">
         {activePin && (
           <motion.div
@@ -179,12 +173,12 @@ export function InkRevealMap({ lang }: InkRevealMapProps) {
             initial={{ opacity: 0, y: 8, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.96 }}
-            className="mx-3 mt-2 rounded-2xl border border-[#0F7D8B]/20 bg-white/88 px-4 py-3 text-left shadow-[0_10px_28px_rgba(11,52,60,0.12)] backdrop-blur-md"
+            className="mx-3 mt-2.5 rounded-2xl border border-[#0F7D8B]/20 bg-white/90 px-4 py-3 text-left shadow-[0_10px_28px_rgba(11,52,60,0.12)] backdrop-blur-md"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
                 <Navigation className="h-3.5 w-3.5 text-[#0F7D8B]" />
-                <span className="text-[13.5px] font-extrabold text-[#0B343C]">
+                <span className="text-[14px] font-extrabold text-[#0B343C]">
                   {activePin.name}
                 </span>
               </div>
@@ -192,28 +186,23 @@ export function InkRevealMap({ lang }: InkRevealMapProps) {
                 {lang === "es" ? activePin.timeEs : activePin.timeEn}
               </span>
             </div>
-            <p className="mt-1 text-[12.5px] leading-snug text-[#4B656C]">
+            <p className="mt-1.5 text-[12.8px] leading-relaxed text-[#4B656C]">
               {lang === "es" ? activePin.descEs : activePin.descEn}
             </p>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Clean Google Maps Link */}
-      <div className="mt-2.5 flex justify-center">
-        <a
+      <div className="mt-3.5 flex justify-center">
+        <OriginButton
+          variant="outline"
+          size="sm"
           href="https://maps.google.com/?q=Parque+Nacional+Archipielago+de+Los+Roques+Venezuela"
           target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 text-[11.5px] font-semibold text-[#0F7D8B] border border-[#0F7D8B]/18 shadow-sm hover:bg-[#E6F6F8] transition-colors"
         >
           <MapPin className="h-3.5 w-3.5" />
-          <span>
-            {lang === "es"
-              ? "Toca un cayo o abre Google Maps · Los Roques"
-              : "Tap a cay or open Google Maps · Los Roques"}
-          </span>
-        </a>
+          <span>{lang === "es" ? "Ver Los Roques en Google Maps" : "Open Los Roques in Google Maps"}</span>
+        </OriginButton>
       </div>
     </div>
   );

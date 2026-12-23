@@ -61,7 +61,7 @@ export function GlobalFooter({ lang, onNavigate }: GlobalFooterProps) {
             : "Awareness & Belonging · Local boutique tour operator and tailored island experiences in Los Roques Archipelago National Park."}
         </p>
 
-        <div className="mt-6 grid grid-cols-[0.88fr_1.12fr] gap-4 border-t border-white/12 pt-5 text-[12px]">
+        <div className="mt-6 grid grid-cols-[0.76fr_1.24fr] gap-3.5 border-t border-white/12 pt-5 text-[12px]">
           <div className="flex flex-col gap-2">
             <h4 className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#74C7D2]">
               {isEs ? "Explora" : "Explore"}
@@ -82,7 +82,7 @@ export function GlobalFooter({ lang, onNavigate }: GlobalFooterProps) {
             <a href="https://wa.me/584241373226" target="_blank" rel="noopener noreferrer" className="hover:text-white">
               +58 424-1373226
             </a>
-            <a href="mailto:Ranchopiratabooking@gmail.com" className="text-[11px] break-all hover:text-white">
+            <a href="mailto:Ranchopiratabooking@gmail.com" className="text-[10.8px] whitespace-nowrap hover:text-white">
               Ranchopiratabooking@gmail.com
             </a>
             <a href="https://instagram.com/ranchopirata.losroques" target="_blank" rel="noopener noreferrer" className="text-[11.5px] hover:text-white">
@@ -130,7 +130,7 @@ export function GlobalFooter({ lang, onNavigate }: GlobalFooterProps) {
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ type: "spring", stiffness: 320, damping: 30 }}
-              className="w-full max-w-[430px] rounded-t-[28px] bg-[#FAFBFB] p-6 pb-8 text-[#172E35] shadow-2xl"
+              className="w-full max-w-[440px] rounded-t-[28px] bg-[#FAFBFB] p-6 pb-8 text-[#172E35] shadow-2xl"
             >
               <div className="flex items-center justify-between gap-3">
                 <h3 className="text-[19px] font-extrabold text-[#114B54]">
