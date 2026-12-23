@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+:root {
+  --rp-bg: #fafbfb;
+  --rp-surface: #ffffff;
+  --rp-teal: #0f7d8b;
+  --rp-teal-vivid: #1496a6;
+  --rp-petrol: #114b54;
+  --rp-deep: #0b343c;
+  --rp-aqua: #74c7d2;
+  --rp-foam: #e6f6f8;
+  --rp-ink: #172e35;
+  --rp-muted: #4b656c;
+  --rp-border: rgba(17, 75, 84, 0.13);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family:
+      -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+      "Helvetica Neue", system-ui, sans-serif;
+    color: var(--rp-ink);
+    background-color: var(--rp-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--rp-bg);
+    color: var(--rp-ink);
+    overflow-x: clip;
+  }
+}
+
+/* RangoT4 macOS Caret */
+.rp-caret {
+  display: inline-block;
+  width: 2.5px;
+  height: 0.88em;
+  margin-left: 3px;
+  vertical-align: -0.08em;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #74c7d2, #0f7d8b);
+  animation: rpCaretBlink 0.9s steps(1) infinite;
+}
+
+@keyframes rpCaretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* designali-in/shiny-button luminous sea border + moving sheen */
+@property --rp-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.rp-shiny-btn {
+  --rp-angle: 0deg;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(145deg, rgba(17, 75, 84, 0.86), rgba(11, 52, 60, 0.94)) padding-box,
+    conic-gradient(
+      from var(--rp-angle),
+      rgba(116, 199, 210, 0.25) 0deg,
+      rgba(116, 199, 210, 0.95) 60deg,
+      rgba(255, 255, 255, 0.95) 95deg,
+      rgba(15, 125, 139, 0.45) 140deg,
+      rgba(116, 199, 210, 0.2) 360deg
+    ) border-box;
+  box-shadow:
+    0 10px 26px rgba(11, 52, 60, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: rpSpinBorder 4.2s linear infinite;
+}
+
+.rp-shiny-btn--aqua {
+  background:
+    linear-gradient(145deg, rgba(116, 199, 210, 0.92), rgba(20, 150, 166, 0.92)) padding-box,
+    conic-gradient(
+      from var(--rp-angle),
+      rgba(255, 255, 255, 0.25) 0deg,
+      rgba(255, 255, 255, 0.98) 75deg,
+      rgba(116, 199, 210, 0.4) 150deg,
+      rgba(255, 255, 255, 0.25) 360deg
+    ) border-box;
+  box-shadow:
+    0 10px 26px rgba(15, 125, 139, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -2px 6px rgba(11, 52, 60, 0.18);
+}
+
+.rp-shiny-btn--glass {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.68), rgba(230, 246, 248, 0.56)) padding-box,
+    conic-gradient(
+      from var(--rp-angle),
+      rgba(15, 125, 139, 0.22) 0deg,
+      rgba(116, 199, 210, 0.95) 85deg,
+      rgba(15, 125, 139, 0.25) 180deg,
+      rgba(15, 125, 139, 0.22) 360deg
+    ) border-box;
+  box-shadow:
+    0 8px 22px rgba(11, 52, 60, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.rp-shiny-btn::after {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.36) 50%,
+    transparent 65%
+  );
+  transform: translateX(-110%);
+  animation: rpSheenSweep 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes rpSpinBorder {
+  to { --rp-angle: 360deg; }
+}
+
+@keyframes rpSheenSweep {
+  0%, 55% { transform: translateX(-110%); }
+  100% { transform: translateX(120%); }
+}
+
+/* Water-drop ripple keyframe for dock tap */
+@keyframes rpDropRipple {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.rp-drop-ripple {
+  animation: rpDropRipple 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle water shimmer on Hero shoreline wave */
+@keyframes rpWaveDrift {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  50% { transform: translateX(-18px) translateY(2px); }
+}
+
+@keyframes rpWaveDriftReverse {
+  0%, 100% { transform: translateX(-14px) translateY(0px); }
+  50% { transform: translateX(10px) translateY(-2px); }
+}
+
+.rp-wave-1 { animation: rpWaveDrift 6.5s ease-in-out infinite; }
+.rp-wave-2 { animation: rpWaveDriftReverse 8.5s ease-in-out infinite; }
+
+/* Subtle aerial sea motion for Los Roques Map & Pesca image */
+@keyframes rpSeaFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.015) rotate(0deg); }
+  33% { transform: translate3d(3px, -4px, 0) scale(1.028) rotate(0.35deg); }
+  66% { transform: translate3d(-3px, 2px, 0) scale(1.02) rotate(-0.3deg); }
+}
+
+.rp-sea-float {
+  animation: rpSeaFloat 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Hide scrollbars cleanly on touch carousels */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
