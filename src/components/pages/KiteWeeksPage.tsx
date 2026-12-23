@@ -145,12 +145,13 @@ export function KiteWeeksPage({
 
   return (
     <div className="relative z-10 w-full pb-12">
-      {/* Big Distinct Aerial Kite Video dissolving into Meridian Mist */}
+      {/* Full-Screen Aerial Kite Video + Luis PDF Edge + Continuous Bidirectional White Mist */}
       <HeroVideoBanner
         videoSrc="./assets/video/hero-kite.mp4"
         posterSrc="./assets/images/kite-hero-drone.jpg"
         caption={isEs ? "6 DÍAS · 5 NOCHES · TODO INCLUIDO" : "6 DAYS · 5 NIGHTS · ALL INCLUSIVE"}
-        dissolveTo="#F5FAFB"
+        showCenterLogo={false}
+        bidirectionalMist={true}
         logoDocked={logoDocked}
       />
 

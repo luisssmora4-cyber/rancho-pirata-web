@@ -17,6 +17,11 @@ const PHRASES_ES = [
   "Conciencia y pertenencia: el océano no se visita, se siente como hogar.",
   "Suelta el reloj en tierra y deja que el viento marque tu rumbo.",
   "En Los Roques cada banco de arena recuerda lo esencial de estar vivo.",
+  "El mar devuelve en calma todo lo que la prisa intenta quitarte.",
+  "Navegar sin prisa es la forma más honesta de volver a ti.",
+  "Donde el agua toca la arena blanca, el silencio también habla.",
+  "Quien escucha el viento aprende a fluir con cualquier marea.",
+  "Hay lugares que no solo se recorren: se llevan puestos para siempre.",
 ];
 
 const PHRASES_EN = [
@@ -25,6 +30,11 @@ const PHRASES_EN = [
   "Awareness & belonging: you don't visit the ocean, you come home to it.",
   "Leave your watch on shore and let the trade wind guide your day.",
   "In Los Roques every sandbar reminds you how simple it feels to be alive.",
+  "The sea returns in stillness everything hurry tries to take away.",
+  "Sailing without rush is the purest way back to yourself.",
+  "Where turquoise water meets white sand, silence becomes clarity.",
+  "Those who listen to the wind learn to move with every tide.",
+  "Some places are not just visited—you carry them within forever.",
 ];
 
 const RECAP_BACKGROUNDS = [
@@ -134,14 +144,16 @@ async function generateLosRoquesRecapPng(
 }
 
 /**
- * Sección Conciencia y Pertenencia inspirada en Signal.tsx + Recap de RANGO T4:
- * - Frase escrita en vivo con opción de generar otra frase
+ * Sección Conciencia y Pertenencia inspirada en RANGO T4:
+ * - Cada visitante recibe una frase distinta al azar al entrar (sin logo superior)
  * - Generador de Recap descargable (1080×1920) con foto real de Los Roques de fondo + la frase + logo oficial
  */
 export function ConcienciaRecapSection({ lang }: ConcienciaRecapSectionProps) {
   const isEs = lang === "es";
   const pool = isEs ? PHRASES_ES : PHRASES_EN;
-  const [phraseIdx, setPhraseIdx] = useState(0);
+  const [phraseIdx, setPhraseIdx] = useState(() =>
+    Math.floor(Math.random() * PHRASES_ES.length)
+  );
   const [bgIdx, setBgIdx] = useState(0);
   const [busy, setBusy] = useState(false);
   const [recap, setRecap] = useState<{ url: string; blob: Blob } | null>(null);
@@ -149,7 +161,12 @@ export function ConcienciaRecapSection({ lang }: ConcienciaRecapSectionProps) {
   const phrase = pool[phraseIdx % pool.length];
 
   const nextPhrase = () => {
-    setPhraseIdx((i) => (i + 1) % pool.length);
+    setPhraseIdx((prev) => {
+      if (pool.length <= 1) return 0;
+      let next = Math.floor(Math.random() * pool.length);
+      if (next === prev) next = (prev + 1) % pool.length;
+      return next;
+    });
   };
 
   const buildRecap = async (selectedBgIdx = bgIdx) => {
@@ -209,17 +226,11 @@ export function ConcienciaRecapSection({ lang }: ConcienciaRecapSectionProps) {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(7,35,41,0.62) 0%, rgba(11,52,60,0.52) 48%, rgba(7,35,41,0.88) 100%)",
+              "linear-gradient(180deg, rgba(7,35,41,0.58) 0%, rgba(11,52,60,0.5) 48%, rgba(7,35,41,0.88) 100%)",
           }}
         />
 
-        <div className="relative z-10 px-6 py-8 text-center text-white">
-          <img
-            src="./assets/images/compass-original.png"
-            alt="Brújula Rancho Pirata"
-            className="mx-auto mb-3 h-14 w-14 object-contain invert brightness-200 opacity-90"
-          />
-
+        <div className="relative z-10 px-6 py-9 text-center text-white">
           <span className="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.2em] text-[#74C7D2]">
             <Compass className="h-3.5 w-3.5" />
             {isEs ? "CONCIENCIA Y PERTENENCIA" : "AWARENESS & BELONGING"}

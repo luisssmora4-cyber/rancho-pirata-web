@@ -45,7 +45,7 @@ export function HomePage({
         videoSrc="./assets/video/hero-home.mp4"
         posterSrc="./assets/images/hero-vrinda-poster.jpg"
         caption="RANCHO PIRATA · SINCE 1997"
-        dissolveTo="#FAFBFB"
+        showCenterLogo={true}
         logoDocked={logoDocked}
       />
 
@@ -138,8 +138,9 @@ export function HomePage({
         <ScrollGradientPhoto
           src="./assets/images/pesca-barracuda.jpg"
           alt="Pescadores celebrando su captura en Los Roques"
-          heightClass="h-[365px]"
-          dissolveColor="#FAFBFB"
+          className="h-[385px]"
+          showTopEdge={true}
+          showBottomEdge={true}
         />
 
         <div className="px-5 pt-2">

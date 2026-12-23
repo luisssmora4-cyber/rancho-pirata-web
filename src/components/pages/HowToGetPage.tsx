@@ -6,7 +6,6 @@ import { TextEffect } from "@/components/effects/TextEffect";
 import { ShinyButton } from "@/components/effects/ShinyButton";
 import { OriginButton } from "@/components/effects/OriginButton";
 import { LiquidGlassAccordion } from "@/components/effects/LiquidGlassAccordion";
-import { ScrollGradientPhoto } from "@/components/effects/ScrollGradientPhoto";
 import type { Lang, PageId } from "@/components/effects/LiquidDockNavbar";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
@@ -84,12 +83,13 @@ export function HowToGetPage({ lang, logoDocked, onNavigate }: HowToGetPageProps
 
   return (
     <div className="relative z-10 w-full pb-12">
-      {/* Big Distinct Aerial Hero Video + Smooth Gradient Dissolve into Meridian Mist */}
+      {/* Full-Screen Aerial Hero Video + Luis PDF Edge + Continuous Bidirectional White Mist */}
       <HeroVideoBanner
         videoSrc="./assets/video/hero-llegar.mp4"
         posterSrc="./assets/images/how-plane.jpg"
         caption="MAIQUETÍA (CCS) → GRAN ROQUE (LRV)"
-        dissolveTo="#F5FAFB"
+        showCenterLogo={false}
+        bidirectionalMist={true}
         logoDocked={logoDocked}
       />
 
@@ -216,26 +216,6 @@ export function HowToGetPage({ lang, logoDocked, onNavigate }: HowToGetPageProps
           </div>
         </div>
       </section>
-
-      {/* Smooth Gradient Horizon Quote (ZERO jagged edges!) */}
-      <ScrollGradientPhoto
-        src="./assets/images/gallery-2.jpg"
-        alt="Horizonte sereno en Los Roques"
-        heightClass="h-[250px]"
-        dissolveColor="#F5FAFB"
-        className="mt-2"
-      >
-        <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#0B343C]/45 px-7 text-center">
-          <blockquote className="text-[16px] font-semibold leading-relaxed text-white drop-shadow">
-            {isEs
-              ? "«Tu propia Autorrealización es el mayor servicio que puedes brindar al mundo.»"
-              : "“Your own Self-Realization is the greatest service you can render the world.”"}
-            <cite className="mt-2 block text-[10.5px] font-bold not-italic uppercase tracking-[0.2em] text-[#74C7D2]">
-              — Sri Ramana Maharshi
-            </cite>
-          </blockquote>
-        </div>
-      </ScrollGradientPhoto>
     </div>
   );
 }

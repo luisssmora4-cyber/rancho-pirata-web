@@ -16,9 +16,9 @@ let vrindaShownThisVisit = false;
 
 /**
  * Ventana independiente a los 4 segundos:
- * - Cuadro con efecto de blur transparente con opacidad suave (cristal marino translúcido)
+ * - Cuadro puro con efecto blur transparente y opacidad suave (SIN imagen de playa y SIN logo arriba)
  * - Escritura rápida de la frase de Vrinda Hamal
- * - Luego pide teléfono y correo para recibir fechas y promociones + acceso rápido a WhatsApp
+ * - Pide teléfono y correo para recibir fechas y promociones
  */
 export function VrindaFourSecondModal({ lang }: VrindaFourSecondModalProps) {
   const [open, setOpen] = useState(false);
@@ -60,41 +60,29 @@ export function VrindaFourSecondModal({ lang }: VrindaFourSecondModalProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[115] flex items-center justify-center bg-[#061D22]/45 p-5 backdrop-blur-md"
+          className="fixed inset-0 z-[115] flex items-center justify-center bg-[#061D22]/30 p-5 backdrop-blur-sm"
           onClick={(e) => {
             if (e.target === e.currentTarget) setOpen(false);
           }}
         >
-          {/* Translucent frosted sea-glass card with soft opacity */}
+          {/* Pure Frosted Translucent Glass Card — NO beach image, NO top logo */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 18 }}
             transition={{ type: "spring", stiffness: 320, damping: 26 }}
-            className="relative w-full max-w-[366px] overflow-hidden rounded-[30px] border border-white/35 bg-[#0B343C]/68 text-white shadow-[0_24px_64px_rgba(6,29,34,0.42)] backdrop-blur-2xl"
+            className="relative w-full max-w-[366px] overflow-hidden rounded-[30px] border border-white/40 bg-[#0B343C]/46 text-white shadow-[0_24px_64px_rgba(6,29,34,0.34),inset_0_1px_1.5px_rgba(255,255,255,0.45)] backdrop-blur-2xl"
           >
-            <img
-              src="./assets/images/vrinda-wave.jpg"
-              alt="Mar de Los Roques"
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-22 mix-blend-luminosity"
-            />
-
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label={isEs ? "Cerrar ventana" : "Close"}
-              className="absolute right-3.5 top-3.5 z-20 flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white backdrop-blur-md hover:bg-white/25 cursor-pointer"
+              className="absolute right-3.5 top-3.5 z-20 flex h-8 w-8 items-center justify-center rounded-full border border-white/35 bg-white/15 text-white backdrop-blur-md hover:bg-white/25 cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
 
-            <div className="relative z-10 px-6 pb-6 pt-7 text-center">
-              <img
-                src="./assets/images/hogar-badge.png"
-                alt="Conciencia y Pertenencia"
-                className="mx-auto mb-3.5 h-14 w-auto object-contain opacity-92"
-              />
-
+            <div className="relative z-10 px-6 pb-6 pt-11 text-center">
               <TypedHeading
                 as="h3"
                 text={quote}
@@ -102,14 +90,14 @@ export function VrindaFourSecondModal({ lang }: VrindaFourSecondModalProps) {
                 triggerOnView={false}
                 start={open}
                 onDone={() => setQuoteDone(true)}
-                className="text-[21px] font-extrabold leading-[1.3] tracking-[-0.02em] text-white"
+                className="text-[22px] font-extrabold leading-[1.3] tracking-[-0.02em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.22)]"
               />
 
               <motion.p
                 initial={{ opacity: 0, y: 6 }}
                 animate={quoteDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
                 transition={{ duration: 0.3 }}
-                className="mt-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#74C7D2]"
+                className="mt-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#A9E8F0]"
               >
                 — Vrinda Hamal
               </motion.p>
@@ -123,7 +111,7 @@ export function VrindaFourSecondModal({ lang }: VrindaFourSecondModalProps) {
                 style={{ pointerEvents: quoteDone ? "auto" : "none" }}
               >
                 {submitted ? (
-                  <div className="rounded-2xl border border-[#74C7D2]/50 bg-white/12 p-4 text-center backdrop-blur-md">
+                  <div className="rounded-2xl border border-[#74C7D2]/50 bg-white/14 p-4 text-center backdrop-blur-md">
                     <CheckCircle2 className="mx-auto h-7 w-7 text-[#74C7D2]" />
                     <p className="mt-2 text-[13.5px] font-bold text-white">
                       {isEs
@@ -138,7 +126,7 @@ export function VrindaFourSecondModal({ lang }: VrindaFourSecondModalProps) {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2.5 inline-flex items-center gap-1.5 text-[12px] font-extrabold text-[#74C7D2] underline"
+                      className="mt-2.5 inline-flex items-center gap-1.5 text-[12px] font-extrabold text-[#A9E8F0] underline"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
                       {isEs ? "Hablar ahora por WhatsApp →" : "Chat now on WhatsApp →"}
@@ -146,31 +134,31 @@ export function VrindaFourSecondModal({ lang }: VrindaFourSecondModalProps) {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-2.5 text-left">
-                    <p className="text-center text-[12px] text-white/84 mb-2">
+                    <p className="text-center text-[12.5px] text-white/90 mb-2">
                       {isEs
                         ? "Déjanos tu teléfono y correo para recibir fechas y experiencias exclusivas:"
                         : "Leave your phone and email for upcoming dates & private departures:"}
                     </p>
                     <div className="relative">
-                      <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#74C7D2]" />
+                      <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A9E8F0]" />
                       <input
                         type="tel"
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder={isEs ? "Tu WhatsApp / Teléfono" : "Your WhatsApp / Phone"}
-                        className="w-full rounded-full border border-white/25 bg-white/14 py-2.5 pl-10 pr-4 text-[13px] text-white placeholder:text-white/60 outline-none backdrop-blur-md focus:border-[#74C7D2]"
+                        className="w-full rounded-full border border-white/32 bg-white/16 py-2.5 pl-10 pr-4 text-[13px] text-white placeholder:text-white/70 outline-none backdrop-blur-md focus:border-[#74C7D2]"
                       />
                     </div>
                     <div className="relative">
-                      <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#74C7D2]" />
+                      <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A9E8F0]" />
                       <input
                         type="email"
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder={isEs ? "Tu correo electrónico" : "Your email address"}
-                        className="w-full rounded-full border border-white/25 bg-white/14 py-2.5 pl-10 pr-4 text-[13px] text-white placeholder:text-white/60 outline-none backdrop-blur-md focus:border-[#74C7D2]"
+                        className="w-full rounded-full border border-white/32 bg-white/16 py-2.5 pl-10 pr-4 text-[13px] text-white placeholder:text-white/70 outline-none backdrop-blur-md focus:border-[#74C7D2]"
                       />
                     </div>
                     <ShinyButton type="submit" variant="aqua" size="md" fullWidth>
@@ -179,7 +167,7 @@ export function VrindaFourSecondModal({ lang }: VrindaFourSecondModalProps) {
                     <button
                       type="button"
                       onClick={() => setOpen(false)}
-                      className="block w-full pt-1 text-center text-[11.5px] font-medium text-white/68 hover:text-white cursor-pointer"
+                      className="block w-full pt-1 text-center text-[11.5px] font-medium text-white/75 hover:text-white cursor-pointer"
                     >
                       {isEs ? "Ahora no, explorar la web" : "Not now, explore site"}
                     </button>

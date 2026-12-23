@@ -1,209 +1,46 @@
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
-import { MapPin, Navigation } from "lucide-react";
-import { OriginButton } from "./OriginButton";
+import { motion } from "framer-motion";
 import type { Lang } from "./LiquidDockNavbar";
-
-interface CayPin {
-  id: string;
-  name: string;
-  x: string;
-  y: string;
-  timeEs: string;
-  timeEn: string;
-  descEs: string;
-  descEn: string;
-}
-
-const CAY_PINS: CayPin[] = [
-  {
-    id: "gran-roque",
-    name: "Gran Roque",
-    x: "76%",
-    y: "24%",
-    timeEs: "Base · Pista y Posadas",
-    timeEn: "Main Island · Airstrip & Inns",
-    descEs: "Tu puerta de entrada al archipiélago y sede de nuestras 4 posadas boutique.",
-    descEn: "Your gateway to the archipelago and home to our 4 curated boutique inns.",
-  },
-  {
-    id: "francisqui",
-    name: "Francisquí",
-    x: "82%",
-    y: "35%",
-    timeEs: "10 min en lancha",
-    timeEn: "10 min by boat",
-    descEs: "Piscina natural de aguas turquesas, snorkel y sesiones de kite.",
-    descEn: "Natural turquoise pool, snorkeling and kite sessions.",
-  },
-  {
-    id: "crasqui",
-    name: "Crasquí",
-    x: "56%",
-    y: "36%",
-    timeEs: "20 min en lancha",
-    timeEn: "20 min by boat",
-    descEs: "Arena blanca serena y almuerzo de playa con toldo estrella VIP.",
-    descEn: "Calm white sand beach and VIP star-canopy beach camp.",
-  },
-  {
-    id: "cayo-de-agua",
-    name: "Cayo de Agua",
-    x: "16%",
-    y: "66%",
-    timeEs: "45 min en lancha",
-    timeEn: "45 min by boat",
-    descEs: "El banco de arena más icónico del Caribe rodeado de dos mares.",
-    descEn: "The Caribbean's most iconic twin-sea sandbar.",
-  },
-];
 
 interface InkRevealMapProps {
   lang: Lang;
 }
 
+const GOOGLE_MAPS_LOS_ROQUES =
+  "https://maps.google.com/?q=Parque+Nacional+Archipielago+de+Los+Roques+Venezuela";
+
 /**
- * Página 2 — Mapa de Los Roques (aayush-duhan/ink-reveal):
- * - Usa el nuevo mapa 8K limpio de PAGINA WEB VRINDA (map-los-roques-8k.png)
- * - Empieza deformado y una gota revela la imagen progresivamente al hacer scroll
- * - Movimiento sutil del mar tipo toma aérea de noticias + brújula original
+ * Mapa de Los Roques (100% fiel al PDF original de Luis):
+ * - Sin animación de gota, sin pines y sin brújula
+ * - Aparece suavemente con opacidad (fade in) al llegar a la sección
+ * - Al tocar en cualquier punto del mapa, abre directamente Google Maps de Los Roques
  */
 export function InkRevealMap({ lang }: InkRevealMapProps) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const [activePin, setActivePin] = useState<CayPin | null>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start 88%", "center 46%"],
-  });
-
-  const clipPath = useTransform(
-    scrollYProgress,
-    [0, 0.25, 0.65, 1],
-    [
-      "circle(8% at 50% 18%)",
-      "circle(34% at 50% 44%)",
-      "circle(78% at 50% 50%)",
-      "circle(135% at 50% 50%)",
-    ]
-  );
-  const warpScale = useTransform(scrollYProgress, [0, 0.55, 1], [1.16, 1.05, 1]);
-  const warpSkew = useTransform(scrollYProgress, [0, 0.5, 1], [-4.5, -1.2, 0]);
-  const warpBlur = useTransform(scrollYProgress, [0, 0.5, 1], ["blur(6px)", "blur(1.5px)", "blur(0px)"]);
-  const dropletY = useTransform(scrollYProgress, [0, 0.35], [-18, 36]);
-  const dropletOpacity = useTransform(scrollYProgress, [0, 0.2, 0.42], [0.95, 0.88, 0]);
-  const compassRotate = useTransform(scrollYProgress, [0, 1], [-22, 0]);
-
   return (
-    <div ref={containerRef} className="relative w-full py-4">
-      <motion.div
-        style={{ y: dropletY, opacity: dropletOpacity }}
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 flex flex-col items-center"
+    <div className="relative w-full py-3 px-2">
+      <motion.a
+        href={GOOGLE_MAPS_LOS_ROQUES}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={
+          lang === "es"
+            ? "Abrir Parque Nacional Archipiélago Los Roques en Google Maps"
+            : "Open Los Roques Archipelago National Park in Google Maps"
+        }
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.9, ease: "easeOut" }}
+        whileTap={{ scale: 0.985 }}
+        className="block w-full cursor-pointer select-none"
       >
-        <div
-          className="h-7 w-5 rounded-[50%_50%_50%_50%/62%_62%_38%_38%] shadow-[0_6px_18px_rgba(15,125,139,0.45)]"
-          style={{
-            background: "radial-gradient(circle at 35% 32%, #E6F6F8 0%, #74C7D2 42%, #0F7D8B 100%)",
-          }}
-        />
-      </motion.div>
-
-      <div className="relative mx-auto w-full px-1">
-        <motion.div
-          style={{
-            clipPath,
-            scale: warpScale,
-            skewX: warpSkew,
-            filter: warpBlur,
-          }}
-          className="relative w-full overflow-visible"
-        >
-          <div className="rp-sea-float relative w-full">
-            <img
-              src="./assets/images/map-los-roques-8k.png"
-              alt="Mapa 8K completo del Parque Nacional Archipiélago Los Roques"
-              className="w-full h-auto object-contain select-none drop-shadow-[0_14px_24px_rgba(15,125,139,0.2)]"
-            />
-
-            {CAY_PINS.map((pin) => {
-              const isSelected = activePin?.id === pin.id;
-              return (
-                <button
-                  key={pin.id}
-                  type="button"
-                  onClick={() => setActivePin(isSelected ? null : pin)}
-                  style={{ left: pin.x, top: pin.y }}
-                  className="absolute -translate-x-1/2 -translate-y-1/2 z-20 group cursor-pointer"
-                  aria-label={pin.name}
-                >
-                  <span className="absolute -inset-2 rounded-full bg-[#74C7D2]/45 animate-ping" />
-                  <span
-                    className={`relative flex h-5 w-5 items-center justify-center rounded-full border-2 border-white shadow-md transition-transform ${
-                      isSelected
-                        ? "bg-[#0B343C] scale-125"
-                        : "bg-[#0F7D8B] group-hover:scale-110"
-                    }`}
-                  >
-                    <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </motion.div>
-
-        {/* Original Rancho Pirata Compass Rose */}
-        <motion.div
-          style={{ rotate: compassRotate }}
-          className="pointer-events-none absolute -top-5 right-1 z-20 h-[76px] w-[76px] rounded-full bg-white/82 p-1 shadow-[0_6px_18px_rgba(11,52,60,0.14)] backdrop-blur-sm"
-        >
+        <div className="rp-sea-float relative w-full">
           <img
-            src="./assets/images/compass-original.png"
-            alt="Brújula original Rancho Pirata"
-            className="w-full h-full object-contain"
+            src="./assets/images/map-los-roques-8k.png"
+            alt="Mapa completo del Parque Nacional Archipiélago Los Roques"
+            className="w-full h-auto object-contain drop-shadow-[0_12px_22px_rgba(15,125,139,0.18)]"
           />
-        </motion.div>
-      </div>
-
-      <AnimatePresence mode="wait">
-        {activePin && (
-          <motion.div
-            key={activePin.id}
-            initial={{ opacity: 0, y: 8, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 6, scale: 0.96 }}
-            className="mx-3 mt-2.5 rounded-2xl border border-[#0F7D8B]/20 bg-white/90 px-4 py-3 text-left shadow-[0_10px_28px_rgba(11,52,60,0.12)] backdrop-blur-md"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5">
-                <Navigation className="h-3.5 w-3.5 text-[#0F7D8B]" />
-                <span className="text-[14px] font-extrabold text-[#0B343C]">
-                  {activePin.name}
-                </span>
-              </div>
-              <span className="rounded-full bg-[#E6F6F8] px-2.5 py-0.5 text-[10.5px] font-bold text-[#0F7D8B]">
-                {lang === "es" ? activePin.timeEs : activePin.timeEn}
-              </span>
-            </div>
-            <p className="mt-1.5 text-[12.8px] leading-relaxed text-[#4B656C]">
-              {lang === "es" ? activePin.descEs : activePin.descEn}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <div className="mt-3.5 flex justify-center">
-        <OriginButton
-          variant="outline"
-          size="sm"
-          href="https://maps.google.com/?q=Parque+Nacional+Archipielago+de+Los+Roques+Venezuela"
-          target="_blank"
-        >
-          <MapPin className="h-3.5 w-3.5" />
-          <span>{lang === "es" ? "Ver Los Roques en Google Maps" : "Open Los Roques in Google Maps"}</span>
-        </OriginButton>
-      </div>
+        </div>
+      </motion.a>
     </div>
   );
 }

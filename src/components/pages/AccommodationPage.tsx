@@ -155,12 +155,12 @@ export function AccommodationPage({
 
   return (
     <div className="relative z-10 w-full pb-12">
-      {/* Big Distinct Hero Video + Smooth Gradient Dissolve */}
+      {/* Full-Screen Hero Video + Luis PDF Organic Brush Edge (no center logo) */}
       <HeroVideoBanner
         videoSrc="./assets/video/hero-posadas.mp4"
         posterSrc="./assets/images/stay-hero.jpg"
         caption={isEs ? "PENSIÓN COMPLETA · GRAN ROQUE" : "FULL BOARD · GRAN ROQUE"}
-        dissolveTo="#FAFBFB"
+        showCenterLogo={false}
         logoDocked={logoDocked}
       />
 

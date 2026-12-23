@@ -39,7 +39,8 @@ function parseHashPage(): PageId {
 export default function App() {
   const [page, setPage] = useState<PageId>(parseHashPage);
   const [lang, setLang] = useState<Lang>("es");
-  const [logoDocked, setLogoDocked] = useState(false);
+  const [scrolledPastIntro, setScrolledPastIntro] = useState(false);
+  const [onLightSurface, setOnLightSurface] = useState(false);
   const [lightbox, setLightbox] = useState<{ images: string[]; index: number }>({
     images: [],
     index: 0,
@@ -47,6 +48,8 @@ export default function App() {
 
   const isInIframe = typeof window !== "undefined" && window.self !== window.top;
   const useMeridianMist = page === "como-llegar" || page === "kite-weeks";
+  // Logo animation in center is ONLY on Inicio; on inner pages it stays docked top-left from start
+  const logoDocked = page !== "inicio" || scrolledPastIntro;
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -55,7 +58,8 @@ export default function App() {
   useEffect(() => {
     const onHash = () => {
       setPage(parseHashPage());
-      setLogoDocked(false);
+      setScrolledPastIntro(false);
+      setOnLightSurface(false);
       window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
     };
     window.addEventListener("hashchange", onHash);
@@ -64,7 +68,10 @@ export default function App() {
 
   useEffect(() => {
     const onScroll = () => {
-      setLogoDocked(window.scrollY > 155);
+      const y = window.scrollY || 0;
+      const vh = window.innerHeight || 844;
+      setScrolledPastIntro(y > 120);
+      setOnLightSurface(y > vh * 0.78);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -73,7 +80,8 @@ export default function App() {
 
   const navigate = (next: PageId) => {
     setPage(next);
-    setLogoDocked(false);
+    setScrolledPastIntro(false);
+    setOnLightSurface(false);
     const targetHash = next === "inicio" ? "#/" : `#/${next}`;
     if (window.location.hash !== targetHash) {
       window.history.pushState(null, "", targetHash);
@@ -104,13 +112,14 @@ export default function App() {
         {/* Dynamic Touch-Only Background: Meridian Mist on Llegar & Kite, Topography on White pages */}
         {useMeridianMist ? <MeridianMistBackground /> : <TopographyBackground />}
 
-        {/* Fast Auto-Hiding Liquid Glass Navbar + ES/EN Toggle + Docked Top-Left Logo */}
+        {/* Option A Navbar: Logo Left · Interactive Bar Centered · Fixed ES/EN Right */}
         <LiquidDockNavbar
           page={page}
           onNavigate={navigate}
           lang={lang}
           onToggleLang={() => setLang((l) => (l === "es" ? "en" : "es"))}
           logoDocked={logoDocked}
+          onLightSurface={onLightSurface}
         />
 
         {/* Active Page View */}

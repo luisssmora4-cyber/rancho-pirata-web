@@ -2,7 +2,6 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, Fish, MessageCircle, Shield } from "lucide-react";
 import { HeroVideoBanner } from "@/components/effects/HeroVideoBanner";
-import { ScrollGradientPhoto } from "@/components/effects/ScrollGradientPhoto";
 import { TypedHeading } from "@/components/effects/TypedHeading";
 import { TextEffect } from "@/components/effects/TextEffect";
 import { ShinyButton } from "@/components/effects/ShinyButton";
@@ -119,12 +118,12 @@ export function FishingPage({ lang, logoDocked, onNavigate }: FishingPageProps) 
 
   return (
     <div className="relative z-10 w-full pb-12">
-      {/* Big Distinct Hero Video + Smooth Gradient Dissolve */}
+      {/* Full-Screen Hero Video + Luis PDF Organic Brush Edge (no center logo) */}
       <HeroVideoBanner
         videoSrc="./assets/video/hero-pesca.mp4"
         posterSrc="./assets/images/pesca-barracuda.jpg"
         caption={isEs ? "PESCA EN LOS BAJOS · LOS ROQUES" : "FLATS & REEF FISHING · LOS ROQUES"}
-        dissolveTo="#FAFBFB"
+        showCenterLogo={false}
         logoDocked={logoDocked}
       />
 
@@ -277,23 +276,18 @@ export function FishingPage({ lang, logoDocked, onNavigate }: FishingPageProps) 
         </div>
       </section>
 
-      {/* Smooth Gradient Reef Close (ZERO jagged edges!) */}
-      <ScrollGradientPhoto
-        src="./assets/images/pesca-reef-banner.jpg"
-        alt="Arrecife y bancos de arena en Los Roques"
-        heightClass="h-[290px]"
-        dissolveColor="#FAFBFB"
-      >
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#0B343C]/62 px-6 text-center text-white">
-          <h2 className="text-[26px] font-extrabold leading-tight drop-shadow">
+      {/* Clean Photo-Free Conversion Close (keeps message + interactive buttons!) */}
+      <section className="px-5 pt-2 pb-4 text-center">
+        <div className="rounded-[28px] border border-[#114B54]/14 bg-white/82 px-5 py-7 shadow-[0_12px_32px_rgba(11,52,60,0.08)] backdrop-blur-md">
+          <h2 className="text-[27px] font-extrabold leading-tight tracking-[-0.02em] text-[#0F7D8B]">
             {isEs ? "¡Reserva tu fecha de pesca!" : "Reserve your fishing day!"}
           </h2>
-          <p className="mt-2 max-w-[300px] text-[13.5px] leading-relaxed text-white/88">
+          <p className="mx-auto mt-2.5 max-w-[300px] text-[13.8px] leading-[1.62] text-[#4B656C]">
             {isEs
               ? "Indícanos modalidad, nivel y fechas para preparar embarcación y guía."
               : "Share your modality, level & dates to set up your boat & guide."}
           </p>
-          <div className="mt-4 flex flex-wrap justify-center gap-2.5">
+          <div className="mt-5 flex flex-wrap justify-center gap-2.5">
             <ShinyButton
               variant="aqua"
               size="sm"
@@ -308,7 +302,7 @@ export function FishingPage({ lang, logoDocked, onNavigate }: FishingPageProps) 
               <ArrowRight className="h-3.5 w-3.5" />
             </ShinyButton>
             <OriginButton
-              variant="outline"
+              variant="blue"
               size="sm"
               onClick={() => onNavigate("alojamiento")}
             >
@@ -316,7 +310,7 @@ export function FishingPage({ lang, logoDocked, onNavigate }: FishingPageProps) 
             </OriginButton>
           </div>
         </div>
-      </ScrollGradientPhoto>
+      </section>
     </div>
   );
 }

@@ -1,80 +1,99 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { getBrushMaskStyle, type BrushEdgeMode } from "@/lib/brushMask";
 
 interface ScrollGradientPhotoProps {
   src: string;
   alt: string;
-  heightClass?: string;
-  dissolveColor?: string;
   className?: string;
-  floatMotion?: boolean;
+  imgClassName?: string;
+  showTopEdge?: boolean;
+  showBottomEdge?: boolean;
+  /** Optional symmetric white mist fading both upward & downward on MeridianMist pages */
+  bidirectionalMist?: boolean;
+  /** Kept for compatibility — background now shows naturally through transparent CSS mask */
+  dissolveTo?: string;
   children?: React.ReactNode;
 }
 
 /**
- * cycloto/scroll-gradient-reveal para fotografías full-bleed (Pesca, citas, cierres):
- * - CERO bordes recortados ni dientes pixelados
- * - Transición suave en degradado orgánico arriba y abajo hacia el fondo de la página
- * - Colina de revelación difuminada al hacer scroll + sutil movimiento de mar
+ * Imagen editorial con el borde orgánico exacto extraído del PDF de Luis (Retina 1170px,
+ * transparencia real con mask-image, cero pixelación) + leve movimiento parallax marino al hacer scroll.
  */
 export function ScrollGradientPhoto({
   src,
   alt,
-  heightClass = "h-[360px]",
-  dissolveColor = "#FAFBFB",
   className,
-  floatMotion = true,
+  imgClassName,
+  showTopEdge = true,
+  showBottomEdge = true,
+  bidirectionalMist = false,
   children,
 }: ScrollGradientPhotoProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start end", "center center"],
+    offset: ["start end", "end start"],
   });
 
-  const revealOpacity = useTransform(scrollYProgress, [0, 0.75], [0.25, 1]);
-  const revealScale = useTransform(scrollYProgress, [0, 1], [1.08, 1.0]);
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [-12, 12]);
+  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.05, 1.01, 1.04]);
+
+  const edgeMode: BrushEdgeMode =
+    showTopEdge && showBottomEdge
+      ? "both"
+      : showTopEdge
+        ? "top"
+        : showBottomEdge
+          ? "bottom"
+          : "none";
 
   return (
-    <div
+    <motion.div
       ref={ref}
-      className={cn("relative w-full overflow-hidden", heightClass, className)}
+      initial={{ opacity: 0.25 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+      className={cn("relative w-full", className)}
     >
-      <motion.div
-        style={{ opacity: revealOpacity, scale: revealScale }}
-        className="h-full w-full will-change-transform"
+      {/* Masked Photo Container with Luis's EXACT PDF brush edges */}
+      <div
+        style={getBrushMaskStyle(edgeMode, 56)}
+        className="relative h-full w-full overflow-hidden"
       >
-        <img
+        <motion.img
           src={src}
           alt={alt}
           loading="lazy"
-          className={cn(
-            "h-full w-full object-cover object-center",
-            floatMotion && "rp-sea-float"
-          )}
+          style={{ y: parallaxY, scale }}
+          className={cn("h-full w-full object-cover will-change-transform", imgClassName)}
         />
-      </motion.div>
+        {children}
+      </div>
 
-      {/* Soft top gradient feather into page canvas */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 inset-x-0 z-10 h-20"
-        style={{
-          background: `linear-gradient(180deg, ${dissolveColor} 0%, rgba(250,251,251,0.55) 45%, transparent 100%)`,
-        }}
-      />
-
-      {/* Soft bottom gradient hill feather into page canvas (cycloto style, no jagged edges!) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 inset-x-0 z-10 h-24"
-        style={{
-          background: `linear-gradient(0deg, ${dissolveColor} 0%, rgba(250,251,251,0.68) 42%, transparent 100%)`,
-        }}
-      />
-
-      {children}
-    </div>
+      {/* Optional symmetric white mist top & bottom (fades smoothly both ways on MeridianMist pages) */}
+      {bidirectionalMist && showTopEdge && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-6 inset-x-0 z-10 h-14"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.52) 50%, rgba(255,255,255,0) 100%)",
+          }}
+        />
+      )}
+      {bidirectionalMist && showBottomEdge && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-6 inset-x-0 z-10 h-14"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.52) 50%, rgba(255,255,255,0) 100%)",
+          }}
+        />
+      )}
+    </motion.div>
   );
 }

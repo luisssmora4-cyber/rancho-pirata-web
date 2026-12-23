@@ -78,12 +78,12 @@ export function ContactPage({ lang, logoDocked }: ContactPageProps) {
 
   return (
     <div className="relative z-10 w-full pb-4">
-      {/* Big Distinct Hero Video + Smooth Gradient Dissolve */}
+      {/* Full-Screen Hero Video + Luis PDF Organic Brush Edge (no center logo) */}
       <HeroVideoBanner
         videoSrc="./assets/video/hero-contacto.mp4"
         posterSrc="./assets/images/boat-contact.jpg"
         caption="CONCIERGE DIRECTO · GRAN ROQUE"
-        dissolveTo="#FAFBFB"
+        showCenterLogo={false}
         logoDocked={logoDocked}
       />
 
