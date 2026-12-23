@@ -63,7 +63,7 @@ export function LiquidDockNavbar({
   logoDocked,
   onLightSurface,
 }: LiquidDockNavbarProps) {
-  const [navHidden, setNavHidden] = useState(false);
+  const [navHidden, setNavHidden] = useState(true);
   const [ripple, setRipple] = useState<{ id: PageId; key: number } | null>(null);
   const [logoPulse, setLogoPulse] = useState(false);
   const lastYRef = useRef(0);
@@ -75,11 +75,9 @@ export function LiquidDockNavbar({
       const y = window.scrollY || 0;
       const delta = y - lastYRef.current;
 
-      if (y < 70) {
-        setNavHidden(false);
-      } else if (delta > 8 && y > 140) {
+      if (delta > 8 && y > 120) {
         setNavHidden(true);
-      } else if (delta < -6) {
+      } else if (delta < -10 && y > 240) {
         setNavHidden(false);
       }
       lastYRef.current = y;
@@ -90,12 +88,15 @@ export function LiquidDockNavbar({
   }, []);
 
   useEffect(() => {
-    setNavHidden(false);
+    setNavHidden(true);
     lastYRef.current = 0;
   }, [page]);
 
   const handleDockTap = (id: PageId) => {
     setRipple({ id, key: Date.now() });
+    if (id === page) {
+      setNavHidden(true);
+    }
     onNavigate(id);
   };
 

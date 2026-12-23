@@ -41,7 +41,7 @@ export function HeroVideoBanner({
   const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const userMutedRef = useRef(false);
-  const [audioOn, setAudioOn] = useState(false);
+  const [audioOn, setAudioOn] = useState(enableScrollAudio);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -64,6 +64,8 @@ export function HeroVideoBanner({
       return;
     }
 
+    userMutedRef.current = false;
+
     const computeScrollVolume = () => {
       const vh = window.innerHeight || 844;
       const y = window.scrollY || 0;
@@ -80,14 +82,13 @@ export function HeroVideoBanner({
       }
       const vol = computeScrollVolume();
       video.volume = Math.min(Math.max(vol, 0), 1);
-      if (vol <= 0.008 && !video.muted) {
-        video.volume = 0;
-      }
     };
 
-    // Try unmuted autoplay first; if browser autoplay policy blocks sound, start muted and unlock on first tap
+    // Start immediately with audio active; only fall back to muted + instant first-gesture unlock if browser blocks unmuted autoplay
     const tryPlayWithSound = async () => {
+      if (userMutedRef.current) return;
       try {
+        video.defaultMuted = false;
         video.muted = false;
         video.volume = computeScrollVolume();
         await video.play();
@@ -98,33 +99,50 @@ export function HeroVideoBanner({
         try {
           await video.play();
         } catch {
-          // Wait for user interaction
+          // Wait for first interaction
         }
       }
     };
 
     void tryPlayWithSound();
 
+    const onCanPlay = () => {
+      if (!userMutedRef.current && video.paused) {
+        void tryPlayWithSound();
+      }
+    };
+
     const unlockOnInteraction = () => {
       if (userMutedRef.current || !video) return;
-      const vol = computeScrollVolume();
-      if (vol <= 0.02) return;
+      video.defaultMuted = false;
       video.muted = false;
-      video.volume = vol;
+      video.volume = computeScrollVolume();
       video
         .play()
-        .then(() => setAudioOn(true))
+        .then(() => {
+          setAudioOn(true);
+          window.removeEventListener("pointerdown", unlockOnInteraction, true);
+          window.removeEventListener("touchstart", unlockOnInteraction, true);
+          window.removeEventListener("click", unlockOnInteraction, true);
+          window.removeEventListener("keydown", unlockOnInteraction, true);
+        })
         .catch(() => {});
     };
 
+    video.addEventListener("canplay", onCanPlay);
     window.addEventListener("scroll", syncVolume, { passive: true });
-    window.addEventListener("pointerdown", unlockOnInteraction, { once: true, passive: true });
-    window.addEventListener("touchstart", unlockOnInteraction, { once: true, passive: true });
+    window.addEventListener("pointerdown", unlockOnInteraction, { capture: true, passive: true });
+    window.addEventListener("touchstart", unlockOnInteraction, { capture: true, passive: true });
+    window.addEventListener("click", unlockOnInteraction, { capture: true, passive: true });
+    window.addEventListener("keydown", unlockOnInteraction, { capture: true, passive: true });
 
     return () => {
+      video.removeEventListener("canplay", onCanPlay);
       window.removeEventListener("scroll", syncVolume);
-      window.removeEventListener("pointerdown", unlockOnInteraction);
-      window.removeEventListener("touchstart", unlockOnInteraction);
+      window.removeEventListener("pointerdown", unlockOnInteraction, true);
+      window.removeEventListener("touchstart", unlockOnInteraction, true);
+      window.removeEventListener("click", unlockOnInteraction, true);
+      window.removeEventListener("keydown", unlockOnInteraction, true);
       video.muted = true;
     };
   }, [enableScrollAudio, videoSrc]);
