@@ -10,16 +10,14 @@ interface ScrollGradientPhotoProps {
   imgClassName?: string;
   showTopEdge?: boolean;
   showBottomEdge?: boolean;
-  /** Optional symmetric white mist fading both upward & downward on MeridianMist pages */
-  bidirectionalMist?: boolean;
-  /** Kept for compatibility — background now shows naturally through transparent CSS mask */
-  dissolveTo?: string;
   children?: React.ReactNode;
 }
 
 /**
- * Imagen editorial con el borde orgánico exacto extraído del PDF de Luis (Retina 1170px,
- * transparencia real con mask-image, cero pixelación) + leve movimiento parallax marino al hacer scroll.
+ * Imagen editorial full-bleed con el borde orgánico exacto del PDF de Luis (Retina 1170px,
+ * transparencia real con mask-image). La fotografía interior se sobredimensiona verticalmente
+ * (+16% con overflow-hidden) para que SIEMPRE cubra por completo hasta las últimas cerdas del
+ * borde inferior y superior sin quedar jamás corta.
  */
 export function ScrollGradientPhoto({
   src,
@@ -28,7 +26,6 @@ export function ScrollGradientPhoto({
   imgClassName,
   showTopEdge = true,
   showBottomEdge = true,
-  bidirectionalMist = false,
   children,
 }: ScrollGradientPhotoProps) {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -37,8 +34,9 @@ export function ScrollGradientPhoto({
     offset: ["start end", "end start"],
   });
 
-  const parallaxY = useTransform(scrollYProgress, [0, 1], [-12, 12]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.05, 1.01, 1.04]);
+  // Gentle parallax bounded well inside the oversized image so edges NEVER separate from the brush mask
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [-8, 8]);
+  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.12, 1.08, 1.11]);
 
   const edgeMode: BrushEdgeMode =
     showTopEdge && showBottomEdge
@@ -60,7 +58,7 @@ export function ScrollGradientPhoto({
     >
       {/* Masked Photo Container with Luis's EXACT PDF brush edges */}
       <div
-        style={getBrushMaskStyle(edgeMode, 56)}
+        style={getBrushMaskStyle(edgeMode, 60)}
         className="relative h-full w-full overflow-hidden"
       >
         <motion.img
@@ -68,32 +66,13 @@ export function ScrollGradientPhoto({
           alt={alt}
           loading="lazy"
           style={{ y: parallaxY, scale }}
-          className={cn("h-full w-full object-cover will-change-transform", imgClassName)}
+          className={cn(
+            "absolute inset-0 h-full w-full object-cover object-center will-change-transform",
+            imgClassName
+          )}
         />
         {children}
       </div>
-
-      {/* Optional symmetric white mist top & bottom (fades smoothly both ways on MeridianMist pages) */}
-      {bidirectionalMist && showTopEdge && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-6 inset-x-0 z-10 h-14"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.52) 50%, rgba(255,255,255,0) 100%)",
-          }}
-        />
-      )}
-      {bidirectionalMist && showBottomEdge && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-6 inset-x-0 z-10 h-14"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.52) 50%, rgba(255,255,255,0) 100%)",
-          }}
-        />
-      )}
     </motion.div>
   );
 }

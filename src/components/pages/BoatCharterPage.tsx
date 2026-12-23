@@ -117,34 +117,34 @@ export function BoatCharterPage({
 
   return (
     <div className="relative z-10 w-full pb-12">
-      {/* Full-Screen Hero Video + Luis PDF Organic Brush Edge (no center logo) */}
+      {/* Full-Screen Hero Video (same-video poster, NO caption, NO center logo) */}
       <HeroVideoBanner
         videoSrc="./assets/video/hero-lanchas.mp4"
-        posterSrc="./assets/images/boat-hero-canopy.jpg"
-        caption="FULL DAY BOAT · CAYOS & SNORKEL"
+        posterSrc="./assets/video/poster-lanchas.jpg"
         showCenterLogo={false}
+        showCaption={false}
         logoDocked={logoDocked}
       />
 
-      <section className="px-5 pt-2 pb-7 text-center">
-        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0F7D8B]">
+      <section className="relative z-20 mx-auto max-w-[960px] px-5 lg:px-8 pt-8 lg:pt-14 pb-7 lg:pb-12 text-center">
+        <p className="text-[11px] lg:text-[13px] font-bold uppercase tracking-[0.2em] text-[#0F7D8B]">
           {isEs ? "ALQUILER DE LANCHA PRIVADA" : "PRIVATE BOAT CHARTER"}
         </p>
         <TypedHeading
           as="h1"
           speed={32}
           text={isEs ? "Un día entero\nen el mar" : "A full day\nout at sea"}
-          className="mt-2 text-[40px] font-extrabold leading-[1.06] tracking-[-0.025em] text-[#0F7D8B]"
+          className="mt-2 text-[40px] lg:text-[58px] font-extrabold leading-[1.06] tracking-[-0.025em] text-[#0F7D8B]"
         />
         <TextEffect
-          className="mx-auto mt-3.5 max-w-[335px] text-[14.2px] leading-[1.68] tracking-[0.008em] text-[#4B656C]"
+          className="mx-auto mt-3.5 max-w-[335px] lg:max-w-[580px] text-[14.2px] lg:text-[17px] leading-[1.68] tracking-[0.008em] text-[#4B656C]"
           text={
             isEs
               ? "**Capitán local, campamento con toldo estrella y navegación hasta el atardecer.** Mini tours, kite safaris y traslados privados."
               : "**Local captain, star-canopy beach camp and sunset navigation.** Mini tours, kite safaris and private transfers."
           }
         />
-        <div className="mt-5 flex justify-center">
+        <div className="mt-5 lg:mt-7 flex justify-center">
           <ShinyButton variant="petrol" href="#reserva-lancha">
             <Anchor className="h-4 w-4" />
             {isEs ? "Reservar mi lancha" : "Book my boat"}
@@ -152,33 +152,33 @@ export function BoatCharterPage({
         </div>
       </section>
 
-      {/* reacthive/card-deal — Así transcurre tu día a bordo */}
-      <section className="px-5 pb-8">
-        <h2 className="mb-4 text-center text-[27px] font-extrabold tracking-[-0.02em] text-[#114B54]">
+      {/* reacthive/card-deal — 2x2 Mobile / 4-across PC */}
+      <section className="relative z-20 mx-auto max-w-[1140px] px-5 lg:px-8 pb-8 lg:pb-14">
+        <h2 className="mb-4 lg:mb-7 text-center text-[27px] lg:text-[38px] font-extrabold tracking-[-0.02em] text-[#114B54]">
           {isEs ? "Así transcurre tu día a bordo" : "Your day on board"}
         </h2>
         <CardDealGrid items={timeline} isEs={isEs} onSelect={onOpenLightbox} />
       </section>
 
-      {/* 3 Custom Routes */}
-      <section className="px-5 pb-7">
-        <h2 className="mb-4 text-center text-[27px] font-extrabold tracking-[-0.02em] text-[#114B54]">
+      {/* 3 Custom Routes — 3 columns on PC */}
+      <section className="relative z-20 mx-auto max-w-[1100px] px-5 lg:px-8 pb-7 lg:pb-12">
+        <h2 className="mb-4 lg:mb-7 text-center text-[27px] lg:text-[38px] font-extrabold tracking-[-0.02em] text-[#114B54]">
           {isEs ? "Rutas que puedes armar" : "Custom island routes"}
         </h2>
-        <div className="flex flex-col gap-3">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 lg:gap-5">
           {routes.map((r) => (
             <div
               key={r.id}
-              className="flex items-start gap-3.5 rounded-[22px] border border-[#114B54]/12 bg-white/82 p-4 shadow-[0_8px_22px_rgba(11,52,60,0.05)] backdrop-blur-md"
+              className="flex items-start gap-3.5 rounded-[22px] border border-[#114B54]/12 bg-white/82 p-4 lg:p-5 shadow-[0_8px_22px_rgba(11,52,60,0.05)] backdrop-blur-md"
             >
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E6F6F8] text-[12px] font-extrabold text-[#0F7D8B]">
                 {r.id}
               </span>
               <div>
-                <h3 className="text-[15.5px] font-extrabold text-[#114B54]">
+                <h3 className="text-[15.5px] lg:text-[17.5px] font-extrabold text-[#114B54]">
                   {isEs ? r.titleEs : r.titleEn}
                 </h3>
-                <p className="mt-1 text-[13px] leading-[1.55] text-[#4B656C]">
+                <p className="mt-1 text-[13px] lg:text-[14px] leading-[1.55] text-[#4B656C]">
                   {isEs ? r.descEs : r.descEn}
                 </p>
               </div>
@@ -187,20 +187,20 @@ export function BoatCharterPage({
         </div>
       </section>
 
-      {/* 6 Clear Inclusions */}
-      <section className="px-5 pb-8">
-        <div className="flex items-center justify-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-[#0F7D8B]">
+      {/* 6 Clear Inclusions — 3 columns on PC */}
+      <section className="relative z-20 mx-auto max-w-[1040px] px-5 lg:px-8 pb-8 lg:pb-14">
+        <div className="flex items-center justify-center gap-1.5 text-[10.5px] lg:text-[12px] font-extrabold uppercase tracking-[0.18em] text-[#0F7D8B]">
           <Sun className="h-3.5 w-3.5" />
           {isEs ? "SERVICIO COMPLETO" : "ALL SET ON BOARD"}
         </div>
-        <h2 className="mt-1 mb-4 text-center text-[27px] font-extrabold tracking-[-0.02em] text-[#114B54]">
+        <h2 className="mt-1 mb-4 lg:mb-7 text-center text-[27px] lg:text-[38px] font-extrabold tracking-[-0.02em] text-[#114B54]">
           {isEs ? "Todo listo a bordo" : "Included on your boat"}
         </h2>
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 lg:gap-4">
           {inclusions.map((inc) => (
             <div
               key={inc}
-              className="flex items-start gap-2 rounded-[18px] border border-[#114B54]/12 bg-white/84 p-3.5 text-[12.5px] font-semibold leading-snug text-[#172E35]"
+              className="flex items-start gap-2 rounded-[18px] border border-[#114B54]/12 bg-white/84 p-3.5 lg:p-4 text-[12.5px] lg:text-[14px] font-semibold leading-snug text-[#172E35]"
             >
               <span className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#E6F6F8] text-[#0F7D8B]">
                 <Check className="h-3 w-3 stroke-[2.8]" />
@@ -212,13 +212,13 @@ export function BoatCharterPage({
       </section>
 
       {/* Direct Booking Card */}
-      <section id="reserva-lancha" className="px-5">
-        <div className="rounded-[28px] bg-[#0B343C] p-5 text-white shadow-[0_18px_44px_rgba(11,52,60,0.26)]">
+      <section id="reserva-lancha" className="relative z-20 mx-auto max-w-[740px] px-5 lg:px-8">
+        <div className="rounded-[28px] bg-[#0B343C] p-5 lg:p-9 text-white shadow-[0_18px_44px_rgba(11,52,60,0.26)]">
           <div className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-[#74C7D2]">
             <Compass className="h-3.5 w-3.5" />
             {isEs ? "RESERVA DIRECTA" : "EXPRESS RESERVATION"}
           </div>
-          <h2 className="mt-1.5 text-[26px] font-extrabold leading-tight">
+          <h2 className="mt-1.5 text-[26px] lg:text-[34px] font-extrabold leading-tight">
             {isEs ? "Reserva tu fecha en el mar" : "Reserve your day at sea"}
           </h2>
 

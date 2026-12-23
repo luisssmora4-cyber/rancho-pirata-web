@@ -213,8 +213,8 @@ export function ConcienciaRecapSection({ lang }: ConcienciaRecapSectionProps) {
   };
 
   return (
-    <section className="px-5 py-7">
-      <div className="relative overflow-hidden rounded-[30px] border border-white/60 shadow-[0_18px_46px_rgba(11,52,60,0.18)]">
+    <section className="px-5 lg:px-8 py-7 lg:py-12">
+      <div className="relative mx-auto w-full lg:max-w-[940px] overflow-hidden rounded-[30px] lg:rounded-[36px] border border-white/60 shadow-[0_18px_46px_rgba(11,52,60,0.18)]">
         {/* Real Los Roques background behind the phrase */}
         <img
           src={RECAP_BACKGROUNDS[bgIdx].src}
@@ -230,19 +230,19 @@ export function ConcienciaRecapSection({ lang }: ConcienciaRecapSectionProps) {
           }}
         />
 
-        <div className="relative z-10 px-6 py-9 text-center text-white">
-          <span className="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.2em] text-[#74C7D2]">
+        <div className="relative z-10 px-6 lg:px-14 py-9 lg:py-16 text-center text-white">
+          <span className="inline-flex items-center gap-1.5 text-[10.5px] lg:text-[12px] font-extrabold uppercase tracking-[0.2em] text-[#74C7D2]">
             <Compass className="h-3.5 w-3.5" />
             {isEs ? "CONCIENCIA Y PERTENENCIA" : "AWARENESS & BELONGING"}
           </span>
 
-          <div className="mt-4 min-h-[104px] flex items-center justify-center">
+          <div className="mt-4 min-h-[104px] lg:min-h-[120px] flex items-center justify-center">
             <TypedHeading
               key={`${lang}-${phraseIdx}`}
               as="h2"
               speed={26}
               text={`«${phrase}»`}
-              className="text-[24px] font-extrabold leading-[1.28] tracking-[-0.02em] text-white drop-shadow"
+              className="max-w-[700px] text-[24px] lg:text-[36px] font-extrabold leading-[1.26] tracking-[-0.02em] text-white drop-shadow"
             />
           </div>
 

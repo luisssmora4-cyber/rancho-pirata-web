@@ -39,24 +39,25 @@ export function HomePage({
   return (
     <div className="relative z-10 w-full pb-12">
       {/* ================================================================ */}
-      {/* PORTADA B-1 · VIDEO REAL GRANDE + LOGO LIQUID REVEAL + DEGRADADO */}
+      {/* PORTADA B-1 · VIDEO 100% PANTALLA + LOGO LIQUID + FRASE PORTADA  */}
       {/* ================================================================ */}
       <HeroVideoBanner
         videoSrc="./assets/video/hero-home.mp4"
-        posterSrc="./assets/images/hero-vrinda-poster.jpg"
+        posterSrc="./assets/video/poster-home.jpg"
         caption="RANCHO PIRATA · SINCE 1997"
         showCenterLogo={true}
+        showCaption={true}
         logoDocked={logoDocked}
       />
 
       {/* ================================================================ */}
       {/* PÁGINA 1 — PRESENTACIÓN                                          */}
       {/* ================================================================ */}
-      <section className="px-5 pt-2 pb-8 text-center">
-        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#4B656C]">
+      <section className="relative z-20 mx-auto max-w-[960px] px-5 lg:px-8 pt-8 lg:pt-14 pb-8 lg:pb-12 text-center">
+        <p className="text-[11px] lg:text-[13px] font-bold uppercase tracking-[0.22em] text-[#4B656C]">
           LOS ROQUES · VENEZUELA
         </p>
-        <p className="mt-2.5 text-[14px] font-semibold tracking-[0.01em] text-[#172E35]">
+        <p className="mt-2.5 text-[14px] lg:text-[17px] font-semibold tracking-[0.01em] text-[#172E35]">
           {isEs
             ? "Vuelos, hospedaje, lanchas, kite y snorkel."
             : "Flights, boutique inns, boats, kite & snorkeling."}
@@ -67,12 +68,12 @@ export function HomePage({
             as="h1"
             speed={34}
             text={isEs ? "Planifica con\nRancho Pirata" : "Plan your trip with\nRancho Pirata"}
-            className="text-[43px] font-extrabold leading-[1.06] tracking-[-0.025em] text-[#0F7D8B]"
+            className="text-[43px] lg:text-[64px] font-extrabold leading-[1.06] tracking-[-0.025em] text-[#0F7D8B]"
           />
         </div>
 
         <TextEffect
-          className="mx-auto mt-4 max-w-[340px] text-[14.5px] leading-[1.68] tracking-[0.008em] text-[#4B656C]"
+          className="mx-auto mt-4 max-w-[340px] lg:max-w-[580px] text-[14.5px] lg:text-[17.5px] leading-[1.68] tracking-[0.008em] text-[#4B656C]"
           text={
             isEs
               ? "**Nosotros** creamos experiencias todo incluido **en el Parque Nacional Archipiélago de Los Roques.**"
@@ -81,7 +82,7 @@ export function HomePage({
         />
 
         {/* Primary Important CTAs -> ShinyButton */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-6 lg:mt-8 flex flex-wrap items-center justify-center gap-3 lg:gap-4">
           <ShinyButton variant="petrol" size="md" onClick={() => onNavigate("contacto")}>
             {isEs ? "Cotiza" : "Get a Quote"}
             <ArrowRight className="h-4 w-4" />
@@ -94,13 +95,13 @@ export function HomePage({
       </section>
 
       {/* ================================================================ */}
-      {/* PÁGINA 2 — MAPA 8K DE LOS ROQUES (INK-REVEAL + BRÚJULA ORIGINAL) */}
+      {/* PÁGINA 2 — MAPA 8K DE LOS ROQUES (OPACIDAD CON CURVA -> MAPS)    */}
       {/* ================================================================ */}
-      <section className="px-4 pt-1 pb-9 text-center">
+      <section className="relative z-20 mx-auto max-w-[960px] px-4 lg:px-8 pt-1 pb-9 lg:pb-14 text-center">
         <InkRevealMap lang={lang} />
 
         <TextEffect
-          className="mx-auto mt-5 max-w-[340px] px-2 text-[14.2px] leading-[1.68] tracking-[0.008em] text-[#4B656C]"
+          className="mx-auto mt-5 max-w-[340px] lg:max-w-[600px] px-2 text-[14.2px] lg:text-[17px] leading-[1.68] tracking-[0.008em] text-[#4B656C]"
           text={
             isEs
               ? "**Equipo roqueño que conoce cada rincón del parque.** Posadas desde cómodas hasta exclusivas, adaptadas a tus fechas y estilo."
@@ -108,7 +109,7 @@ export function HomePage({
           }
         />
 
-        <div className="mt-5 flex justify-center">
+        <div className="mt-5 lg:mt-7 flex justify-center">
           <OriginButton variant="blue" size="md" onClick={() => onNavigate("como-llegar")}>
             {isEs ? "¿Cómo llegar?" : "How to get there?"}
             <ArrowRight className="h-4 w-4" />
@@ -117,42 +118,43 @@ export function HomePage({
       </section>
 
       {/* ================================================================ */}
-      {/* PORTADA B-2 · SERVICIOS (REACTHIVE/STEP-STACK PURO SIN RELLENO)  */}
+      {/* PORTADA B-2 · SERVICIOS (STEP-STACK MÓVIL / GRID 2×2 WEB PC)     */}
       {/* ================================================================ */}
-      <section className="pt-2 pb-10">
-        <div className="px-5 mb-4 text-center">
+      <section className="relative z-20 pt-2 lg:pt-6 pb-10 lg:pb-16">
+        <div className="px-5 mb-4 lg:mb-8 text-center">
           <TypedHeading
             as="h2"
             speed={32}
             text={isEs ? "Nuestros servicios" : "Our services"}
-            className="text-[35px] font-extrabold leading-[1.08] tracking-[-0.025em] text-[#114B54]"
+            className="text-[35px] lg:text-[48px] font-extrabold leading-[1.08] tracking-[-0.025em] text-[#114B54]"
           />
         </div>
         <StepStackServices lang={lang} onNavigate={onNavigate} />
       </section>
 
       {/* ================================================================ */}
-      {/* PÁGINA 4 — PESCA (DEGRADADO SUAVE + NUEVA FOTO HD + SHINY CTA)   */}
+      {/* PÁGINA 4 — PESCA (FOTO AMPLIADA CUBRIENDO TODO EL BORDE PDF)     */}
       {/* ================================================================ */}
-      <section className="pt-2 pb-8 text-center">
+      <section className="relative z-20 pt-2 pb-8 lg:pb-14 text-center">
         <ScrollGradientPhoto
           src="./assets/images/pesca-barracuda.jpg"
           alt="Pescadores celebrando su captura en Los Roques"
-          className="h-[385px]"
+          className="h-[440px] lg:h-[580px]"
+          imgClassName="object-[50%_38%]"
           showTopEdge={true}
           showBottomEdge={true}
         />
 
-        <div className="px-5 pt-2">
+        <div className="mx-auto max-w-[780px] px-5 pt-4 lg:pt-8">
           <TypedHeading
             as="h2"
             speed={36}
             text={isEs ? "¿Conoces\nde Pesca?" : "Ready to go\nFishing?"}
-            className="text-[42px] font-extrabold leading-[1.05] tracking-[-0.025em] text-[#0F7D8B]"
+            className="text-[42px] lg:text-[56px] font-extrabold leading-[1.05] tracking-[-0.025em] text-[#0F7D8B]"
           />
 
           <TextEffect
-            className="mx-auto mt-3.5 max-w-[335px] text-[14.2px] leading-[1.68] tracking-[0.008em] text-[#4B656C]"
+            className="mx-auto mt-3.5 max-w-[335px] lg:max-w-[560px] text-[14.2px] lg:text-[17px] leading-[1.68] tracking-[0.008em] text-[#4B656C]"
             text={
               isEs
                 ? "**Embarcaciones y guías expertos** te esperan en Los Roques para una jornada memorable, seas principiante o experto."
@@ -160,7 +162,7 @@ export function HomePage({
             }
           />
 
-          <div className="mt-6 flex justify-center">
+          <div className="mt-6 lg:mt-8 flex justify-center">
             <ShinyButton variant="petrol" size="md" onClick={() => onNavigate("pesca")}>
               {isEs ? "¡Reserva tu aventura hoy!" : "Explore fishing trips!"}
               <ArrowRight className="h-4 w-4" />
@@ -170,7 +172,7 @@ export function HomePage({
       </section>
 
       {/* ================================================================ */}
-      {/* CONCIENCIA Y PERTENENCIA (ESTILO RANGO T4 + GENERADOR DE RECAP)  */}
+      {/* CONCIENCIA Y PERTENENCIA (FRASE ALEATORIA + GENERADOR DE RECAP)  */}
       {/* ================================================================ */}
       <ConcienciaRecapSection lang={lang} />
 

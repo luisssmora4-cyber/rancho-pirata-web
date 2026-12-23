@@ -38,7 +38,7 @@ export function CardDealGrid({ items, isEs, onSelect }: CardDealGridProps) {
         }}
       />
 
-      <div className="grid grid-cols-2 gap-3.5">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 lg:gap-5">
         {items.map((item, i) => {
           const fromRight = i % 2 === 1;
           return (

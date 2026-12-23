@@ -78,111 +78,112 @@ export function ContactPage({ lang, logoDocked }: ContactPageProps) {
 
   return (
     <div className="relative z-10 w-full pb-4">
-      {/* Full-Screen Hero Video + Luis PDF Organic Brush Edge (no center logo) */}
+      {/* Full-Screen Hero Video — Vrinda on Gran Roque hilltop (same-video poster, NO caption, NO center logo) */}
       <HeroVideoBanner
         videoSrc="./assets/video/hero-contacto.mp4"
-        posterSrc="./assets/images/boat-contact.jpg"
-        caption="CONCIERGE DIRECTO · GRAN ROQUE"
+        posterSrc="./assets/video/poster-contacto.jpg"
         showCenterLogo={false}
+        showCaption={false}
         logoDocked={logoDocked}
       />
 
-      <section className="px-5 pt-2 pb-7 text-center">
-        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0F7D8B]">
-          {isEs ? "RESPUESTA PERSONALIZADA EN < 24 HORAS" : "PERSONALIZED REPLY WITHIN 24 HOURS"}
-        </p>
-        <TypedHeading
-          as="h1"
-          speed={32}
-          text={isEs ? "Hablemos de\ntu viaje" : "Let's plan\nyour escape"}
-          className="mt-2 text-[40px] font-extrabold leading-[1.06] tracking-[-0.025em] text-[#0F7D8B]"
-        />
-        <TextEffect
-          className="mx-auto mt-3.5 max-w-[335px] text-[14.2px] leading-[1.68] tracking-[0.008em] text-[#4B656C]"
-          text={
-            isEs
-              ? "**Trato 100% humano en Gran Roque.** Escríbenos directo o arma tu cotización en 30 segundos."
-              : "**100% human local hosts in Gran Roque.** Message us directly or craft your tailored quote in 30 seconds."
-          }
-        />
-
-        <div className="mt-5">
-          <ShinyButton
-            variant="petrol"
-            size="lg"
-            fullWidth
-            href={buildWhatsAppUrl(
+      <div className="relative z-20 mx-auto max-w-[1100px] px-5 lg:px-8 pt-8 lg:pt-14 pb-6 lg:grid lg:grid-cols-[0.88fr_1.12fr] lg:gap-10 lg:items-start">
+        <section className="pb-7 lg:pb-0 text-center lg:text-left">
+          <p className="text-[11px] lg:text-[13px] font-bold uppercase tracking-[0.2em] text-[#0F7D8B]">
+            {isEs ? "RESPUESTA PERSONALIZADA EN < 24 HORAS" : "PERSONALIZED REPLY WITHIN 24 HOURS"}
+          </p>
+          <TypedHeading
+            as="h1"
+            speed={32}
+            text={isEs ? "Hablemos de\ntu viaje" : "Let's plan\nyour escape"}
+            className="mt-2 text-[40px] lg:text-[56px] font-extrabold leading-[1.06] tracking-[-0.025em] text-[#0F7D8B]"
+          />
+          <TextEffect
+            className="mx-auto lg:mx-0 mt-3.5 max-w-[335px] lg:max-w-[440px] text-[14.2px] lg:text-[16.5px] leading-[1.68] tracking-[0.008em] text-[#4B656C]"
+            text={
               isEs
-                ? "Hola Rancho Pirata, quiero cotizar mi viaje a Los Roques."
-                : "Hello Rancho Pirata, I would like to plan my trip to Los Roques."
-            )}
-            target="_blank"
-          >
-            <MessageCircle className="h-4.5 w-4.5" />
-            WhatsApp · +58 424-1373226
-          </ShinyButton>
-        </div>
+                ? "**Trato 100% humano en Gran Roque.** Escríbenos directo o arma tu cotización en 30 segundos."
+                : "**100% human local hosts in Gran Roque.** Message us directly or craft your tailored quote in 30 seconds."
+            }
+          />
 
-        <div className="mt-4 space-y-2.5 text-left">
-          <a
-            href="mailto:Ranchopiratabooking@gmail.com"
-            className="flex items-center gap-3 rounded-[18px] border border-[#114B54]/12 bg-white/85 px-4 py-3 text-[13px] font-semibold text-[#172E35] shadow-sm hover:border-[#0F7D8B]/40"
-          >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E6F6F8] text-[#0F7D8B]">
-              <Mail className="h-4 w-4" />
-            </span>
-            <span className="truncate">Ranchopiratabooking@gmail.com</span>
-          </a>
+          <div className="mt-5">
+            <ShinyButton
+              variant="petrol"
+              size="lg"
+              fullWidth
+              href={buildWhatsAppUrl(
+                isEs
+                  ? "Hola Rancho Pirata, quiero cotizar mi viaje a Los Roques."
+                  : "Hello Rancho Pirata, I would like to plan my trip to Los Roques."
+              )}
+              target="_blank"
+            >
+              <MessageCircle className="h-4.5 w-4.5" />
+              WhatsApp · +58 424-1373226
+            </ShinyButton>
+          </div>
 
-          <a
-            href="tel:+584241373226"
-            className="flex items-center gap-3 rounded-[18px] border border-[#114B54]/12 bg-white/85 px-4 py-3 text-[13px] font-semibold text-[#172E35] shadow-sm hover:border-[#0F7D8B]/40"
-          >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E6F6F8] text-[#0F7D8B]">
-              <Phone className="h-4 w-4" />
-            </span>
-            <span>+58 424-1373226</span>
-          </a>
+          <div className="mt-4 space-y-2.5 text-left">
+            <a
+              href="mailto:Ranchopiratabooking@gmail.com"
+              className="flex items-center gap-3 rounded-[18px] border border-[#114B54]/12 bg-white/85 px-4 py-3 text-[13px] font-semibold text-[#172E35] shadow-sm hover:border-[#0F7D8B]/40"
+            >
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E6F6F8] text-[#0F7D8B]">
+                <Mail className="h-4 w-4" />
+              </span>
+              <span className="truncate">Ranchopiratabooking@gmail.com</span>
+            </a>
 
-          <a
-            href="https://instagram.com/ranchopirata.losroques"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-3 rounded-[18px] border border-[#114B54]/12 bg-white/85 px-4 py-3 text-[13px] font-semibold text-[#172E35] shadow-sm hover:border-[#0F7D8B]/40"
-          >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E6F6F8] text-[#0F7D8B]">
-              <Instagram className="h-4 w-4" />
-            </span>
-            <span>@ranchopirata.losroques ↗</span>
-          </a>
+            <a
+              href="tel:+584241373226"
+              className="flex items-center gap-3 rounded-[18px] border border-[#114B54]/12 bg-white/85 px-4 py-3 text-[13px] font-semibold text-[#172E35] shadow-sm hover:border-[#0F7D8B]/40"
+            >
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E6F6F8] text-[#0F7D8B]">
+                <Phone className="h-4 w-4" />
+              </span>
+              <span>+58 424-1373226</span>
+            </a>
 
-          <div className="flex items-center gap-3 rounded-[18px] border border-[#114B54]/12 bg-white/85 px-4 py-3 text-[12.8px] text-[#172E35] shadow-sm">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E6F6F8] text-[#0F7D8B]">
-              <Clock className="h-4 w-4" />
-            </span>
-            <div>
-              <div className="font-bold">
-                {isEs
-                  ? "Lun–Vie: 9:00–18:00 · Sáb: 9:00–15:00"
-                  : "Mon–Fri: 9:00–18:00 · Sat: 9:00–15:00"}
-              </div>
-              <div className="text-[11px] font-bold text-[#0F7D8B]">
-                {isEs ? "Hora oficial de Venezuela (GMT -4:00)" : "Venezuela Time (GMT -4:00)"}
+            <a
+              href="https://instagram.com/ranchopirata.losroques"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 rounded-[18px] border border-[#114B54]/12 bg-white/85 px-4 py-3 text-[13px] font-semibold text-[#172E35] shadow-sm hover:border-[#0F7D8B]/40"
+            >
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E6F6F8] text-[#0F7D8B]">
+                <Instagram className="h-4 w-4" />
+              </span>
+              <span>@ranchopirata.losroques ↗</span>
+            </a>
+
+            <div className="flex items-center gap-3 rounded-[18px] border border-[#114B54]/12 bg-white/85 px-4 py-3 text-[12.8px] text-[#172E35] shadow-sm">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E6F6F8] text-[#0F7D8B]">
+                <Clock className="h-4 w-4" />
+              </span>
+              <div>
+                <div className="font-bold">
+                  {isEs
+                    ? "Lun–Vie: 9:00–18:00 · Sáb: 9:00–15:00"
+                    : "Mon–Fri: 9:00–18:00 · Sat: 9:00–15:00"}
+                </div>
+                <div className="text-[11px] font-bold text-[#0F7D8B]">
+                  {isEs ? "Hora oficial de Venezuela (GMT -4:00)" : "Venezuela Time (GMT -4:00)"}
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Interactive Trip Builder by Chips (Map removed as requested!) */}
-      <section className="px-5 pb-4">
-        <div className="rounded-[28px] border border-[#0F7D8B]/18 bg-white/88 p-5 shadow-[0_14px_34px_rgba(11,52,60,0.08)] backdrop-blur-md">
-          <span className="text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-[#0F7D8B]">
-            {isEs ? "ESTUDIO DE VIAJE A MEDIDA" : "TAILORED TRIP BUILDER"}
-          </span>
-          <h2 className="mt-1 text-[25px] font-extrabold tracking-[-0.02em] text-[#114B54]">
-            {isEs ? "Arma tu solicitud en 30 seg" : "Build your quote in 30 sec"}
-          </h2>
+        {/* Interactive Trip Builder by Chips (Map removed as requested!) */}
+        <section className="pb-4 lg:pb-0">
+          <div className="rounded-[28px] border border-[#0F7D8B]/18 bg-white/88 p-5 lg:p-8 shadow-[0_14px_34px_rgba(11,52,60,0.08)] backdrop-blur-md">
+            <span className="text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-[#0F7D8B]">
+              {isEs ? "ESTUDIO DE VIAJE A MEDIDA" : "TAILORED TRIP BUILDER"}
+            </span>
+            <h2 className="mt-1 text-[25px] lg:text-[32px] font-extrabold tracking-[-0.02em] text-[#114B54]">
+              {isEs ? "Arma tu solicitud en 30 seg" : "Build your quote in 30 sec"}
+            </h2>
 
           <form onSubmit={handleSubmit} className="mt-4 space-y-4">
             <div>
@@ -353,7 +354,8 @@ export function ContactPage({ lang, logoDocked }: ContactPageProps) {
             </motion.div>
           )}
         </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }

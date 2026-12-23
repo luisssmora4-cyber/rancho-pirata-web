@@ -155,27 +155,27 @@ export function AccommodationPage({
 
   return (
     <div className="relative z-10 w-full pb-12">
-      {/* Full-Screen Hero Video + Luis PDF Organic Brush Edge (no center logo) */}
+      {/* Full-Screen Hero Video (same-video poster, NO caption, NO center logo) */}
       <HeroVideoBanner
         videoSrc="./assets/video/hero-posadas.mp4"
-        posterSrc="./assets/images/stay-hero.jpg"
-        caption={isEs ? "PENSIÓN COMPLETA · GRAN ROQUE" : "FULL BOARD · GRAN ROQUE"}
+        posterSrc="./assets/video/poster-posadas.jpg"
         showCenterLogo={false}
+        showCaption={false}
         logoDocked={logoDocked}
       />
 
-      <section className="px-5 pt-2 pb-5 text-center">
-        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0F7D8B]">
+      <section className="relative z-20 mx-auto max-w-[960px] px-5 lg:px-8 pt-8 lg:pt-14 pb-5 lg:pb-10 text-center">
+        <p className="text-[11px] lg:text-[13px] font-bold uppercase tracking-[0.2em] text-[#0F7D8B]">
           {isEs ? "4 REFUGIOS SELECCIONADOS A MANO" : "4 HANDPICKED ISLAND INNS"}
         </p>
         <TypedHeading
           as="h1"
           speed={32}
           text={isEs ? "Dormir en\nGran Roque" : "Stay in\nGran Roque"}
-          className="mt-2 text-[40px] font-extrabold leading-[1.06] tracking-[-0.025em] text-[#0F7D8B]"
+          className="mt-2 text-[40px] lg:text-[58px] font-extrabold leading-[1.06] tracking-[-0.025em] text-[#0F7D8B]"
         />
         <TextEffect
-          className="mx-auto mt-3.5 max-w-[340px] text-[14.2px] leading-[1.68] tracking-[0.008em] text-[#4B656C]"
+          className="mx-auto mt-3.5 max-w-[340px] lg:max-w-[580px] text-[14.2px] lg:text-[17px] leading-[1.68] tracking-[0.008em] text-[#4B656C]"
           text={
             isEs
               ? "Posadas aliadas con **pensión completa, excelente gastronomía y atención personalizada**. Tarifas por persona y noche."
@@ -183,14 +183,14 @@ export function AccommodationPage({
           }
         />
 
-        <div className="mt-4 flex flex-wrap justify-center gap-1.5">
+        <div className="mt-4 lg:mt-6 flex flex-wrap justify-center gap-1.5 lg:gap-2.5">
           {filters.map((f) => (
             <button
               key={f.id}
               type="button"
               onClick={() => setFilter(f.id)}
               className={cn(
-                "rounded-full px-3.5 py-2 text-[12px] font-bold transition-all cursor-pointer",
+                "rounded-full px-3.5 lg:px-5 py-2 text-[12px] lg:text-[13.5px] font-bold transition-all cursor-pointer",
                 filter === f.id
                   ? "bg-[#114B54] text-white shadow-[0_6px_16px_rgba(17,75,84,0.24)]"
                   : "border border-[#114B54]/18 bg-white/85 text-[#114B54]"
@@ -202,8 +202,8 @@ export function AccommodationPage({
         </div>
       </section>
 
-      {/* 4 Curated Posadas */}
-      <section className="px-5 pb-7 space-y-5">
+      {/* 4 Curated Posadas — 1 column mobile, 2 columns Web PC */}
+      <section className="relative z-20 mx-auto max-w-[1140px] px-5 lg:px-8 pb-7 lg:pb-14 grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-7">
         {visiblePosadas.map((posada) => {
           const activeSlide = photoIdx[posada.id] ?? 0;
           const activeSrc = posada.photos[activeSlide] ?? posada.photos[0];
@@ -216,9 +216,9 @@ export function AccommodationPage({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45 }}
-              className="overflow-hidden rounded-[28px] border border-[#114B54]/12 bg-white/90 shadow-[0_14px_34px_rgba(11,52,60,0.1)] backdrop-blur-md"
+              className="flex flex-col overflow-hidden rounded-[28px] border border-[#114B54]/12 bg-white/90 shadow-[0_14px_34px_rgba(11,52,60,0.1)] backdrop-blur-md"
             >
-              <div className="relative h-[238px] w-full overflow-hidden bg-[#0B343C]">
+              <div className="relative h-[238px] lg:h-[290px] w-full overflow-hidden bg-[#0B343C]">
                 <img
                   src={activeSrc}
                   alt={posada.name}
@@ -262,23 +262,25 @@ export function AccommodationPage({
                 ))}
               </div>
 
-              <div className="p-4.5 pt-3.5">
-                <h2 className="text-[23px] font-extrabold tracking-[-0.02em] text-[#114B54]">
-                  {posada.name}
-                </h2>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {(isEs ? posada.tagsEs : posada.tagsEn).map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-[#E6F6F8] px-2.5 py-0.5 text-[11px] font-bold text-[#0F7D8B]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+              <div className="flex flex-1 flex-col justify-between p-4.5 lg:p-6 pt-3.5">
+                <div>
+                  <h2 className="text-[23px] lg:text-[26px] font-extrabold tracking-[-0.02em] text-[#114B54]">
+                    {posada.name}
+                  </h2>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {(isEs ? posada.tagsEs : posada.tagsEn).map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full bg-[#E6F6F8] px-2.5 py-0.5 text-[11px] font-bold text-[#0F7D8B]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <p className="mt-3 text-[13.6px] lg:text-[14.5px] leading-[1.64] text-[#4B656C]">
+                    {isEs ? posada.descEs : posada.descEn}
+                  </p>
                 </div>
-                <p className="mt-3 text-[13.6px] leading-[1.64] text-[#4B656C]">
-                  {isEs ? posada.descEs : posada.descEn}
-                </p>
 
                 <div className="mt-4 flex flex-col gap-2">
                   <ShinyButton
@@ -315,25 +317,25 @@ export function AccommodationPage({
       </section>
 
       {/* Full Board Ritual */}
-      <section className="px-5 pb-7">
-        <h2 className="mb-3.5 text-center text-[26px] font-extrabold tracking-[-0.02em] text-[#114B54]">
+      <section className="relative z-20 mx-auto max-w-[820px] px-5 lg:px-8 pb-7 lg:pb-12">
+        <h2 className="mb-3.5 lg:mb-6 text-center text-[26px] lg:text-[36px] font-extrabold tracking-[-0.02em] text-[#114B54]">
           {isEs ? "¿Qué incluye la Pensión Completa?" : "What Full Board includes"}
         </h2>
         <LiquidGlassAccordion items={fullBoardFaq} defaultOpenId="fb-1" />
       </section>
 
-      <section className="px-5">
-        <div className="rounded-[28px] bg-gradient-to-br from-[#0B343C] to-[#114B54] p-6 text-center text-white shadow-xl">
-          <h3 className="text-[23px] font-extrabold leading-tight">
+      <section className="relative z-20 mx-auto max-w-[820px] px-5 lg:px-8">
+        <div className="rounded-[28px] bg-gradient-to-br from-[#0B343C] to-[#114B54] p-6 lg:p-10 text-center text-white shadow-xl">
+          <h3 className="text-[23px] lg:text-[32px] font-extrabold leading-tight">
             {isEs ? "¿Indeciso entre posadas?" : "Not sure which inn fits best?"}
           </h3>
-          <p className="mt-2 text-[13.5px] leading-relaxed text-white/80">
+          <p className="mt-2 text-[13.5px] lg:text-[16px] leading-relaxed text-white/80">
             {isEs
               ? "Dinos tus fechas y con quién viajas; te recomendamos la ideal."
               : "Share your dates and group — we'll match you with the ideal inn."}
           </p>
-          <div className="mt-4">
-            <ShinyButton variant="aqua" fullWidth onClick={() => onNavigate("contacto")}>
+          <div className="mt-4 lg:mt-6 flex justify-center">
+            <ShinyButton variant="aqua" onClick={() => onNavigate("contacto")}>
               {isEs ? "Pedir recomendación a medida" : "Get a custom recommendation"}
               <ArrowRight className="h-4 w-4" />
             </ShinyButton>

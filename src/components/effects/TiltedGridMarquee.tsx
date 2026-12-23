@@ -21,14 +21,14 @@ export function TiltedGridMarquee({ images, onSelect }: TiltedGridMarqueeProps) 
       {/* Left & Right soft gradient fades (zero hard cut!) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-20 w-14"
+        className="pointer-events-none absolute inset-y-0 left-0 z-20 w-14 lg:w-28"
         style={{
           background: "linear-gradient(90deg, #FAFBFB 0%, rgba(250,251,251,0) 100%)",
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-20 w-14"
+        className="pointer-events-none absolute inset-y-0 right-0 z-20 w-14 lg:w-28"
         style={{
           background: "linear-gradient(270deg, #FAFBFB 0%, rgba(250,251,251,0) 100%)",
         }}
@@ -37,7 +37,7 @@ export function TiltedGridMarquee({ images, onSelect }: TiltedGridMarqueeProps) 
       {/* Gently tilted streaming 3D row */}
       <div style={{ transform: "rotateX(9deg) rotateZ(-2.2deg)" }}>
         <motion.div
-          className="flex w-max gap-3.5"
+          className="flex w-max gap-3.5 lg:gap-5"
           animate={{ x: ["0%", "-50%"] }}
           transition={{
             duration: 28,
@@ -56,7 +56,7 @@ export function TiltedGridMarquee({ images, onSelect }: TiltedGridMarqueeProps) 
                 whileTap={{ scale: 0.96 }}
                 onClick={() => onSelect(images, realIdx)}
                 style={{ transform: `rotateY(${tiltY}deg)` }}
-                className="relative h-[228px] w-[166px] shrink-0 overflow-hidden rounded-[24px] border border-white/70 shadow-[0_16px_34px_rgba(11,52,60,0.16)] cursor-pointer bg-[#0D5967]"
+                className="relative h-[228px] w-[166px] lg:h-[300px] lg:w-[232px] shrink-0 overflow-hidden rounded-[24px] border border-white/70 shadow-[0_16px_34px_rgba(11,52,60,0.16)] cursor-pointer bg-[#0D5967]"
               >
                 <img
                   src={src}

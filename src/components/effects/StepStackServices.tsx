@@ -107,7 +107,10 @@ export function StepStackServices({ lang, onNavigate }: StepStackServicesProps) 
   };
 
   return (
-    <div className="relative w-full px-4 space-y-5" style={{ perspective: 1100 }}>
+    <div
+      className="relative w-full px-4 lg:px-8 lg:max-w-[1140px] lg:mx-auto space-y-5 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-7"
+      style={{ perspective: 1100 }}
+    >
       {SERVICES.map((srv, i) => {
         const stickyTop = 88 + i * 16;
         const isHovered = hoveredId === srv.id;
@@ -115,7 +118,12 @@ export function StepStackServices({ lang, onNavigate }: StepStackServicesProps) 
         return (
           <motion.article
             key={srv.id}
-            style={{ top: `${stickyTop}px`, zIndex: 10 + i }}
+            style={
+              {
+                "--sticky-top": `${stickyTop}px`,
+                zIndex: 10 + i,
+              } as React.CSSProperties
+            }
             initial={{ opacity: 0, y: 68, rotateX: 14, scale: 0.93 }}
             whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -127,7 +135,7 @@ export function StepStackServices({ lang, onNavigate }: StepStackServicesProps) 
             }}
             onPointerEnter={() => setHoveredId(srv.id)}
             onPointerLeave={() => setHoveredId(null)}
-            className="sticky h-[388px] w-full overflow-hidden rounded-[28px] border border-white/55 bg-[#0B343C] shadow-[0_20px_46px_rgba(11,52,60,0.22)] select-none"
+            className="sticky top-[var(--sticky-top)] lg:relative lg:top-0 h-[388px] lg:h-[440px] w-full overflow-hidden rounded-[28px] border border-white/55 bg-[#0B343C] shadow-[0_20px_46px_rgba(11,52,60,0.22)] select-none"
           >
             {/* Full-bleed real photo with subtle morph scale on active view */}
             <motion.img

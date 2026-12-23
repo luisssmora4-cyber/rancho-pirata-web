@@ -145,19 +145,19 @@ export function KiteWeeksPage({
 
   return (
     <div className="relative z-10 w-full pb-12">
-      {/* Full-Screen Aerial Kite Video + Luis PDF Edge + Continuous Bidirectional White Mist */}
+      {/* Full-Screen Aerial Kite Video (same-video poster, NO caption, mist safely behind text) */}
       <HeroVideoBanner
         videoSrc="./assets/video/hero-kite.mp4"
-        posterSrc="./assets/images/kite-hero-drone.jpg"
-        caption={isEs ? "6 DÍAS · 5 NOCHES · TODO INCLUIDO" : "6 DAYS · 5 NIGHTS · ALL INCLUSIVE"}
+        posterSrc="./assets/video/poster-kite.jpg"
         showCenterLogo={false}
+        showCaption={false}
         bidirectionalMist={true}
         logoDocked={logoDocked}
       />
 
       {/* Intro with Larger Title & Generous Letter/Line Spacing */}
-      <section className="px-5 pt-2 pb-7 text-center">
-        <span className="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#0F7D8B]">
+      <section className="relative z-20 mx-auto max-w-[960px] px-5 lg:px-8 pt-8 lg:pt-14 pb-7 lg:pb-12 text-center">
+        <span className="inline-flex items-center gap-1.5 text-[10.5px] lg:text-[12.5px] font-extrabold uppercase tracking-[0.16em] text-[#0F7D8B]">
           <Wind className="h-3.5 w-3.5 shrink-0" />
           {isEs ? "EXPEDICIÓN DE VIENTO · CUPOS LIMITADOS" : "WIND EXPEDITION · SMALL GROUPS"}
         </span>
@@ -165,10 +165,10 @@ export function KiteWeeksPage({
           as="h1"
           speed={32}
           text="Kite Weeks 2027"
-          className="mt-2.5 text-[42px] font-extrabold leading-[1.06] tracking-[-0.02em] text-[#0F7D8B]"
+          className="mt-2.5 text-[42px] lg:text-[64px] font-extrabold leading-[1.06] tracking-[-0.02em] text-[#0F7D8B]"
         />
         <TextEffect
-          className="mx-auto mt-4 max-w-[340px] text-[14.5px] leading-[1.72] tracking-[0.012em] text-[#4B656C]"
+          className="mx-auto mt-4 max-w-[340px] lg:max-w-[600px] text-[14.5px] lg:text-[17.5px] leading-[1.72] tracking-[0.012em] text-[#4B656C]"
           text={
             isEs
               ? "Una semana alrededor del **viento, agua plana y los mejores spots**, con vuelos, Casa Mani, comidas, lancha y fotografía incluidos."
@@ -177,12 +177,12 @@ export function KiteWeeksPage({
         />
 
         {/* Official 2027 Dates */}
-        <div className="mt-5">
-          <p className="mb-2.5 flex items-center justify-center gap-1.5 text-[11.5px] font-extrabold uppercase tracking-[0.16em] text-[#114B54]">
+        <div className="mt-5 lg:mt-7">
+          <p className="mb-2.5 flex items-center justify-center gap-1.5 text-[11.5px] lg:text-[13px] font-extrabold uppercase tracking-[0.16em] text-[#114B54]">
             <Calendar className="h-3.5 w-3.5 text-[#0F7D8B]" />
             {isEs ? "Fechas oficiales 2027:" : "Official 2027 dates:"}
           </p>
-          <div className="flex flex-wrap justify-center gap-2">
+          <div className="flex flex-wrap justify-center gap-2 lg:gap-3">
             {DATES_2027.map((d) => {
               const active = d.id === selectedDate.id;
               return (
@@ -191,18 +191,18 @@ export function KiteWeeksPage({
                   type="button"
                   onClick={() => setSelectedDate(d)}
                   className={cn(
-                    "flex flex-col items-center rounded-2xl border px-4 py-2.5 transition-all cursor-pointer",
+                    "flex flex-col items-center rounded-2xl border px-4 lg:px-6 py-2.5 lg:py-3 transition-all cursor-pointer",
                     active
                       ? "border-[#114B54] bg-[#114B54] text-white shadow-[0_8px_20px_rgba(17,75,84,0.28)]"
                       : "border-[#114B54]/18 bg-white/84 text-[#114B54] backdrop-blur-sm"
                   )}
                 >
-                  <span className="text-[13px] font-extrabold tracking-[0.01em]">
+                  <span className="text-[13px] lg:text-[15px] font-extrabold tracking-[0.01em]">
                     {isEs ? d.labelEs : d.labelEn}
                   </span>
                   <span
                     className={cn(
-                      "mt-0.5 text-[10px] font-semibold",
+                      "mt-0.5 text-[10px] lg:text-[11px] font-semibold",
                       active ? "text-[#74C7D2]" : "text-[#0F7D8B]"
                     )}
                   >
@@ -214,7 +214,7 @@ export function KiteWeeksPage({
           </div>
         </div>
 
-        <div className="mt-6 flex justify-center">
+        <div className="mt-6 lg:mt-8 flex justify-center">
           <ShinyButton variant="petrol" size="lg" href={waUrl} target="_blank">
             {isEs
               ? `Asegurar cupo · ${selectedDate.labelEs}`
@@ -224,31 +224,31 @@ export function KiteWeeksPage({
         </div>
       </section>
 
-      {/* 4 Included Pillars with Clean Readable Spacing */}
-      <section className="px-5 pb-8">
-        <h2 className="mb-4 text-center text-[28px] font-extrabold tracking-[-0.02em] text-[#114B54]">
+      {/* 4 Included Pillars — 2x2 mobile, 4-across PC */}
+      <section className="relative z-20 mx-auto max-w-[1120px] px-5 lg:px-8 pb-8 lg:pb-14">
+        <h2 className="mb-4 lg:mb-7 text-center text-[28px] lg:text-[38px] font-extrabold tracking-[-0.02em] text-[#114B54]">
           {isEs ? "Tu semana todo resuelto" : "Everything included"}
         </h2>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-5">
           {pillars.map((p) => (
             <div
               key={p.num}
-              className="rounded-[22px] border border-white/80 bg-white/78 p-4 shadow-[0_8px_22px_rgba(11,52,60,0.06)] backdrop-blur-md"
+              className="rounded-[22px] border border-white/80 bg-white/78 p-4 lg:p-5 shadow-[0_8px_22px_rgba(11,52,60,0.06)] backdrop-blur-md"
             >
               <span className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#0F7D8B]">
                 {p.num} · {isEs ? p.tagEs : p.tagEn}
               </span>
-              <h3 className="mt-1.5 text-[15px] font-extrabold leading-snug text-[#114B54]">
+              <h3 className="mt-1.5 text-[15px] lg:text-[17px] font-extrabold leading-snug text-[#114B54]">
                 {isEs ? p.titleEs : p.titleEn}
               </h3>
-              <p className="mt-1.5 text-[12.5px] leading-[1.58] tracking-[0.01em] text-[#4B656C]">
+              <p className="mt-1.5 text-[12.5px] lg:text-[13.8px] leading-[1.58] tracking-[0.01em] text-[#4B656C]">
                 {isEs ? p.descEs : p.descEn}
               </p>
             </div>
           ))}
         </div>
 
-        <div className="mt-3.5 rounded-[20px] border border-[#114B54]/14 bg-white/78 px-4 py-3.5 text-[12.8px] leading-[1.62] tracking-[0.01em] text-[#4B656C] backdrop-blur-sm">
+        <div className="mt-3.5 lg:mt-5 rounded-[20px] border border-[#114B54]/14 bg-white/78 px-4 lg:px-6 py-3.5 text-[12.8px] lg:text-[14px] leading-[1.62] tracking-[0.01em] text-[#4B656C] backdrop-blur-sm text-center">
           <strong className="text-[#114B54]">
             {isEs ? "No incluye: " : "Not included: "}
           </strong>
@@ -258,12 +258,12 @@ export function KiteWeeksPage({
         </div>
       </section>
 
-      {/* 4-Card Visual Itinerary */}
-      <section className="px-5 pb-8">
-        <h2 className="mb-4 text-center text-[28px] font-extrabold tracking-[-0.02em] text-[#114B54]">
+      {/* 4-Card Visual Itinerary — 2 columns on PC */}
+      <section className="relative z-20 mx-auto max-w-[1100px] px-5 lg:px-8 pb-8 lg:pb-14">
+        <h2 className="mb-4 lg:mb-7 text-center text-[28px] lg:text-[38px] font-extrabold tracking-[-0.02em] text-[#114B54]">
           {isEs ? "Así vivirás la semana" : "Your week day by day"}
         </h2>
-        <div className="flex flex-col gap-3.5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 lg:gap-5">
           {itinerary.map((item, idx) => (
             <motion.div
               key={item.dayEs}
@@ -271,7 +271,7 @@ export function KiteWeeksPage({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ delay: idx * 0.06, duration: 0.42 }}
-              className="flex items-center gap-3.5 rounded-[24px] border border-white/80 bg-white/80 p-3.5 shadow-[0_8px_24px_rgba(11,52,60,0.06)] backdrop-blur-md"
+              className="flex items-center gap-3.5 lg:gap-5 rounded-[24px] border border-white/80 bg-white/80 p-3.5 lg:p-4.5 shadow-[0_8px_24px_rgba(11,52,60,0.06)] backdrop-blur-md"
             >
               <img
                 src={item.img}
@@ -283,13 +283,13 @@ export function KiteWeeksPage({
                     idx
                   )
                 }
-                className="h-[82px] w-[82px] shrink-0 rounded-[18px] object-cover cursor-pointer"
+                className="h-[82px] w-[82px] lg:h-[112px] lg:w-[112px] shrink-0 rounded-[18px] object-cover cursor-pointer"
               />
               <div>
-                <h3 className="text-[15.5px] font-extrabold tracking-[0.005em] text-[#0F7D8B]">
+                <h3 className="text-[15.5px] lg:text-[18px] font-extrabold tracking-[0.005em] text-[#0F7D8B]">
                   {isEs ? item.dayEs : item.dayEn}
                 </h3>
-                <p className="mt-1 text-[13px] leading-[1.58] tracking-[0.01em] text-[#4B656C]">
+                <p className="mt-1 text-[13px] lg:text-[14.2px] leading-[1.58] tracking-[0.01em] text-[#4B656C]">
                   {isEs ? item.textEs : item.textEn}
                 </p>
               </div>
@@ -298,8 +298,8 @@ export function KiteWeeksPage({
         </div>
       </section>
 
-      {/* SEDE OFICIAL CASA MANI — MUCH BIGGER SHOWCASE PHOTO! */}
-      <section className="px-5 pb-8">
+      {/* SEDE OFICIAL CASA MANI — BIG SHOWCASE PHOTO ON MOBILE & PC! */}
+      <section className="relative z-20 mx-auto max-w-[1060px] px-5 lg:px-8 pb-8 lg:pb-14">
         <div className="relative overflow-hidden rounded-[30px] bg-[#0B343C] shadow-[0_18px_42px_rgba(11,52,60,0.24)]">
           <img
             src="./assets/images/mani-lounge.jpg"
@@ -316,27 +316,27 @@ export function KiteWeeksPage({
                 0
               )
             }
-            className="h-[360px] w-full object-cover cursor-pointer transition-transform duration-700 hover:scale-[1.03]"
+            className="h-[360px] lg:h-[490px] w-full object-cover cursor-pointer transition-transform duration-700 hover:scale-[1.03]"
           />
           <div
-            className="absolute inset-0 flex flex-col justify-end p-6 text-white"
+            className="absolute inset-0 flex flex-col justify-end p-6 lg:p-10 text-white"
             style={{
               background:
                 "linear-gradient(to top, rgba(7,35,41,0.92) 0%, rgba(7,35,41,0.34) 48%, transparent 100%)",
             }}
           >
-            <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#74C7D2]">
+            <span className="text-[11px] lg:text-[12.5px] font-extrabold uppercase tracking-[0.2em] text-[#74C7D2]">
               {isEs ? "SEDE OFICIAL · 5 NOCHES" : "OFFICIAL HQ · 5 NIGHTS"}
             </span>
-            <h3 className="mt-1.5 text-[27px] font-extrabold leading-tight">
+            <h3 className="mt-1.5 text-[27px] lg:text-[38px] font-extrabold leading-tight">
               Casa Mani · Gran Roque
             </h3>
-            <p className="mt-1.5 text-[13px] leading-[1.55] text-white/85">
+            <p className="mt-1.5 max-w-[520px] text-[13px] lg:text-[16px] leading-[1.55] text-white/85">
               {isEs
                 ? "Tu refugio de descanso después de cada sesión de viento."
                 : "Your island sanctuary to unwind after every wind session."}
             </p>
-            <div className="mt-4">
+            <div className="mt-4 lg:mt-6">
               <OriginButton
                 variant="soft"
                 size="md"
@@ -352,16 +352,16 @@ export function KiteWeeksPage({
       </section>
 
       {/* FAQ Accordion */}
-      <section className="px-5 pb-8">
-        <h2 className="mb-4 text-center text-[28px] font-extrabold tracking-[-0.02em] text-[#114B54]">
+      <section className="relative z-20 mx-auto max-w-[820px] px-5 lg:px-8 pb-8 lg:pb-12">
+        <h2 className="mb-4 lg:mb-6 text-center text-[28px] lg:text-[38px] font-extrabold tracking-[-0.02em] text-[#114B54]">
           {isEs ? "Preguntas frecuentes" : "Key questions"}
         </h2>
         <LiquidGlassAccordion items={faqItems} defaultOpenId="nivel" />
       </section>
 
       {/* Scarcity & Booking Close */}
-      <section className="px-5">
-        <div className="rounded-[28px] bg-gradient-to-br from-[#0B343C] via-[#114B54] to-[#0D4A54] p-6 text-center text-white shadow-[0_20px_48px_rgba(11,52,60,0.28)]">
+      <section className="relative z-20 mx-auto max-w-[820px] px-5 lg:px-8">
+        <div className="rounded-[28px] bg-gradient-to-br from-[#0B343C] via-[#114B54] to-[#0D4A54] p-6 lg:p-10 text-center text-white shadow-[0_20px_48px_rgba(11,52,60,0.28)]">
           <img
             src="./assets/images/rp-oval.png"
             alt="Monograma RP Rancho Pirata"
@@ -370,17 +370,17 @@ export function KiteWeeksPage({
           <span className="text-[10.5px] font-extrabold uppercase tracking-[0.22em] text-[#74C7D2]">
             {isEs ? "FORMATO GRUPO REDUCIDO" : "SMALL GROUP FORMAT"}
           </span>
-          <h2 className="mt-2 text-[32px] font-extrabold leading-tight">
+          <h2 className="mt-2 text-[32px] lg:text-[42px] font-extrabold leading-tight">
             {isEs ? "Desde " : "From "}
             <span className="text-[#74C7D2]">$2.700 USD</span>
           </h2>
-          <p className="mt-2 text-[13.5px] leading-[1.6] tracking-[0.01em] text-white/82">
+          <p className="mt-2 text-[13.5px] lg:text-[16px] leading-[1.6] tracking-[0.01em] text-white/82">
             {isEs
               ? "Por persona en habitación doble · Cupos limitados."
               : "Per rider in shared double room · Limited spots."}
           </p>
 
-          <div className="mt-5 flex flex-col gap-2.5">
+          <div className="mt-5 lg:mt-7 mx-auto max-w-[440px] flex flex-col gap-2.5">
             <ShinyButton variant="aqua" size="lg" fullWidth href={waUrl} target="_blank">
               <MessageCircle className="h-4 w-4" />
               {isEs ? "Reservar por WhatsApp" : "Book via WhatsApp"}

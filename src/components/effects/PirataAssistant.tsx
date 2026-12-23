@@ -182,8 +182,8 @@ export function PirataAssistant({ page, lang, onNavigate }: PirataAssistantProps
 
   return (
     <>
-      {/* Compact Floating Sea-Drop Character Orb ("Pirata") — Positioned higher up & tucked neatly to the right edge */}
-      <div className="fixed bottom-[92px] left-1/2 -translate-x-1/2 w-full max-w-[440px] px-2.5 z-[70] pointer-events-none flex justify-end">
+      {/* Compact Floating Sea-Drop Character Orb ("Pirata") — Elevated on mobile, bottom-right on PC */}
+      <div className="fixed bottom-[92px] lg:bottom-7 right-2.5 lg:right-7 z-[70] pointer-events-none flex justify-end">
         <motion.button
           ref={orbRef}
           type="button"
@@ -205,7 +205,7 @@ export function PirataAssistant({ page, lang, onNavigate }: PirataAssistantProps
             y: { duration: 3.2, repeat: Infinity, ease: "easeInOut" },
             borderRadius: { duration: 3.8, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" },
           }}
-          className="pointer-events-auto relative flex h-[48px] w-[44px] items-center justify-center cursor-pointer shadow-[0_10px_24px_rgba(15,125,139,0.38),inset_0_2px_6px_rgba(255,255,255,0.65)] border border-[#74C7D2]/80 opacity-95 hover:opacity-100"
+          className="pointer-events-auto relative flex h-[48px] w-[44px] lg:h-[58px] lg:w-[54px] items-center justify-center cursor-pointer shadow-[0_10px_24px_rgba(15,125,139,0.38),inset_0_2px_6px_rgba(255,255,255,0.65)] border border-[#74C7D2]/80 opacity-95 hover:opacity-100"
           style={{
             background:
               "radial-gradient(circle at 32% 24%, #C8F4F9 0%, #52C4D4 30%, #0F7D8B 68%, #093038 100%)",
@@ -265,7 +265,7 @@ export function PirataAssistant({ page, lang, onNavigate }: PirataAssistantProps
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 360, damping: 28 }}
-            className="fixed bottom-[150px] right-3 left-3 mx-auto max-w-[412px] z-[80] overflow-hidden rounded-[26px] border border-[#0F7D8B]/24 bg-white/95 shadow-[0_24px_60px_rgba(11,52,60,0.28)] backdrop-blur-xl"
+            className="fixed bottom-[150px] lg:bottom-[96px] right-3 left-3 lg:left-auto lg:right-7 mx-auto lg:mx-0 max-w-[412px] lg:w-[380px] z-[80] overflow-hidden rounded-[26px] border border-[#0F7D8B]/24 bg-white/95 shadow-[0_24px_60px_rgba(11,52,60,0.28)] backdrop-blur-xl"
           >
             {/* Header */}
             <div className="flex items-center justify-between bg-gradient-to-r from-[#0B343C] via-[#114B54] to-[#0F7D8B] px-4 py-3 text-white">

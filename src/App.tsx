@@ -94,33 +94,32 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen w-full bg-[#E6ECEE] flex justify-center">
+    <div
+      className="relative min-h-screen w-full overflow-x-clip transition-colors duration-500"
+      style={{ backgroundColor: useMeridianMist ? "#F5FAFB" : "#FAFBFB" }}
+    >
       {!isInIframe && (
         <a
           href="./simulador.html"
-          className="hidden lg:inline-flex fixed right-6 top-6 z-40 items-center gap-2 rounded-full border border-[#0F7D8B]/25 bg-[#0B343C] px-4 py-2.5 text-[12.5px] font-bold text-white shadow-[0_12px_28px_rgba(11,52,60,0.28)] hover:bg-[#114B54] transition-colors"
+          className="hidden lg:inline-flex fixed left-4 bottom-4 z-40 items-center gap-1.5 rounded-full border border-[#74C7D2]/35 bg-[#0B343C]/82 px-3.5 py-2 text-[11px] font-bold text-white/95 shadow-[0_10px_24px_rgba(11,52,60,0.24)] backdrop-blur-xl hover:bg-[#114B54] transition-all"
         >
-          <Smartphone className="h-4 w-4 text-[#74C7D2]" />
-          <span>{lang === "es" ? "Ver en iPhone 18 Pro Max" : "Open iPhone 18 Pro Max"}</span>
+          <Smartphone className="h-3.5 w-3.5 text-[#74C7D2]" />
+          <span>{lang === "es" ? "Simulador iPhone" : "iPhone Simulator"}</span>
         </a>
       )}
 
-      <div
-        className="relative w-full max-w-[440px] min-h-screen shadow-[0_0_64px_rgba(11,52,60,0.16)] overflow-x-clip transition-colors duration-500"
-        style={{ backgroundColor: useMeridianMist ? "#F5FAFB" : "#FAFBFB" }}
-      >
-        {/* Dynamic Touch-Only Background: Meridian Mist on Llegar & Kite, Topography on White pages */}
-        {useMeridianMist ? <MeridianMistBackground /> : <TopographyBackground />}
+      {/* Dynamic Touch-Only Background: Meridian Mist on Llegar & Kite, Topography on White pages */}
+      {useMeridianMist ? <MeridianMistBackground /> : <TopographyBackground />}
 
-        {/* Option A Navbar: Logo Left · Interactive Bar Centered · Fixed ES/EN Right */}
-        <LiquidDockNavbar
-          page={page}
-          onNavigate={navigate}
-          lang={lang}
-          onToggleLang={() => setLang((l) => (l === "es" ? "en" : "es"))}
-          logoDocked={logoDocked}
-          onLightSurface={onLightSurface}
-        />
+      {/* Option A Navbar: Pure Transparent Logo Left · Interactive Bar Centered · Fixed ES/EN Right */}
+      <LiquidDockNavbar
+        page={page}
+        onNavigate={navigate}
+        lang={lang}
+        onToggleLang={() => setLang((l) => (l === "es" ? "en" : "es"))}
+        logoDocked={logoDocked}
+        onLightSurface={onLightSurface}
+      />
 
         {/* Active Page View */}
         <AnimatePresence mode="wait">
@@ -201,7 +200,6 @@ export default function App() {
           onChangeIndex={(i) => setLightbox((prev) => ({ ...prev, index: i }))}
           onClose={() => setLightbox({ images: [], index: 0 })}
         />
-      </div>
     </div>
   );
 }

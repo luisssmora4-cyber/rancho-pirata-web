@@ -37,79 +37,98 @@ export function GlobalFooter({ lang, onNavigate }: GlobalFooterProps) {
 
   return (
     <>
-      <footer className="relative z-10 mt-6 bg-[#0B343C] px-5 pt-9 pb-24 text-white/85">
-        <div className="flex items-center justify-between">
-          <button
-            type="button"
-            onClick={() => onNavigate("inicio")}
-            className="cursor-pointer"
-          >
-            <img
-              src="./assets/brand/logo-white.png"
-              alt="Rancho Pirata"
-              className="h-[34px] w-auto object-contain"
-            />
-          </button>
-          <span className="rounded-full border border-[#74C7D2]/35 bg-[#74C7D2]/12 px-3 py-1 text-[10px] font-extrabold tracking-[0.18em] text-[#74C7D2]">
-            SINCE 1997
-          </span>
-        </div>
-
-        <p className="mt-3 text-[12.5px] leading-relaxed text-white/70">
-          {isEs
-            ? "Conciencia y Pertenencia · Operador turístico local y experiencias a medida en el Parque Nacional Archipiélago Los Roques."
-            : "Awareness & Belonging · Local boutique tour operator and tailored island experiences in Los Roques Archipelago National Park."}
-        </p>
-
-        <div className="mt-6 grid grid-cols-[0.76fr_1.24fr] gap-3.5 border-t border-white/12 pt-5 text-[12px]">
-          <div className="flex flex-col gap-2">
-            <h4 className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#74C7D2]">
-              {isEs ? "Explora" : "Explore"}
-            </h4>
-            <button type="button" onClick={() => onNavigate("inicio")} className="text-left hover:text-white cursor-pointer">{isEs ? "Inicio" : "Home"}</button>
-            <button type="button" onClick={() => onNavigate("como-llegar")} className="text-left hover:text-white cursor-pointer">{isEs ? "Cómo llegar" : "How to get there"}</button>
-            <button type="button" onClick={() => onNavigate("lanchas")} className="text-left hover:text-white cursor-pointer">{isEs ? "Full Day · Lanchas" : "Full Day · Boats"}</button>
-            <button type="button" onClick={() => onNavigate("alojamiento")} className="text-left hover:text-white cursor-pointer">{isEs ? "Estadía · Posadas" : "Accommodation"}</button>
-            <button type="button" onClick={() => onNavigate("kite-weeks")} className="text-left hover:text-white cursor-pointer">Kite Weeks 2027</button>
-            <button type="button" onClick={() => onNavigate("pesca")} className="text-left hover:text-white cursor-pointer">{isEs ? "Pesca Deportiva" : "Sport Fishing"}</button>
-            <button type="button" onClick={() => onNavigate("contacto")} className="text-left hover:text-white cursor-pointer">{isEs ? "Contacto" : "Contact"}</button>
-          </div>
-
-          <div className="flex flex-col gap-2 min-w-0">
-            <h4 className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#74C7D2]">
-              {isEs ? "Contacto Directo" : "Direct Contact"}
-            </h4>
-            <a href="https://wa.me/584241373226" target="_blank" rel="noopener noreferrer" className="hover:text-white">
-              +58 424-1373226
-            </a>
-            <a href="mailto:Ranchopiratabooking@gmail.com" className="text-[10.8px] whitespace-nowrap hover:text-white">
-              Ranchopiratabooking@gmail.com
-            </a>
-            <a href="https://instagram.com/ranchopirata.losroques" target="_blank" rel="noopener noreferrer" className="text-[11.5px] hover:text-white">
-              @ranchopirata.losroques ↗
-            </a>
-            <span className="text-[11px] font-semibold text-[#74C7D2]">
-              {isEs ? "Lun–Sáb · GMT -4:00 (VET)" : "Mon–Sat · GMT -4:00 (VET)"}
+      <footer className="relative z-10 mt-6 lg:mt-14 bg-[#0B343C] px-5 lg:px-10 pt-9 lg:pt-14 pb-24 lg:pb-16 text-white/85">
+        <div className="mx-auto w-full lg:max-w-[1120px]">
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              onClick={() => onNavigate("inicio")}
+              className="cursor-pointer"
+            >
+              <img
+                src="./assets/brand/logo-white.png"
+                alt="Rancho Pirata"
+                className="h-[34px] lg:h-[42px] w-auto object-contain"
+              />
+            </button>
+            <span className="rounded-full border border-[#74C7D2]/35 bg-[#74C7D2]/12 px-3 py-1 text-[10px] lg:text-[11px] font-extrabold tracking-[0.18em] text-[#74C7D2]">
+              SINCE 1997
             </span>
-
-            <h4 className="mt-3 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#74C7D2]">
-              Legal
-            </h4>
-            <button type="button" onClick={() => setLegal("terminos")} className="text-left hover:text-white cursor-pointer">
-              {isEs ? "Términos y Condiciones" : "Terms & Conditions"}
-            </button>
-            <button type="button" onClick={() => setLegal("privacidad")} className="text-left hover:text-white cursor-pointer">
-              {isEs ? "Política de Privacidad" : "Privacy Policy"}
-            </button>
-            <button type="button" onClick={() => setLegal("cancelacion")} className="text-left hover:text-white cursor-pointer">
-              {isEs ? "Política de Cancelación" : "Cancellation Policy"}
-            </button>
           </div>
-        </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-white/12 pt-4 pr-14 text-[11px] text-white/55">
-          <span>© 2026 Rancho Pirata Los Roques</span>
-          <span>Gran Roque · Venezuela</span>
+          <p className="mt-3 max-w-[540px] text-[12.5px] lg:text-[14px] leading-relaxed text-white/70">
+            {isEs
+              ? "Conciencia y Pertenencia · Operador turístico local y experiencias a medida en el Parque Nacional Archipiélago Los Roques."
+              : "Awareness & Belonging · Local boutique tour operator and tailored island experiences in Los Roques Archipelago National Park."}
+          </p>
+
+          <div className="mt-6 grid grid-cols-[0.76fr_1.24fr] lg:grid-cols-3 gap-3.5 lg:gap-10 border-t border-white/12 pt-5 lg:pt-7 text-[12px] lg:text-[13.5px]">
+            <div className="flex flex-col gap-2">
+              <h4 className="text-[10px] lg:text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#74C7D2]">
+                {isEs ? "Explora" : "Explore"}
+              </h4>
+              <button type="button" onClick={() => onNavigate("inicio")} className="text-left hover:text-white cursor-pointer">{isEs ? "Inicio" : "Home"}</button>
+              <button type="button" onClick={() => onNavigate("como-llegar")} className="text-left hover:text-white cursor-pointer">{isEs ? "Cómo llegar" : "How to get there"}</button>
+              <button type="button" onClick={() => onNavigate("lanchas")} className="text-left hover:text-white cursor-pointer">{isEs ? "Full Day · Lanchas" : "Full Day · Boats"}</button>
+              <button type="button" onClick={() => onNavigate("alojamiento")} className="text-left hover:text-white cursor-pointer">{isEs ? "Estadía · Posadas" : "Accommodation"}</button>
+              <button type="button" onClick={() => onNavigate("kite-weeks")} className="text-left hover:text-white cursor-pointer">Kite Weeks 2027</button>
+              <button type="button" onClick={() => onNavigate("pesca")} className="text-left hover:text-white cursor-pointer">{isEs ? "Pesca Deportiva" : "Sport Fishing"}</button>
+              <button type="button" onClick={() => onNavigate("contacto")} className="text-left hover:text-white cursor-pointer">{isEs ? "Contacto" : "Contact"}</button>
+            </div>
+
+            <div className="flex flex-col gap-2 min-w-0">
+              <h4 className="text-[10px] lg:text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#74C7D2]">
+                {isEs ? "Contacto Directo" : "Direct Contact"}
+              </h4>
+              <a href="https://wa.me/584241373226" target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                +58 424-1373226
+              </a>
+              <a href="mailto:Ranchopiratabooking@gmail.com" className="text-[10.8px] lg:text-[13px] whitespace-nowrap hover:text-white">
+                Ranchopiratabooking@gmail.com
+              </a>
+              <a href="https://instagram.com/ranchopirata.losroques" target="_blank" rel="noopener noreferrer" className="text-[11.5px] lg:text-[13px] hover:text-white">
+                @ranchopirata.losroques ↗
+              </a>
+              <span className="text-[11px] lg:text-[12.5px] font-semibold text-[#74C7D2]">
+                {isEs ? "Lun–Sáb · GMT -4:00 (VET)" : "Mon–Sat · GMT -4:00 (VET)"}
+              </span>
+
+              <div className="lg:hidden flex flex-col gap-2">
+                <h4 className="mt-3 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#74C7D2]">
+                  Legal
+                </h4>
+                <button type="button" onClick={() => setLegal("terminos")} className="text-left hover:text-white cursor-pointer">
+                  {isEs ? "Términos y Condiciones" : "Terms & Conditions"}
+                </button>
+                <button type="button" onClick={() => setLegal("privacidad")} className="text-left hover:text-white cursor-pointer">
+                  {isEs ? "Política de Privacidad" : "Privacy Policy"}
+                </button>
+                <button type="button" onClick={() => setLegal("cancelacion")} className="text-left hover:text-white cursor-pointer">
+                  {isEs ? "Política de Cancelación" : "Cancellation Policy"}
+                </button>
+              </div>
+            </div>
+
+            <div className="hidden lg:flex flex-col gap-2">
+              <h4 className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#74C7D2]">
+                Legal
+              </h4>
+              <button type="button" onClick={() => setLegal("terminos")} className="text-left hover:text-white cursor-pointer">
+                {isEs ? "Términos y Condiciones" : "Terms & Conditions"}
+              </button>
+              <button type="button" onClick={() => setLegal("privacidad")} className="text-left hover:text-white cursor-pointer">
+                {isEs ? "Política de Privacidad" : "Privacy Policy"}
+              </button>
+              <button type="button" onClick={() => setLegal("cancelacion")} className="text-left hover:text-white cursor-pointer">
+                {isEs ? "Política de Cancelación" : "Cancellation Policy"}
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-white/12 pt-4 pr-14 lg:pr-0 text-[11px] lg:text-[12.5px] text-white/55">
+            <span>© 2026 Rancho Pirata Los Roques</span>
+            <span>Gran Roque · Venezuela</span>
+          </div>
         </div>
       </footer>
 
