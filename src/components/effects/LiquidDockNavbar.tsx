@@ -6,7 +6,6 @@ import {
   ChevronDown,
   Fish,
   Home,
-  MessageCircle,
   Plane,
   Wind,
 } from "lucide-react";
@@ -37,7 +36,6 @@ const NAV_ITEMS: NavItem[] = [
   { id: "alojamiento", labelEs: "Posadas", labelEn: "Stays", icon: BedDouble },
   { id: "kite-weeks", labelEs: "Kite", labelEn: "Kite", icon: Wind },
   { id: "pesca", labelEs: "Pesca", labelEn: "Fishing", icon: Fish },
-  { id: "contacto", labelEs: "Cotizar", labelEn: "Contact", icon: MessageCircle },
 ];
 
 interface LiquidDockNavbarProps {
@@ -173,7 +171,7 @@ export function LiquidDockNavbar({
                 exit={{ opacity: 0, y: -16, scale: 0.9 }}
                 transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                 className={cn(
-                  "relative flex w-full lg:max-w-[660px] items-center justify-between gap-[2px] lg:gap-1 rounded-full border px-1.5 lg:px-2.5 py-1 lg:py-1.5 backdrop-blur-2xl transition-colors",
+                  "relative flex w-full lg:max-w-[600px] items-center justify-between gap-[3px] lg:gap-1.5 rounded-full border px-2 lg:px-3 py-1 lg:py-1.5 backdrop-blur-2xl transition-colors",
                   onLightSurface
                     ? "border-white/85 bg-white/80 shadow-[0_10px_28px_rgba(11,52,60,0.14),inset_0_1px_1px_rgba(255,255,255,0.95)]"
                     : "border-white/60 bg-white/64 shadow-[0_10px_30px_rgba(7,35,41,0.24),inset_0_1px_1px_rgba(255,255,255,0.88)]"
@@ -189,7 +187,7 @@ export function LiquidDockNavbar({
                       key={item.id}
                       type="button"
                       onClick={() => handleDockTap(item.id)}
-                      className="relative flex flex-1 min-w-0 flex-col items-center justify-center gap-[2px] lg:gap-1 rounded-full py-1 lg:py-1.5 px-[2px] lg:px-2 cursor-pointer select-none"
+                      className="relative flex flex-1 min-w-0 flex-col items-center justify-center gap-[2.5px] lg:gap-1 rounded-full py-1 lg:py-1.5 px-1 lg:px-2.5 cursor-pointer select-none"
                     >
                       {isActive && (
                         <motion.span
@@ -212,13 +210,13 @@ export function LiquidDockNavbar({
 
                       <Icon
                         className={cn(
-                          "relative z-10 h-[12px] w-[12px] lg:h-[16px] lg:w-[16px] stroke-[2.2] transition-transform duration-150",
+                          "relative z-10 h-[13.5px] w-[13.5px] lg:h-[16px] lg:w-[16px] stroke-[2.2] transition-transform duration-150",
                           isActive ? "text-white scale-105" : "text-[#0B343C]"
                         )}
                       />
                       <span
                         className={cn(
-                          "relative z-10 text-[7px] min-[410px]:text-[7.8px] lg:text-[11px] leading-none tracking-[-0.025em] lg:tracking-normal whitespace-nowrap",
+                          "relative z-10 text-[8.2px] min-[410px]:text-[9px] lg:text-[11.5px] leading-none tracking-[-0.015em] lg:tracking-normal whitespace-nowrap",
                           isActive ? "font-extrabold text-white" : "font-bold text-[#0B343C]/85"
                         )}
                       >

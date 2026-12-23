@@ -145,7 +145,7 @@ export function HomePage({
           showBottomEdge={true}
         />
 
-        <div className="mx-auto max-w-[780px] px-5 pt-4 lg:pt-8">
+        <div className="mx-auto max-w-[780px] px-5 pt-8 lg:pt-12">
           <TypedHeading
             as="h2"
             speed={36}

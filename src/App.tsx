@@ -118,7 +118,7 @@ export default function App() {
         lang={lang}
         onToggleLang={() => setLang((l) => (l === "es" ? "en" : "es"))}
         logoDocked={logoDocked}
-        onLightSurface={onLightSurface}
+        onLightSurface={page === "contacto" || onLightSurface}
       />
 
         {/* Active Page View */}
@@ -176,9 +176,7 @@ export default function App() {
                 onNavigate={navigate}
               />
             )}
-            {page === "contacto" && (
-              <ContactPage lang={lang} logoDocked={logoDocked} />
-            )}
+            {page === "contacto" && <ContactPage lang={lang} />}
           </motion.main>
         </AnimatePresence>
 

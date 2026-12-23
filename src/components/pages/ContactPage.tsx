@@ -8,7 +8,6 @@ import {
   MessageCircle,
   Phone,
 } from "lucide-react";
-import { HeroVideoBanner } from "@/components/effects/HeroVideoBanner";
 import { TypedHeading } from "@/components/effects/TypedHeading";
 import { TextEffect } from "@/components/effects/TextEffect";
 import { ShinyButton } from "@/components/effects/ShinyButton";
@@ -17,7 +16,6 @@ import { buildWhatsAppUrl, cn } from "@/lib/utils";
 
 interface ContactPageProps {
   lang: Lang;
-  logoDocked: boolean;
 }
 
 const EXPERIENCES = [
@@ -36,8 +34,9 @@ const TRAVEL_GROUPS = [
   { id: "solo", es: "Solo", en: "Solo" },
 ];
 
-export function ContactPage({ lang, logoDocked }: ContactPageProps) {
+export function ContactPage({ lang }: ContactPageProps) {
   const isEs = lang === "es";
+  const isInSimulator = typeof window !== "undefined" && window.self !== window.top;
   const [selectedExps, setSelectedExps] = useState<string[]>(["all"]);
   const [group, setGroup] = useState("pareja");
   const [dates, setDates] = useState("");
@@ -78,16 +77,12 @@ export function ContactPage({ lang, logoDocked }: ContactPageProps) {
 
   return (
     <div className="relative z-10 w-full pb-4">
-      {/* Full-Screen Hero Video — Vrinda on Gran Roque hilltop (same-video poster, NO caption, NO center logo) */}
-      <HeroVideoBanner
-        videoSrc="./assets/video/hero-contacto.mp4"
-        posterSrc="./assets/video/poster-contacto.jpg"
-        showCenterLogo={false}
-        showCaption={false}
-        logoDocked={logoDocked}
-      />
-
-      <div className="relative z-20 mx-auto max-w-[1100px] px-5 lg:px-8 pt-8 lg:pt-14 pb-6 lg:grid lg:grid-cols-[0.88fr_1.12fr] lg:gap-10 lg:items-start">
+      <div
+        className={cn(
+          "relative z-20 mx-auto max-w-[1100px] px-5 lg:px-8 pb-6 lg:grid lg:grid-cols-[0.88fr_1.12fr] lg:gap-10 lg:items-start",
+          isInSimulator ? "pt-[114px]" : "pt-[88px] lg:pt-[122px]"
+        )}
+      >
         <section className="pb-7 lg:pb-0 text-center lg:text-left">
           <p className="text-[11px] lg:text-[13px] font-bold uppercase tracking-[0.2em] text-[#0F7D8B]">
             {isEs ? "RESPUESTA PERSONALIZADA EN < 24 HORAS" : "PERSONALIZED REPLY WITHIN 24 HOURS"}

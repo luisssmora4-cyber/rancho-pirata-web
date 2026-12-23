@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Send, Sparkles, X } from "lucide-react";
+import { MessageCircle, Send, Sparkles, X } from "lucide-react";
 import type { Lang, PageId } from "./LiquidDockNavbar";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
 
@@ -182,8 +182,48 @@ export function PirataAssistant({ page, lang, onNavigate }: PirataAssistantProps
 
   return (
     <>
-      {/* Compact Floating Sea-Drop Character Orb ("Pirata") — Elevated on mobile, bottom-right on PC */}
-      <div className="fixed bottom-[92px] lg:bottom-7 right-2.5 lg:right-7 z-[70] pointer-events-none flex justify-end">
+      {/* Floating Right Stack: Cotizar (icon + label) directly ABOVE Pirata AI orb */}
+      <div className="fixed bottom-[86px] lg:bottom-7 right-2.5 lg:right-7 z-[70] pointer-events-none flex flex-col items-center gap-2 lg:gap-2.5">
+        <motion.button
+          type="button"
+          onClick={() => {
+            setOpen(false);
+            onNavigate("contacto");
+          }}
+          whileHover={{ scale: 1.06 }}
+          whileTap={{ scale: 0.94 }}
+          aria-label={lang === "es" ? "Cotizar viaje" : "Get a quote"}
+          className={cn(
+            "pointer-events-auto flex flex-col items-center justify-center gap-[3px] rounded-2xl border px-2.5 py-1.5 lg:px-3 lg:py-2 min-w-[48px] lg:min-w-[60px] backdrop-blur-2xl cursor-pointer select-none transition-all",
+            page === "contacto"
+              ? "border-[#74C7D2]/80 text-white shadow-[0_8px_22px_rgba(15,125,139,0.36),inset_0_1px_1.5px_rgba(255,255,255,0.6)]"
+              : "border-white/85 bg-white/82 text-[#0B343C] shadow-[0_8px_22px_rgba(11,52,60,0.18),inset_0_1px_1px_rgba(255,255,255,0.92)] hover:bg-white/95"
+          )}
+          style={
+            page === "contacto"
+              ? {
+                  background:
+                    "linear-gradient(155deg, rgba(20,150,166,0.96) 0%, rgba(15,125,139,0.96) 55%, rgba(11,52,60,0.98) 100%)",
+                }
+              : undefined
+          }
+        >
+          <MessageCircle
+            className={cn(
+              "h-[15px] w-[15px] lg:h-[17px] lg:w-[17px] stroke-[2.2]",
+              page === "contacto" ? "text-white" : "text-[#0B343C]"
+            )}
+          />
+          <span
+            className={cn(
+              "text-[8.5px] lg:text-[10.5px] leading-none font-extrabold tracking-tight whitespace-nowrap",
+              page === "contacto" ? "text-white" : "text-[#0B343C]"
+            )}
+          >
+            {lang === "es" ? "Cotizar" : "Quote"}
+          </span>
+        </motion.button>
+
         <motion.button
           ref={orbRef}
           type="button"
@@ -265,7 +305,7 @@ export function PirataAssistant({ page, lang, onNavigate }: PirataAssistantProps
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 360, damping: 28 }}
-            className="fixed bottom-[150px] lg:bottom-[96px] right-3 left-3 lg:left-auto lg:right-7 mx-auto lg:mx-0 max-w-[412px] lg:w-[380px] z-[80] overflow-hidden rounded-[26px] border border-[#0F7D8B]/24 bg-white/95 shadow-[0_24px_60px_rgba(11,52,60,0.28)] backdrop-blur-xl"
+            className="fixed bottom-[196px] lg:bottom-[152px] right-3 left-3 lg:left-auto lg:right-7 mx-auto lg:mx-0 max-w-[412px] lg:w-[380px] z-[80] overflow-hidden rounded-[26px] border border-[#0F7D8B]/24 bg-white/95 shadow-[0_24px_60px_rgba(11,52,60,0.28)] backdrop-blur-xl"
           >
             {/* Header */}
             <div className="flex items-center justify-between bg-gradient-to-r from-[#0B343C] via-[#114B54] to-[#0F7D8B] px-4 py-3 text-white">

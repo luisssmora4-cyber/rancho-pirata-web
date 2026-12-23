@@ -49,7 +49,7 @@ export function HeroVideoBanner({
   return (
     <section
       ref={sectionRef}
-      className="relative z-10 w-full h-[calc(100dvh+74px)] min-h-[680px] -mb-[48px]"
+      className="relative z-10 w-full h-[calc(100dvh+74px)] min-h-[680px] mb-4 lg:mb-8"
     >
       {/* 100% Full-Width Video Container masked cleanly with Luis's Retina PDF brush bottom edge */}
       <div
