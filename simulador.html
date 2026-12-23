@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='g' cx='32%' cy='28%' r='70%'><stop offset='0%' stop-color='%2374C7D2'/><stop offset='55%' stop-color='%230F7D8B'/><stop offset='100%' stop-color='%230B343C'/></radialGradient></defs><circle cx='32' cy='32' r='30' fill='url(%23g)'/><circle cx='24' cy='30' r='3.5' fill='%23fff'/><circle cx='40' cy='30' r='3.5' fill='%23fff'/></svg>"
+    />
+    <title>iPhone 18 Pro Max · Rancho Pirata Los Roques</title>
+    <style>
+      :root {
+        --bg: #05161a;
+        --panel: rgba(8, 32, 38, 0.88);
+        --border: rgba(116, 199, 210, 0.18);
+        --text: #f3fbfc;
+        --muted: rgba(214, 243, 247, 0.68);
+        --aqua: #74c7d2;
+        --teal: #0f7d8b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background:
+          radial-gradient(circle at 50% 0%, rgba(15, 125, 139, 0.34) 0%, rgba(5, 22, 26, 0.96) 56%),
+          #041115;
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow: hidden;
+      }
+      .app {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 16px;
+        background: var(--panel);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(18px);
+        z-index: 20;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 999px;
+        background: var(--aqua);
+        box-shadow: 0 0 12px var(--aqua);
+      }
+      .title {
+        font-size: 13.5px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .badge {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--aqua);
+        background: rgba(116, 199, 210, 0.14);
+        border: 1px solid rgba(116, 199, 210, 0.28);
+        padding: 3px 9px;
+        border-radius: 999px;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .group {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .btn {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font: 600 11.5px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+        padding: 7px 11px;
+        border-radius: 999px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.2s ease;
+      }
+      .btn:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .btn.active {
+        color: #05161a;
+        background: linear-gradient(135deg, #b8eff5, #74c7d2);
+        box-shadow: 0 4px 14px rgba(116, 199, 210, 0.32);
+      }
+      .stage {
+        position: relative;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 16px 22px;
+        overflow: hidden;
+      }
+      .scale-wrap {
+        transform-origin: center center;
+        transition: transform 0.22s ease;
+      }
+      /* Chasis iPhone 18 Pro Max (Titanio Marino Oscuro) */
+      .iphone {
+        position: relative;
+        padding: 13px;
+        border-radius: 62px;
+        background: linear-gradient(145deg, #2d3c41 0%, #142125 36%, #0b1417 70%, #26363c 100%);
+        box-shadow:
+          0 40px 90px rgba(0, 0, 0, 0.68),
+          0 0 0 1.5px rgba(180, 232, 240, 0.26),
+          inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+      }
+      .iphone::before {
+        content: "";
+        position: absolute;
+        left: -3px;
+        top: 155px;
+        width: 3px;
+        height: 44px;
+        border-radius: 3px 0 0 3px;
+        background: linear-gradient(180deg, #4b6168, #1a282d);
+        box-shadow: 0 60px 0 #2b3c42, 0 122px 0 #2b3c42;
+        pointer-events: none;
+      }
+      .iphone::after {
+        content: "";
+        position: absolute;
+        right: -3px;
+        top: 205px;
+        width: 3px;
+        height: 82px;
+        border-radius: 0 3px 3px 0;
+        background: linear-gradient(180deg, #4b6168, #1a282d);
+        pointer-events: none;
+      }
+      .bezel {
+        position: relative;
+        border-radius: 50px;
+        background: #000;
+        padding: 3px;
+      }
+      .screen {
+        position: relative;
+        width: 440px;
+        height: 956px;
+        border-radius: 47px;
+        overflow: hidden;
+        background: #fafbfb;
+        transition: width 0.25s ease, height 0.25s ease;
+      }
+      .status-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 44px;
+        padding: 12px 26px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 15;
+        pointer-events: none;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.48);
+      }
+      .dynamic-island {
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 118px;
+        height: 31px;
+        border-radius: 999px;
+        background: #050708;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 11px;
+        z-index: 16;
+        pointer-events: none;
+      }
+      .camera-lens {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #2b7a8a, #091318 68%);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+      .status-icons {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+      }
+      .battery {
+        width: 22px;
+        height: 11px;
+        border-radius: 3.5px;
+        border: 1.5px solid rgba(255, 255, 255, 0.9);
+        padding: 1.5px;
+        display: flex;
+        align-items: center;
+      }
+      .battery span {
+        display: block;
+        width: 85%;
+        height: 100%;
+        border-radius: 1.5px;
+        background: #fff;
+      }
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+        background: #fafbfb;
+      }
+      .home-bar {
+        position: absolute;
+        bottom: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 138px;
+        height: 5px;
+        border-radius: 999px;
+        background: rgba(11, 52, 60, 0.35);
+        z-index: 16;
+        pointer-events: none;
+      }
+      .finger-dot {
+        position: absolute;
+        width: 44px;
+        height: 44px;
+        margin-left: -22px;
+        margin-top: -22px;
+        border-radius: 999px;
+        border: 2px solid rgba(116, 199, 210, 0.92);
+        background: radial-gradient(circle, rgba(116, 199, 210, 0.38), rgba(15, 125, 139, 0.12));
+        box-shadow: 0 0 22px rgba(116, 199, 210, 0.55);
+        opacity: 0;
+        transform: scale(0.75);
+        transition: opacity 0.14s ease, transform 0.14s ease;
+        z-index: 25;
+        pointer-events: none;
+      }
+      .finger-dot.active {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .touch-tip {
+        position: absolute;
+        bottom: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(8, 32, 38, 0.84);
+        border: 1px solid rgba(116, 199, 210, 0.24);
+        color: var(--muted);
+        font-size: 11.5px;
+        font-weight: 500;
+        white-space: nowrap;
+        max-width: 94vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="dot"></span>
+          <span class="title">iPhone 18 Pro Max · Rancho Pirata Los Roques</span>
+          <span class="badge" id="specBadge">440 × 956</span>
+        </div>
+
+        <div class="controls">
+          <div class="group">
+            <button type="button" class="btn active" id="touchModeBtn">Toque iPhone: ON</button>
+          </div>
+
+          <div class="group">
+            <button type="button" class="btn active" data-page="inicio">Inicio</button>
+            <button type="button" class="btn" data-page="como-llegar">Llegar</button>
+            <button type="button" class="btn" data-page="lanchas">Lanchas</button>
+            <button type="button" class="btn" data-page="alojamiento">Posadas</button>
+            <button type="button" class="btn" data-page="kite-weeks">Kite 2027</button>
+            <button type="button" class="btn" data-page="pesca">Pesca</button>
+            <button type="button" class="btn" data-page="contacto">Contacto</button>
+          </div>
+
+          <div class="group">
+            <button type="button" class="btn active" data-device="440x956" data-label="440 × 956">18 Pro Max</button>
+            <button type="button" class="btn" data-device="390x844" data-label="390 × 844">390 px</button>
+          </div>
+
+          <div class="group">
+            <button type="button" class="btn active" data-zoom="auto">Auto</button>
+            <button type="button" class="btn" data-zoom="1">100%</button>
+            <a class="btn" href="./index.html">Directo ↗</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="stage" id="stage">
+        <div class="scale-wrap" id="scaleWrap">
+          <div class="iphone">
+            <div class="bezel">
+              <div class="screen" id="screen">
+                <div class="status-bar">
+                  <span id="veClock">9:41</span>
+                  <div class="status-icons">
+                    <span>5G</span>
+                    <div class="battery"><span></span></div>
+                  </div>
+                </div>
+                <div class="dynamic-island"><span class="camera-lens"></span></div>
+
+                <iframe
+                  id="siteFrame"
+                  src="./index.html"
+                  title="Rancho Pirata Los Roques en iPhone 18 Pro Max"
+                ></iframe>
+
+                <div class="finger-dot" id="fingerDot"></div>
+                <div class="home-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="touch-tip" id="touchTip">
+          Presiona y arrastra sobre la pantalla del iPhone para hacer scroll táctil real con inercia · Toca botones y fotos libremente
+        </div>
+      </main>
+    </div>
+
+    <script>
+      const stage = document.getElementById("stage");
+      const scaleWrap = document.getElementById("scaleWrap");
+      const screenEl = document.getElementById("screen");
+      const specBadge = document.getElementById("specBadge");
+      const frame = document.getElementById("siteFrame");
+      const fingerDot = document.getElementById("fingerDot");
+      const touchModeBtn = document.getElementById("touchModeBtn");
+      let zoomMode = "auto";
+      let devW = 440;
+      let devH = 956;
+      let touchDragMode = true;
+
+      function updateClock() {
+        try {
+          const t = new Date().toLocaleTimeString("es-VE", {
+            timeZone: "America/Caracas",
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true,
+          });
+          document.getElementById("veClock").textContent = t.replace(/\s*[ap]\.?\s*m\.?/i, "").trim();
+        } catch {}
+      }
+      updateClock();
+      setInterval(updateClock, 20000);
+
+      function applyScale() {
+        const frameOuterW = devW + 32;
+        const frameOuterH = devH + 36;
+        let s = 1;
+        if (zoomMode === "auto") {
+          const availW = Math.max(260, stage.clientWidth - 28);
+          const availH = Math.max(360, stage.clientHeight - 46);
+          s = Math.min(1, availW / frameOuterW, availH / frameOuterH);
+        } else {
+          s = Number(zoomMode) || 1;
+        }
+        scaleWrap.style.transform = `scale(${s.toFixed(3)})`;
+      }
+      window.addEventListener("resize", applyScale);
+      applyScale();
+
+      // Interacción táctil real iPhone (arrastrar para bajar/subir con inercia iOS)
+      function attachIframeTouchScroll() {
+        try {
+          const win = frame.contentWindow;
+          const doc = win.document;
+          if (!doc || doc.__iphoneTouchBound) return;
+          doc.__iphoneTouchBound = true;
+
+          const style = doc.createElement("style");
+          style.textContent = `
+            html, body { scrollbar-width: none !important; -ms-overflow-style: none !important; cursor: grab !important; }
+            html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; width: 0 !important; }
+            img, a, svg, video { -webkit-user-drag: none !important; user-drag: none !important; }
+            body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
+          `;
+          doc.head.appendChild(style);
+
+          doc.addEventListener(
+            "dragstart",
+            (e) => {
+              if (touchDragMode) e.preventDefault();
+            },
+            true
+          );
+
+          let down = false;
+          let dragged = false;
+          let startY = 0;
+          let lastY = 0;
+          let velocity = 0;
+          let rafId = 0;
+
+          const stopMomentum = () => {
+            if (rafId) {
+              win.cancelAnimationFrame(rafId);
+              rafId = 0;
+            }
+          };
+
+          const runMomentum = () => {
+            if (Math.abs(velocity) < 0.35) {
+              rafId = 0;
+              return;
+            }
+            win.scrollBy({ top: velocity, left: 0, behavior: "instant" });
+            velocity *= 0.92;
+            rafId = win.requestAnimationFrame(runMomentum);
+          };
+
+          const showFinger = (x, y, on) => {
+            fingerDot.style.left = x + "px";
+            fingerDot.style.top = y + "px";
+            fingerDot.classList.toggle("active", on);
+          };
+
+          win.addEventListener(
+            "wheel",
+            (e) => {
+              if (touchDragMode) e.preventDefault();
+            },
+            { passive: false }
+          );
+
+          doc.addEventListener("mousedown", (e) => {
+            if (!touchDragMode || e.button !== 0) return;
+            const target = e.target;
+            const tag = (target && target.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+            stopMomentum();
+            down = true;
+            dragged = false;
+            startY = e.clientY;
+            lastY = e.clientY;
+            velocity = 0;
+            showFinger(e.clientX, e.clientY, true);
+          });
+
+          doc.addEventListener("mousemove", (e) => {
+            if (!down) return;
+            const dy = lastY - e.clientY;
+            if (!dragged && Math.abs(e.clientY - startY) > 4) {
+              dragged = true;
+              doc.body.classList.add("is-dragging");
+            }
+            if (dragged) {
+              e.preventDefault();
+              win.scrollBy({ top: dy * 1.15, left: 0, behavior: "instant" });
+              velocity = dy * 1.25;
+            }
+            lastY = e.clientY;
+            showFinger(e.clientX, e.clientY, true);
+          });
+
+          const endDrag = () => {
+            if (!down) return;
+            down = false;
+            doc.body.classList.remove("is-dragging");
+            fingerDot.classList.remove("active");
+            if (dragged && Math.abs(velocity) > 1.2) {
+              rafId = win.requestAnimationFrame(runMomentum);
+            }
+          };
+
+          doc.addEventListener("mouseup", endDrag);
+          window.addEventListener("mouseup", endDrag);
+          win.addEventListener("blur", endDrag);
+
+          doc.addEventListener(
+            "click",
+            (e) => {
+              if (dragged) {
+                e.preventDefault();
+                e.stopPropagation();
+                dragged = false;
+              }
+            },
+            true
+          );
+        } catch {}
+      }
+
+      frame.addEventListener("load", attachIframeTouchScroll);
+
+      touchModeBtn.addEventListener("click", () => {
+        touchDragMode = !touchDragMode;
+        touchModeBtn.textContent = touchDragMode ? "Toque iPhone: ON" : "Toque iPhone: OFF (Scroll Mac)";
+        touchModeBtn.classList.toggle("active", touchDragMode);
+        document.getElementById("touchTip").textContent = touchDragMode
+          ? "Presiona y arrastra sobre la pantalla del iPhone para hacer scroll táctil real con inercia · Toca botones y fotos libremente"
+          : "Modo Scroll Mac habilitado · Vuelve a activar Toque iPhone arriba cuando quieras";
+      });
+
+      document.querySelectorAll("[data-device]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-device]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const [w, h] = btn.dataset.device.split("x").map(Number);
+          devW = w;
+          devH = h;
+          screenEl.style.width = w + "px";
+          screenEl.style.height = h + "px";
+          specBadge.textContent = btn.dataset.label;
+          applyScale();
+        });
+      });
+
+      document.querySelectorAll("[data-zoom]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-zoom]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          zoomMode = btn.dataset.zoom;
+          applyScale();
+        });
+      });
+
+      document.querySelectorAll("[data-page]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-page]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const id = btn.dataset.page;
+          try {
+            const win = frame.contentWindow;
+            win.location.hash = id === "inicio" ? "#/" : "#/" + id;
+          } catch {
+            frame.src = "./index.html#/" + id;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
