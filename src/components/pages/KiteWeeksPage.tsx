@@ -165,8 +165,8 @@ export function KiteWeeksPage({ lang, onNavigate, onOpenLightbox }: KiteWeeksPag
 
       {/* Intro + Interactive 2027 Date Selector */}
       <section className="px-5 pt-3 pb-6 text-center">
-        <span className="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-[#0F7D8B]">
-          <Wind className="h-3.5 w-3.5" />
+        <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#0F7D8B] whitespace-nowrap">
+          <Wind className="h-3.5 w-3.5 shrink-0" />
           {isEs ? "EXPEDICIÓN DE VIENTO · CUPOS LIMITADOS" : "WIND EXPEDITION · SMALL GROUPS"}
         </span>
         <TypedHeading

@@ -125,8 +125,8 @@ export function StepStackServices({ lang, onNavigate }: StepStackServicesProps) 
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
       className="w-full px-4"
     >
-      {/* Compact Step Pills */}
-      <div className="mb-3 flex items-center justify-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+      {/* Compact 2x2 Step Pills (zero horizontal clipping at 390px!) */}
+      <div className="mb-3 grid grid-cols-2 gap-1.5">
         {SERVICES.map((s, i) => {
           const active = i === index;
           return (
@@ -135,10 +135,10 @@ export function StepStackServices({ lang, onNavigate }: StepStackServicesProps) 
               type="button"
               onClick={() => stepTo(i)}
               className={cn(
-                "rounded-full px-3 py-1.5 text-[11px] font-bold whitespace-nowrap transition-all cursor-pointer",
+                "rounded-full px-3 py-1.5 text-[11px] font-bold text-center whitespace-nowrap transition-all cursor-pointer",
                 active
                   ? "bg-[#114B54] text-white shadow-[0_6px_16px_rgba(17,75,84,0.28)]"
-                  : "bg-white/75 text-[#114B54] border border-[#114B54]/14"
+                  : "bg-white/82 text-[#114B54] border border-[#114B54]/14"
               )}
             >
               0{i + 1} · {s.isVipHero ? "Full Day VIP" : lang === "es" ? s.titleEs : s.titleEn}

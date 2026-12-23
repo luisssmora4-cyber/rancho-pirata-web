@@ -80,14 +80,6 @@ export function HomePage({ lang, onNavigate, onOpenLightbox }: HomePageProps) {
           }}
         />
 
-        {/* Living translucent water-ripple highlight rings */}
-        <motion.div
-          aria-hidden="true"
-          animate={{ scale: [0.95, 1.06, 0.95], opacity: [0.22, 0.42, 0.22] }}
-          transition={{ duration: 6.2, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute left-1/2 bottom-16 h-24 w-[82%] -translate-x-1/2 rounded-full border border-white/35 blur-[1px]"
-        />
-
         {/* Official Since 1997 Stamp */}
         <motion.div
           style={{ opacity: sinceOpacity }}

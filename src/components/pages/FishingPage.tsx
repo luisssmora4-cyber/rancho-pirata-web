@@ -179,14 +179,14 @@ export function FishingPage({ lang, onNavigate }: FishingPageProps) {
           {isEs ? "Elige tu modalidad" : "Choose your modality"}
         </h2>
 
-        <div className="mb-3.5 flex justify-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+        <div className="mb-3.5 flex flex-wrap justify-center gap-1.5">
           {MODES.map((m) => (
             <button
               key={m.id}
               type="button"
               onClick={() => setActiveMode(m)}
               className={cn(
-                "shrink-0 rounded-full px-3.5 py-2 text-[12px] font-bold transition-all cursor-pointer",
+                "rounded-full px-3.5 py-2 text-[12px] font-bold transition-all cursor-pointer",
                 activeMode.id === m.id
                   ? "bg-[#114B54] text-white shadow-[0_6px_16px_rgba(17,75,84,0.26)]"
                   : "border border-[#114B54]/18 bg-white/85 text-[#114B54]"

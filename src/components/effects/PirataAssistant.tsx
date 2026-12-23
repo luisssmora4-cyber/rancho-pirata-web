@@ -182,21 +182,8 @@ export function PirataAssistant({ page, lang, onNavigate }: PirataAssistantProps
 
   return (
     <>
-      {/* Floating Sea-Drop Character Orb ("Pirata") */}
-      <div className="fixed bottom-4 right-4 z-[70] flex flex-col items-end">
-        <AnimatePresence>
-          {!open && (
-            <motion.div
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 4 }}
-              className="mb-1.5 rounded-full border border-[#0F7D8B]/20 bg-white/88 px-2.5 py-0.5 text-[10px] font-bold text-[#0B343C] shadow-sm backdrop-blur-md"
-            >
-              Pirata IA
-            </motion.div>
-          )}
-        </AnimatePresence>
-
+      {/* Compact Floating Sea-Drop Character Orb ("Pirata") */}
+      <div className="fixed bottom-4 right-3.5 z-[70] flex flex-col items-end">
         <motion.button
           ref={orbRef}
           type="button"
@@ -212,24 +199,24 @@ export function PirataAssistant({ page, lang, onNavigate }: PirataAssistantProps
               mood === "excited"
                 ? ["48% 52% 52% 48% / 58% 58% 42% 42%", "52% 48% 46% 54% / 54% 60% 40% 46%"]
                 : ["50% 50% 48% 52% / 60% 60% 40% 40%", "48% 52% 50% 50% / 56% 58% 42% 44%"],
-            y: [0, -4, 0],
+            y: [0, -3.5, 0],
           }}
           transition={{
             y: { duration: 3.2, repeat: Infinity, ease: "easeInOut" },
             borderRadius: { duration: 3.8, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" },
           }}
-          className="relative flex h-[60px] w-[56px] items-center justify-center cursor-pointer shadow-[0_14px_32px_rgba(15,125,139,0.45),inset_0_2px_6px_rgba(255,255,255,0.65)] border border-[#74C7D2]/80"
+          className="relative flex h-[54px] w-[50px] items-center justify-center cursor-pointer shadow-[0_12px_28px_rgba(15,125,139,0.42),inset_0_2px_6px_rgba(255,255,255,0.65)] border border-[#74C7D2]/80"
           style={{
             background:
               "radial-gradient(circle at 32% 24%, #C8F4F9 0%, #52C4D4 30%, #0F7D8B 68%, #093038 100%)",
           }}
         >
           {/* Specular liquid highlight */}
-          <span className="pointer-events-none absolute top-2 left-3 h-3 w-4 rounded-full bg-white/55 blur-[1px] -rotate-18" />
+          <span className="pointer-events-none absolute top-1.5 left-2.5 h-2.5 w-3.5 rounded-full bg-white/55 blur-[1px] -rotate-18" />
 
           {/* Expressive Eyes tracking pointer/touch — NEVER sad */}
           <div
-            className="relative z-10 flex items-center gap-[9px] pt-2 transition-transform duration-75"
+            className="relative z-10 flex items-center gap-[8px] pt-1.5 transition-transform duration-75"
             style={{
               transform: `translate3d(${eyeOffset.x}px, ${eyeOffset.y}px, 0)`,
             }}
@@ -243,7 +230,7 @@ export function PirataAssistant({ page, lang, onNavigate }: PirataAssistantProps
                 repeat: mood === "happy" ? 0 : Infinity,
                 times: mood === "happy" ? undefined : [0, 0.92, 0.96, 1],
               }}
-              className="block h-[13px] w-[5.5px] rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"
+              className="block h-[12px] w-[5px] rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"
             />
             <motion.span
               animate={{
@@ -254,14 +241,14 @@ export function PirataAssistant({ page, lang, onNavigate }: PirataAssistantProps
                 repeat: mood === "happy" ? 0 : Infinity,
                 times: mood === "happy" ? undefined : [0, 0.92, 0.96, 1],
               }}
-              className="block h-[13px] w-[5.5px] rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"
+              className="block h-[12px] w-[5px] rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"
             />
           </div>
 
           {/* Subtle happy smile arc when listening/happy/excited */}
           {(mood === "happy" || mood === "excited" || mood === "listening") && (
             <span
-              className="pointer-events-none absolute bottom-3 h-[5px] w-[11px] rounded-b-full border-b-[2px] border-white/85"
+              className="pointer-events-none absolute bottom-2.5 h-[4.5px] w-[10px] rounded-b-full border-b-[2px] border-white/85"
               style={{
                 transform: `translate3d(${eyeOffset.x * 0.6}px, ${eyeOffset.y * 0.5}px, 0)`,
               }}
@@ -278,7 +265,7 @@ export function PirataAssistant({ page, lang, onNavigate }: PirataAssistantProps
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 360, damping: 28 }}
-            className="fixed bottom-[86px] right-3 left-3 mx-auto max-w-[404px] z-[80] overflow-hidden rounded-[26px] border border-[#0F7D8B]/24 bg-white/94 shadow-[0_24px_60px_rgba(11,52,60,0.28)] backdrop-blur-xl"
+            className="fixed bottom-[78px] right-3 left-3 mx-auto max-w-[404px] z-[80] overflow-hidden rounded-[26px] border border-[#0F7D8B]/24 bg-white/95 shadow-[0_24px_60px_rgba(11,52,60,0.28)] backdrop-blur-xl"
           >
             {/* Header */}
             <div className="flex items-center justify-between bg-gradient-to-r from-[#0B343C] via-[#114B54] to-[#0F7D8B] px-4 py-3 text-white">
@@ -306,7 +293,7 @@ export function PirataAssistant({ page, lang, onNavigate }: PirataAssistantProps
             </div>
 
             {/* Messages */}
-            <div className="max-h-[245px] overflow-y-auto px-3.5 py-3 space-y-2.5">
+            <div className="max-h-[230px] overflow-y-auto px-3.5 py-3 space-y-2.5">
               {messages.map((m, i) => (
                 <div
                   key={i}
@@ -356,14 +343,14 @@ export function PirataAssistant({ page, lang, onNavigate }: PirataAssistantProps
               <div ref={scrollEndRef} />
             </div>
 
-            {/* Quick Suggestion Chips */}
-            <div className="flex gap-1.5 overflow-x-auto no-scrollbar px-3.5 pb-2">
+            {/* Quick Suggestion Chips (clean wrap, zero clipping!) */}
+            <div className="flex flex-wrap gap-1.5 px-3.5 pb-2.5">
               {quickPrompts.map((qp) => (
                 <button
                   key={qp}
                   type="button"
                   onClick={() => handleSend(qp)}
-                  className="shrink-0 rounded-full border border-[#0F7D8B]/20 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#114B54] hover:bg-[#E6F6F8] cursor-pointer"
+                  className="rounded-full border border-[#0F7D8B]/20 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#114B54] hover:bg-[#E6F6F8] cursor-pointer"
                 >
                   {qp}
                 </button>

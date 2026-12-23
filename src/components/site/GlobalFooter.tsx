@@ -37,7 +37,7 @@ export function GlobalFooter({ lang, onNavigate }: GlobalFooterProps) {
 
   return (
     <>
-      <footer className="relative z-10 mt-6 bg-[#0B343C] px-5 pt-9 pb-20 text-white/85">
+      <footer className="relative z-10 mt-6 bg-[#0B343C] px-5 pt-9 pb-24 text-white/85">
         <div className="flex items-center justify-between">
           <button
             type="button"
@@ -61,7 +61,7 @@ export function GlobalFooter({ lang, onNavigate }: GlobalFooterProps) {
             : "Awareness & Belonging · Local boutique tour operator and tailored island experiences in Los Roques Archipelago National Park."}
         </p>
 
-        <div className="mt-6 grid grid-cols-2 gap-6 border-t border-white/12 pt-5 text-[12.5px]">
+        <div className="mt-6 grid grid-cols-[0.88fr_1.12fr] gap-4 border-t border-white/12 pt-5 text-[12px]">
           <div className="flex flex-col gap-2">
             <h4 className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#74C7D2]">
               {isEs ? "Explora" : "Explore"}
@@ -75,21 +75,21 @@ export function GlobalFooter({ lang, onNavigate }: GlobalFooterProps) {
             <button type="button" onClick={() => onNavigate("contacto")} className="text-left hover:text-white cursor-pointer">{isEs ? "Contacto" : "Contact"}</button>
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 min-w-0">
             <h4 className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#74C7D2]">
               {isEs ? "Contacto Directo" : "Direct Contact"}
             </h4>
             <a href="https://wa.me/584241373226" target="_blank" rel="noopener noreferrer" className="hover:text-white">
               +58 424-1373226
             </a>
-            <a href="mailto:Ranchopiratabooking@gmail.com" className="break-all hover:text-white">
+            <a href="mailto:Ranchopiratabooking@gmail.com" className="text-[11px] break-all hover:text-white">
               Ranchopiratabooking@gmail.com
             </a>
-            <a href="https://instagram.com/ranchopirata.losroques" target="_blank" rel="noopener noreferrer" className="hover:text-white">
+            <a href="https://instagram.com/ranchopirata.losroques" target="_blank" rel="noopener noreferrer" className="text-[11.5px] hover:text-white">
               @ranchopirata.losroques ↗
             </a>
             <span className="text-[11px] font-semibold text-[#74C7D2]">
-              Lun–Sáb · GMT -4:00 (VET)
+              {isEs ? "Lun–Sáb · GMT -4:00 (VET)" : "Mon–Sat · GMT -4:00 (VET)"}
             </span>
 
             <h4 className="mt-3 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#74C7D2]">
@@ -107,7 +107,7 @@ export function GlobalFooter({ lang, onNavigate }: GlobalFooterProps) {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-white/12 pt-4 text-[11px] text-white/55">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-white/12 pt-4 pr-14 text-[11px] text-white/55">
           <span>© 2026 Rancho Pirata Los Roques</span>
           <span>Gran Roque · Venezuela</span>
         </div>

@@ -80,9 +80,15 @@ export function LiquidDockNavbar({
   };
 
   const overDark = !scrolled;
+  const isInSimulator = typeof window !== "undefined" && window.self !== window.top;
 
   return (
-    <header className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-50 pointer-events-none px-3 pt-2.5">
+    <header
+      className={cn(
+        "fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-50 pointer-events-none px-3",
+        isInSimulator ? "pt-[48px]" : "pt-2.5"
+      )}
+    >
       {/* Top Row: Official Logo + Liquid ES/EN Toggle */}
       <div className="flex items-center justify-between gap-2 pointer-events-auto">
         {/* Official Rancho Pirata Logo — animated entrance + slight growth on tap */}

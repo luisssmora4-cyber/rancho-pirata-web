@@ -161,12 +161,12 @@ export function InkRevealMap({ lang }: InkRevealMapProps) {
         {/* Original Rancho Pirata Compass Rose preserved */}
         <motion.div
           style={{ rotate: compassRotate }}
-          className="pointer-events-none absolute -top-2 right-2 z-20 w-[78px] h-[78px]"
+          className="pointer-events-none absolute -top-5 right-1 z-20 h-[76px] w-[76px] rounded-full bg-white/80 p-1 shadow-[0_6px_18px_rgba(11,52,60,0.14)] backdrop-blur-sm"
         >
           <img
             src="./assets/images/compass-original.png"
             alt="Brújula original Rancho Pirata · Conciencia y Pertenencia"
-            className="w-full h-full object-contain drop-shadow-[0_4px_12px_rgba(11,52,60,0.18)]"
+            className="w-full h-full object-contain"
           />
         </motion.div>
       </div>
