@@ -221,119 +221,6 @@ export function ServiciosDialSection({ lang }: ServiciosDialSectionProps) {
   const current = SERVICES[activeIdx];
   const dialRotation = activeIdx * 16 - 24;
 
-  // CSS mask for exact vertical torn right edge (PC)
-  const rightBrushMaskStyle: React.CSSProperties = {
-    maskImage:
-      "linear-gradient(to right, #000 0%, #000 calc(100% - 92px), transparent calc(100% - 92px)), url('./assets/new/brush-right-edge.png')",
-    WebkitMaskImage:
-      "linear-gradient(to right, #000 0%, #000 calc(100% - 92px), transparent calc(100% - 92px)), url('./assets/new/brush-right-edge.png')",
-    maskPosition: "left top, right top",
-    WebkitMaskPosition: "left top, right top",
-    maskSize: "100% 100%, 94px 100%",
-    WebkitMaskSize: "100% 100%, 94px 100%",
-    maskRepeat: "no-repeat, no-repeat",
-    WebkitMaskRepeat: "no-repeat, no-repeat",
-    maskComposite: "add",
-    WebkitMaskComposite: "source-over",
-  };
-
-  // CSS mask for exact bottom torn edge on Mobile stacked view
-  const bottomBrushMaskStyle: React.CSSProperties = {
-    maskImage:
-      "linear-gradient(to bottom, #000 0%, #000 calc(100% - 58px), transparent calc(100% - 58px)), url('./assets/masks/brush-bottom.png')",
-    WebkitMaskImage:
-      "linear-gradient(to bottom, #000 0%, #000 calc(100% - 58px), transparent calc(100% - 58px)), url('./assets/masks/brush-bottom.png')",
-    maskPosition: "left top, left bottom",
-    WebkitMaskPosition: "left top, left bottom",
-    maskSize: "100% 100%, 100% 60px",
-    WebkitMaskSize: "100% 100%, 100% 60px",
-    maskRepeat: "no-repeat, no-repeat",
-    WebkitMaskRepeat: "no-repeat, no-repeat",
-    maskComposite: "add",
-    WebkitMaskComposite: "source-over",
-  };
-
-  const servicePhotoInner = (
-    <>
-      <AnimatePresence mode="wait">
-        <motion.img
-          key={current.id}
-          src={current.image}
-          alt={isEs ? current.titleEs : current.titleEn}
-          initial={{ opacity: 0.25, scale: 1.05 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0.2, scale: 1.02 }}
-          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 h-full w-full object-cover object-center"
-        />
-      </AnimatePresence>
-
-      {/* Exact subtle PDF atmospheric opacity veil (preserves bright turquoise sea + crisp text bottom-left) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(12,23,40,0.10) 0%, rgba(12,23,40,0.0) 42%, rgba(12,23,40,0.44) 100%)",
-        }}
-      />
-
-      {/* Exact PDF Top Row: "01" Left + SINGLE Thin White Circular "<" Button Top-Right */}
-      <div className="absolute top-[8.5%] left-[7%] right-[16%] lg:right-[19%] z-20 flex items-center justify-between">
-        <motion.span
-          key={current.num}
-          initial={{ opacity: 0, y: -6 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-[26px] sm:text-[32px] font-normal tracking-[-0.02em] text-white/95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.22)]"
-        >
-          {current.num}
-        </motion.span>
-
-        <button
-          type="button"
-          onClick={() => selectService((activeIdx + 1) % SERVICES.length)}
-          aria-label={isEs ? "Cambiar servicio" : "Switch service"}
-          className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border-[1.75px] border-white/85 bg-transparent text-white hover:bg-white/15 cursor-pointer transition-colors"
-        >
-          <ChevronLeft className="h-5 w-5 stroke-[1.8]" />
-        </button>
-      </div>
-
-      {/* Exact PDF Bottom Diagram: "Full Day / El más elegido" Left + Giant Cream "Vip" Script Right */}
-      <div className="absolute bottom-[13%] lg:bottom-[10.5%] left-[7%] right-[15%] lg:right-[18%] z-20 flex items-end justify-between gap-4">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={current.id}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.28 }}
-          >
-            <h3 className="text-[38px] sm:text-[48px] lg:text-[56px] font-bold leading-[0.98] tracking-[-0.035em] text-[#F9EFDE] drop-shadow-[0_4px_16px_rgba(0,0,0,0.28)]">
-              {isEs ? current.titleEs : current.titleEn}
-            </h3>
-            <p className="mt-1.5 text-[15px] sm:text-[18px] lg:text-[21px] font-medium tracking-[-0.015em] text-[#F9EFDE]/95 drop-shadow">
-              {isEs ? current.subEs : current.subEn}
-            </p>
-          </motion.div>
-        </AnimatePresence>
-
-        <AnimatePresence mode="wait">
-          <motion.span
-            key={current.scriptWord}
-            initial={{ opacity: 0, scale: 0.9, y: 12 }}
-            animate={{ opacity: 0.98, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.92, y: -8 }}
-            transition={{ duration: 0.32 }}
-            className="font-davinci text-[92px] sm:text-[128px] lg:text-[156px] leading-[0.68] text-[#F9EFDE] drop-shadow-[0_8px_24px_rgba(12,23,40,0.34)] select-none"
-          >
-            {current.scriptWord}
-          </motion.span>
-        </AnimatePresence>
-      </div>
-    </>
-  );
-
   return (
     <section
       ref={sectionRef}
@@ -341,20 +228,103 @@ export function ServiciosDialSection({ lang }: ServiciosDialSectionProps) {
       className="relative w-full overflow-hidden bg-[#FAF7F2]"
     >
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-[1.24fr_0.76fr] lg:min-h-[720px]">
-        {/* LEFT SIDE: Masked Photo with Exact Torn Right Brush Edge (PC) / Bottom Brush Edge (Mobile) */}
-        <div className="relative h-[440px] sm:h-[520px] lg:h-auto lg:min-h-[720px] w-full">
+        {/* LEFT SIDE: Safari-proof instant-mount photo stack + #FAF7F2 torn brush edge overlays */}
+        <div className="relative h-[440px] sm:h-[520px] lg:h-[740px] w-full overflow-hidden bg-[#0C1728]">
+          {/* All 4 service photos mounted simultaneously — first image is visible immediately from frame 0, never stalls or goes blank in Safari! */}
+          {SERVICES.map((srv, idx) => {
+            const isActive = idx === activeIdx;
+            return (
+              <img
+                key={srv.id}
+                src={srv.image}
+                alt={isEs ? srv.titleEs : srv.titleEn}
+                loading="eager"
+                decoding={idx === 0 ? "sync" : "async"}
+                style={{
+                  opacity: isActive ? 1 : 0,
+                  transform: isActive ? "scale(1)" : "scale(1.04)",
+                  transition: "opacity 380ms cubic-bezier(0.22, 1, 0.36, 1), transform 480ms cubic-bezier(0.22, 1, 0.36, 1)",
+                }}
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center will-change-transform"
+              />
+            );
+          })}
+
+          {/* Exact subtle PDF atmospheric opacity veil (preserves bright turquoise sea + crisp text bottom-left) */}
           <div
-            style={rightBrushMaskStyle}
-            className="hidden lg:block relative h-full w-full overflow-hidden"
-          >
-            {servicePhotoInner}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-10"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(12,23,40,0.10) 0%, rgba(12,23,40,0.0) 42%, rgba(12,23,40,0.44) 100%)",
+            }}
+          />
+
+          {/* Safari-proof exact torn RIGHT brush edge (#FAF7F2 cream overlay on PC) */}
+          <img
+            src="./assets/new/brush-right-cream.png"
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            className="pointer-events-none hidden lg:block absolute inset-y-0 right-[-1px] z-20 h-full w-[95px] select-none"
+          />
+
+          {/* Safari-proof exact torn BOTTOM brush edge (#FAF7F2 cream overlay on Mobile) */}
+          <img
+            src="./assets/new/brush-bottom-cream.png"
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            className="pointer-events-none lg:hidden absolute inset-x-0 bottom-[-1px] z-20 w-full h-[59px] select-none"
+          />
+
+          {/* Exact PDF Top Row: "01" Left + SINGLE Thin White Circular "<" Button Top-Right */}
+          <div className="absolute top-[8.5%] left-[7%] right-[16%] lg:right-[19%] z-30 flex items-center justify-between">
+            <span className="text-[26px] sm:text-[32px] font-normal tracking-[-0.02em] text-white/95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.22)]">
+              {current.num}
+            </span>
+
+            <button
+              type="button"
+              onClick={() => selectService((activeIdx + 1) % SERVICES.length)}
+              aria-label={isEs ? "Cambiar servicio" : "Switch service"}
+              className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border-[1.75px] border-white/85 bg-transparent text-white hover:bg-white/15 cursor-pointer transition-colors"
+            >
+              <ChevronLeft className="h-5 w-5 stroke-[1.8]" />
+            </button>
           </div>
 
-          <div
-            style={bottomBrushMaskStyle}
-            className="lg:hidden relative h-full w-full overflow-hidden"
-          >
-            {servicePhotoInner}
+          {/* Exact PDF Bottom Diagram: "Full Day / El más elegido" Left + Giant Cream "Vip" Script Right */}
+          <div className="absolute bottom-[13%] lg:bottom-[10.5%] left-[7%] right-[15%] lg:right-[18%] z-30 flex items-end justify-between gap-4">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.24 }}
+              >
+                <h3 className="text-[38px] sm:text-[48px] lg:text-[56px] font-bold leading-[0.98] tracking-[-0.035em] text-[#F9EFDE] drop-shadow-[0_4px_16px_rgba(0,0,0,0.28)]">
+                  {isEs ? current.titleEs : current.titleEn}
+                </h3>
+                <p className="mt-1.5 text-[15px] sm:text-[18px] lg:text-[21px] font-medium tracking-[-0.015em] text-[#F9EFDE]/95 drop-shadow">
+                  {isEs ? current.subEs : current.subEn}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={current.scriptWord}
+                initial={{ opacity: 0, scale: 0.92, y: 10 }}
+                animate={{ opacity: 0.98, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.94, y: -6 }}
+                transition={{ duration: 0.26 }}
+                className="font-davinci text-[92px] sm:text-[128px] lg:text-[156px] leading-[0.68] text-[#F9EFDE] drop-shadow-[0_8px_24px_rgba(12,23,40,0.34)] select-none"
+              >
+                {current.scriptWord}
+              </motion.span>
+            </AnimatePresence>
           </div>
         </div>
 

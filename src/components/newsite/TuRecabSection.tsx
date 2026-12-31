@@ -318,10 +318,10 @@ export function TuRecabSection({ lang, onOpenLightbox }: TuRecabSectionProps) {
     downloadRecap();
   };
 
-  // Mathematically guaranteed ZERO-OVERLAP card geometry across PC, tablet & mobile!
-  const cardW = vw >= 1024 ? 228 : vw >= 640 ? 196 : 168;
-  const cardH = vw >= 1024 ? 306 : vw >= 640 ? 268 : 230;
-  const cardGap = vw >= 1024 ? 24 : 18;
+  // Mathematically guaranteed ZERO-OVERLAP card geometry across Safari, Chrome, tablet & mobile!
+  const cardW = vw >= 1024 ? 216 : vw >= 640 ? 186 : 158;
+  const cardH = vw >= 1024 ? 292 : vw >= 640 ? 252 : 216;
+  const cardGap = vw >= 1024 ? 38 : vw >= 640 ? 28 : 22;
   const cardStep = cardW + cardGap;
   const loopWidth = GALLERY_PHOTOS.length * cardStep;
 
@@ -339,7 +339,6 @@ export function TuRecabSection({ lang, onOpenLightbox }: TuRecabSectionProps) {
 
         if (px !== null) {
           // Cursor inside gallery: moving cursor left/right steers the photos smoothly!
-          // Near dead-center (|px| < 0.14) while inspecting a card -> gently slows so clicking is effortless
           if (Math.abs(px) < 0.14 && hoveredRef.current !== null) {
             speed = 0;
           } else {
@@ -465,7 +464,7 @@ export function TuRecabSection({ lang, onOpenLightbox }: TuRecabSectionProps) {
         </div>
       </div>
 
-      {/* BOTTOM: Zero-Overlap Concave 3D Curved Photo Gallery (responds to cursor movement + enlarges on hover + opens on tap!) */}
+      {/* BOTTOM: Safari-Proof Zero-Overlap Curved Panoramic Gallery (explicit center anchor, no rAF CSS transition, full edge-to-edge fill!) */}
       <div
         onMouseMove={handleRibbonMouseMove}
         onMouseLeave={() => {
@@ -478,24 +477,21 @@ export function TuRecabSection({ lang, onOpenLightbox }: TuRecabSectionProps) {
         onPointerUp={handleRibbonPointerUp}
         onPointerCancel={handleRibbonPointerUp}
         className="relative mt-10 sm:mt-14 h-[290px] sm:h-[340px] lg:h-[388px] w-full overflow-hidden cursor-ew-resize select-none"
-        style={{ perspective: "1200px" }}
       >
-        <div className="relative h-full w-full flex items-center justify-center">
+        <div className="relative h-full w-full overflow-hidden">
           {GALLERY_PHOTOS.map((src, idx) => {
             let rawX = idx * cardStep - scrollPos;
             const halfLoop = loopWidth / 2;
             while (rawX > halfLoop) rawX -= loopWidth;
             while (rawX < -halfLoop) rawX += loopWidth;
 
-            if (Math.abs(rawX) > effWidth * 0.72 + cardStep) return null;
+            // Keep generous left & right offscreen margin so both edges stay 100% populated on ultra-wide displays
+            if (Math.abs(rawX) > Math.max(vw * 0.65, 960) + cardStep * 1.5) return null;
 
-            // Exact concave panoramic geometry matching nuevo_p06.png with ZERO card overlap in Safari & Chrome:
-            // Keeping translateZ=0 prevents Safari Z-projection overlap while rotateY + concave scale creates the authentic arc!
-            const norm = Math.max(-1.25, Math.min(1.25, rawX / (effWidth * 0.48)));
-            const rotateY = -norm * 24;
-            const baseScale = 0.85 + Math.pow(Math.abs(norm), 1.65) * 0.21;
+            const norm = Math.max(-1.15, Math.min(1.15, rawX / (effWidth * 0.48)));
+            const rotateY = -norm * 16;
+            const baseScale = 0.84 + Math.pow(Math.abs(norm), 1.55) * 0.18;
             const isHovered = hoveredCard === idx;
-            const finalScale = isHovered ? baseScale * 1.075 : baseScale;
 
             return (
               <button
@@ -517,23 +513,41 @@ export function TuRecabSection({ lang, onOpenLightbox }: TuRecabSectionProps) {
                   handleCardSelect(idx);
                 }}
                 style={{
+                  position: "absolute",
+                  left: "50%",
+                  top: "50%",
                   width: `${cardW}px`,
                   height: `${cardH}px`,
-                  transform: `translate3d(${rawX}px, 0px, 0px) rotateY(${rotateY}deg) scale(${finalScale})`,
+                  marginLeft: `${-cardW / 2}px`,
+                  marginTop: `${-cardH / 2}px`,
+                  transform: `translate3d(${rawX.toFixed(1)}px, 0px, 0px)`,
                   zIndex: isHovered ? 40 : 10,
-                  transition: dragRef.current.active
-                    ? "none"
-                    : "transform 160ms cubic-bezier(0.22, 1, 0.36, 1)",
                 }}
-                className="absolute overflow-hidden rounded-[22px] sm:rounded-[26px] shadow-[0_18px_38px_rgba(12,23,40,0.18)] cursor-pointer will-change-transform p-0 border-0 bg-transparent focus:outline-none"
+                className="p-0 border-0 bg-transparent cursor-pointer focus:outline-none"
               >
-                <img
-                  src={src}
-                  alt={`Los Roques ${idx + 1}`}
-                  loading="eager"
-                  draggable={false}
-                  className="h-full w-full object-cover object-center pointer-events-none"
-                />
+                <div
+                  style={{
+                    transform: `perspective(1050px) rotateY(${rotateY.toFixed(2)}deg) scale(${baseScale.toFixed(4)})`,
+                    WebkitBackfaceVisibility: "hidden",
+                    backfaceVisibility: "hidden",
+                  }}
+                  className="h-full w-full"
+                >
+                  <div
+                    style={{
+                      transform: isHovered ? "scale(1.07)" : "scale(1)",
+                    }}
+                    className="h-full w-full overflow-hidden rounded-[22px] sm:rounded-[26px] shadow-[0_18px_38px_rgba(12,23,40,0.18)] transition-transform duration-200 ease-out"
+                  >
+                    <img
+                      src={src}
+                      alt={`Los Roques ${idx + 1}`}
+                      loading="eager"
+                      draggable={false}
+                      className="h-full w-full object-cover object-center pointer-events-none"
+                    />
+                  </div>
+                </div>
               </button>
             );
           })}

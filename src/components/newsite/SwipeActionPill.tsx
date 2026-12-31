@@ -105,12 +105,12 @@ export function SwipeActionPill({
         <span className="truncate">{label}</span>
       </div>
 
-      {/* Exact PDF Right Icon (Sport Motorboat or Thick Diagonal Key) */}
+      {/* Exact PDF Right Icon (Sport Motorboat or Thick Diagonal Key) — dead-center vertically aligned with label */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center text-[#0C1728] transition-transform duration-200"
+        className="pointer-events-none absolute inset-y-0 right-3.5 sm:right-4 z-10 flex items-center justify-center text-[#0C1728] transition-transform duration-200"
         style={{
-          transform: `translateY(-50%) scale(${completed ? 1.14 : 1})`,
+          transform: completed ? "scale(1.12)" : "scale(1)",
         }}
       >
         {rightIcon}

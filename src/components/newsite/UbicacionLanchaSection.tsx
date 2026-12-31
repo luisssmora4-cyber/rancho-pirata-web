@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { VariableWeightText } from "./VariableWeightHeading";
 import { TypewriterText } from "./TypewriterText";
@@ -27,16 +27,7 @@ const GOOGLE_MAPS_LOS_ROQUES =
 export function UbicacionLanchaSection({ lang }: UbicacionLanchaSectionProps) {
   const isEs = lang === "es";
   const sectionRef = useRef<HTMLElement | null>(null);
-  const mapWrapRef = useRef<HTMLDivElement | null>(null);
   const isInView = useInView(sectionRef, { once: false, amount: 0.18 });
-
-  const [balloon, setBalloon] = useState<{
-    active: boolean;
-    pctX: number;
-    pctY: number;
-    shiftX: number;
-    shiftY: number;
-  }>({ active: false, pctX: 50, pctY: 50, shiftX: 0, shiftY: 0 });
 
   const boatWaUrl = buildWhatsAppUrl(
     isEs
@@ -52,21 +43,6 @@ export function UbicacionLanchaSection({ lang }: UbicacionLanchaSectionProps) {
 
   const handleBoatSwipeComplete = () => {
     window.open(boatWaUrl, "_blank", "noopener,noreferrer");
-  };
-
-  const updateMapBalloon = (clientX: number, clientY: number) => {
-    const el = mapWrapRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const relX = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(rect.width, 1)));
-    const relY = Math.max(0, Math.min(1, (clientY - rect.top) / Math.max(rect.height, 1)));
-    setBalloon({
-      active: true,
-      pctX: relX * 100,
-      pctY: relY * 100,
-      shiftX: (0.5 - relX) * 18,
-      shiftY: (0.5 - relY) * 14,
-    });
   };
 
   return (
@@ -146,14 +122,14 @@ export function UbicacionLanchaSection({ lang }: UbicacionLanchaSectionProps) {
             <SwipeActionPill
               label={isEs ? "Desliza. Alquila tu lancha" : "Slide. Charter your boat"}
               handleColor="#0A32A0"
-              rightIcon={<PdfBoatIcon className="h-[20px] sm:h-[25px] w-auto" />}
+              rightIcon={<PdfBoatIcon className="h-[20px] sm:h-[24px] w-auto" />}
               labelPaddingClassName="pl-[66px] pr-[68px] sm:pl-[74px] sm:pr-[80px]"
               onComplete={handleBoatSwipeComplete}
             />
           </div>
         </motion.div>
 
-        {/* RIGHT LIGHT GRAY PANEL: Exact Top-Left Info + WhatsApp CTA + Maps Pin + Balloon-Zoom Map (NO white circle!) */}
+        {/* RIGHT LIGHT GRAY PANEL: Exact Top-Left Info + WhatsApp CTA + Maps Pin + Clean Steady 8K Map */}
         <motion.div
           initial={false}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0.4, y: 24 }}
@@ -190,23 +166,8 @@ export function UbicacionLanchaSection({ lang }: UbicacionLanchaSectionProps) {
             </div>
           </div>
 
-          {/* Interactive Los Roques 8K Map: Blur Entrance + Organic Balloon Inflation (NO white circle!) + Direct Google Maps Tap */}
+          {/* Clean Steady Los Roques 8K Map: calm blur entrance, zero excessive movement/zoom, direct Google Maps click */}
           <div
-            ref={mapWrapRef}
-            onMouseMove={(e) => updateMapBalloon(e.clientX, e.clientY)}
-            onMouseEnter={(e) => updateMapBalloon(e.clientX, e.clientY)}
-            onMouseLeave={() =>
-              setBalloon({ active: false, pctX: 50, pctY: 50, shiftX: 0, shiftY: 0 })
-            }
-            onTouchStart={(e) => {
-              if (e.touches[0]) updateMapBalloon(e.touches[0].clientX, e.touches[0].clientY);
-            }}
-            onTouchMove={(e) => {
-              if (e.touches[0]) updateMapBalloon(e.touches[0].clientX, e.touches[0].clientY);
-            }}
-            onTouchEnd={() =>
-              setBalloon({ active: false, pctX: 50, pctY: 50, shiftX: 0, shiftY: 0 })
-            }
             onClick={() => window.open(GOOGLE_MAPS_LOS_ROQUES, "_blank", "noopener,noreferrer")}
             role="button"
             tabIndex={0}
@@ -226,24 +187,11 @@ export function UbicacionLanchaSection({ lang }: UbicacionLanchaSectionProps) {
               initial={false}
               animate={
                 isInView
-                  ? {
-                      opacity: 1,
-                      filter: "blur(0px)",
-                      scale: balloon.active ? 1.18 : 1,
-                      x: balloon.active ? balloon.shiftX : 0,
-                      y: balloon.active ? balloon.shiftY : 0,
-                    }
-                  : { opacity: 0, filter: "blur(20px)", scale: 0.94, x: 0, y: 0 }
+                  ? { opacity: 1, filter: "blur(0px)" }
+                  : { opacity: 0, filter: "blur(14px)" }
               }
-              transition={
-                balloon.active
-                  ? { type: "spring", stiffness: 180, damping: 22 }
-                  : { duration: 0.9, ease: [0.22, 1, 0.36, 1] }
-              }
-              style={{
-                transformOrigin: `${balloon.pctX}% ${balloon.pctY}%`,
-              }}
-              className="w-full max-w-[780px] h-auto max-h-[500px] object-contain pointer-events-none will-change-transform"
+              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full max-w-[780px] h-auto max-h-[500px] object-contain pointer-events-none"
             />
           </div>
         </motion.div>
