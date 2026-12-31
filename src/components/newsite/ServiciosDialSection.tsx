@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "framer-motion";
-import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { VariableWeightText } from "./VariableWeightHeading";
 import { TypewriterText } from "./TypewriterText";
 import { HyperShinyButton } from "./HyperShinyButton";
-import { buildWhatsAppUrl, cn } from "@/lib/utils";
+import { PdfStarHandIcon } from "./PdfExactIcons";
+import { buildWhatsAppUrl } from "@/lib/utils";
 import type { SiteLang } from "./AdaptiveNotchNav";
 
 interface ServiciosDialSectionProps {
@@ -77,11 +78,13 @@ const SERVICES: ServiceItem[] = [
 ];
 
 /**
- * Synthesizes a subtle, crisp mechanical watch / Apple Digital Crown tick click using Web Audio API.
+ * Crisp mechanical watch / Digital Crown click sound on dial step via Web Audio API.
  */
 function playDialTickSound(ctxRef: React.MutableRefObject<AudioContext | null>) {
   try {
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtx) return;
     if (!ctxRef.current) ctxRef.current = new AudioCtx();
     const ctx = ctxRef.current;
@@ -90,7 +93,6 @@ function playDialTickSound(ctxRef: React.MutableRefObject<AudioContext | null>) 
     }
 
     const now = ctx.currentTime;
-    // Short filtered noise burst + crisp wooden/metallic resonant ping
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     const filter = ctx.createBiquadFilter();
@@ -119,13 +121,13 @@ function playDialTickSound(ctxRef: React.MutableRefObject<AudioContext | null>) 
 }
 
 /**
- * Sección 4 — Nuestros servicios (fiel a PAGINA WEB LOS ROQUES NUEVO.pdf página 4):
- * - Lado izquierdo: las 4 fotos reales con el borde derecho rasgado exacto del PDF y texto minimalista
- *   (01 Full Day Vip · 02 All Included · 03 Kite Surfing · 04 Snorkeling).
- * - Lado derecho: métrica de reloj radial (Arco_Radial_4K.png) + marca de agua de brújula gigante.
- *   Al subir o bajar el cursor por la zona del reloj (PC) o deslizar arriba/abajo (móvil), rota la
- *   métrica, vibra suavemente, suena un click mecánico de reloj y cambia la foto + info del servicio.
- * - Botón negro shiny "Cotizar y saber más" + cápsula coral -> WhatsApp con mensaje personalizado del servicio activo.
+ * Sección 4 — Nuestros servicios (100% FIEL a p04_4x.png):
+ * - Lado izquierdo (~57%): foto real con el borde derecho rasgado exacto del PDF, velo de opacidad
+ *   sutil inferior izquierdo, número "01", un único botón circular "<", "Full Day / El más elegido" y "Vip".
+ * - Lado derecho (~43%, #FAF7F2): Arco Radial vertical claramente visible abrazando todo el borde izquierdo
+ *   y Brújula concéntrica ultra-sutil (11% opacidad) exactamente como el PDF, sin textos ni puntos extra;
+ *   al mover el cursor arriba/abajo (o deslizar en móvil) rota el reloj, vibra, suena el click y cambia
+ *   entre los 4 servicios. Botón "Cotizar y saber más >" + cápsula coral con ícono exacto mano-estrella -> WhatsApp.
  */
 export function ServiciosDialSection({ lang }: ServiciosDialSectionProps) {
   const isEs = lang === "es";
@@ -164,13 +166,12 @@ export function ServiciosDialSection({ lang }: ServiciosDialSectionProps) {
     [triggerStepFeedback]
   );
 
-  // Desktop: moving cursor UP or DOWN across the right radial clock panel cycles the 4 services smoothly
+  // Desktop: moving cursor UP or DOWN anywhere on the right radial clock panel cycles 01 -> 02 -> 03 -> 04
   const handleDialMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = dialZoneRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const relY = Math.max(0, Math.min(1, (e.clientY - rect.top) / Math.max(rect.height, 1)));
-    // Map full vertical dial band cleanly into 4 equal buckets (01 -> 02 -> 03 -> 04)
     const norm = Math.max(0, Math.min(0.999, (relY - 0.08) / 0.84));
     const bucket = Math.floor(norm * SERVICES.length);
     const now = performance.now();
@@ -180,7 +181,7 @@ export function ServiciosDialSection({ lang }: ServiciosDialSectionProps) {
     }
   };
 
-  // Preload all 4 unique service photos once so dial switching is instant
+  // Preload all 4 unique service photos once so dial transitions are instant
   useEffect(() => {
     SERVICES.forEach((srv) => {
       const img = new Image();
@@ -196,7 +197,7 @@ export function ServiciosDialSection({ lang }: ServiciosDialSectionProps) {
   const handleDialTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
     if (touchStartYRef.current === null || !e.touches[0]) return;
     const dy = e.touches[0].clientY - touchStartYRef.current;
-    if (Math.abs(dy) >= 42) {
+    if (Math.abs(dy) >= 40) {
       const dir = dy > 0 ? 1 : -1;
       touchStartYRef.current = e.touches[0].clientY;
       selectService((activeIdx + dir + SERVICES.length) % SERVICES.length);
@@ -207,7 +208,6 @@ export function ServiciosDialSection({ lang }: ServiciosDialSectionProps) {
     touchStartYRef.current = null;
   };
 
-  // Unlock AudioContext cleanly on first user interaction anywhere
   useEffect(() => {
     const unlock = () => {
       if (audioCtxRef.current && audioCtxRef.current.state === "suspended") {
@@ -219,18 +219,18 @@ export function ServiciosDialSection({ lang }: ServiciosDialSectionProps) {
   }, []);
 
   const current = SERVICES[activeIdx];
-  const dialRotation = activeIdx * 18 - 27;
+  const dialRotation = activeIdx * 16 - 24;
 
   // CSS mask for exact vertical torn right edge (PC)
   const rightBrushMaskStyle: React.CSSProperties = {
     maskImage:
-      "linear-gradient(to right, #000 0%, #000 calc(100% - 86px), transparent calc(100% - 86px)), url('./assets/new/brush-right-edge.png')",
+      "linear-gradient(to right, #000 0%, #000 calc(100% - 92px), transparent calc(100% - 92px)), url('./assets/new/brush-right-edge.png')",
     WebkitMaskImage:
-      "linear-gradient(to right, #000 0%, #000 calc(100% - 86px), transparent calc(100% - 86px)), url('./assets/new/brush-right-edge.png')",
+      "linear-gradient(to right, #000 0%, #000 calc(100% - 92px), transparent calc(100% - 92px)), url('./assets/new/brush-right-edge.png')",
     maskPosition: "left top, right top",
     WebkitMaskPosition: "left top, right top",
-    maskSize: "100% 100%, 88px 100%",
-    WebkitMaskSize: "100% 100%, 88px 100%",
+    maskSize: "100% 100%, 94px 100%",
+    WebkitMaskSize: "100% 100%, 94px 100%",
     maskRepeat: "no-repeat, no-repeat",
     WebkitMaskRepeat: "no-repeat, no-repeat",
     maskComposite: "add",
@@ -260,83 +260,72 @@ export function ServiciosDialSection({ lang }: ServiciosDialSectionProps) {
           key={current.id}
           src={current.image}
           alt={isEs ? current.titleEs : current.titleEn}
-          initial={{ opacity: 0.25, scale: 1.06 }}
+          initial={{ opacity: 0.25, scale: 1.05 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0.2, scale: 1.03 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: 0.2, scale: 1.02 }}
+          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
       </AnimatePresence>
 
-      {/* Subtle bottom-left vignette for white service text clarity (zero frames!) */}
+      {/* Exact subtle PDF atmospheric opacity veil (preserves bright turquoise sea + crisp text bottom-left) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(12,23,40,0.22) 0%, rgba(12,23,40,0.02) 40%, rgba(12,23,40,0.58) 100%)",
+            "linear-gradient(180deg, rgba(12,23,40,0.10) 0%, rgba(12,23,40,0.0) 42%, rgba(12,23,40,0.44) 100%)",
         }}
       />
 
-      {/* Top row: Service Number + subtle circular step buttons */}
-      <div className="absolute top-6 left-7 right-20 lg:right-28 z-20 flex items-center justify-between">
+      {/* Exact PDF Top Row: "01" Left + SINGLE Thin White Circular "<" Button Top-Right */}
+      <div className="absolute top-[8.5%] left-[7%] right-[16%] lg:right-[19%] z-20 flex items-center justify-between">
         <motion.span
           key={current.num}
-          initial={{ opacity: 0, y: -8 }}
+          initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-[22px] sm:text-[26px] font-light tracking-[-0.02em] text-white/95 drop-shadow"
+          className="text-[26px] sm:text-[32px] font-normal tracking-[-0.02em] text-white/95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.22)]"
         >
           {current.num}
         </motion.span>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => selectService((activeIdx - 1 + SERVICES.length) % SERVICES.length)}
-            aria-label={isEs ? "Servicio anterior" : "Previous service"}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/70 bg-black/18 text-white backdrop-blur-sm hover:bg-black/35 cursor-pointer transition-colors"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => selectService((activeIdx + 1) % SERVICES.length)}
-            aria-label={isEs ? "Siguiente servicio" : "Next service"}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/70 bg-black/18 text-white backdrop-blur-sm hover:bg-black/35 cursor-pointer transition-colors"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => selectService((activeIdx + 1) % SERVICES.length)}
+          aria-label={isEs ? "Cambiar servicio" : "Switch service"}
+          className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border-[1.75px] border-white/85 bg-transparent text-white hover:bg-white/15 cursor-pointer transition-colors"
+        >
+          <ChevronLeft className="h-5 w-5 stroke-[1.8]" />
+        </button>
       </div>
 
-      {/* Bottom info reduced exactly like nuevo_p04.png */}
-      <div className="absolute bottom-14 lg:bottom-11 left-7 right-20 lg:right-24 z-20 flex items-end justify-between gap-4">
+      {/* Exact PDF Bottom Diagram: "Full Day / El más elegido" Left + Giant Cream "Vip" Script Right */}
+      <div className="absolute bottom-[13%] lg:bottom-[10.5%] left-[7%] right-[15%] lg:right-[18%] z-20 flex items-end justify-between gap-4">
         <AnimatePresence mode="wait">
           <motion.div
             key={current.id}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.28 }}
           >
-            <h3 className="text-[36px] sm:text-[46px] lg:text-[52px] font-bold leading-[0.98] tracking-[-0.03em] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.35)]">
+            <h3 className="text-[38px] sm:text-[48px] lg:text-[56px] font-bold leading-[0.98] tracking-[-0.035em] text-[#F9EFDE] drop-shadow-[0_4px_16px_rgba(0,0,0,0.28)]">
               {isEs ? current.titleEs : current.titleEn}
             </h3>
-            <p className="mt-1.5 text-[14px] sm:text-[16px] font-normal text-white/90 drop-shadow">
+            <p className="mt-1.5 text-[15px] sm:text-[18px] lg:text-[21px] font-medium tracking-[-0.015em] text-[#F9EFDE]/95 drop-shadow">
               {isEs ? current.subEs : current.subEn}
             </p>
           </motion.div>
         </AnimatePresence>
 
-        {/* Signature vertical calligraphic flourish word (Vip / Stay / Kite / Reef) */}
         <AnimatePresence mode="wait">
           <motion.span
             key={current.scriptWord}
-            initial={{ opacity: 0, scale: 0.88, y: 14 }}
-            animate={{ opacity: 0.96, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.92, y: -10 }}
-            transition={{ duration: 0.35 }}
-            className="font-davinci text-[76px] sm:text-[104px] lg:text-[124px] leading-[0.72] text-[#F9EFDE] drop-shadow-[0_8px_26px_rgba(12,23,40,0.42)] select-none pr-1"
+            initial={{ opacity: 0, scale: 0.9, y: 12 }}
+            animate={{ opacity: 0.98, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.92, y: -8 }}
+            transition={{ duration: 0.32 }}
+            className="font-davinci text-[92px] sm:text-[128px] lg:text-[156px] leading-[0.68] text-[#F9EFDE] drop-shadow-[0_8px_24px_rgba(12,23,40,0.34)] select-none"
           >
             {current.scriptWord}
           </motion.span>
@@ -349,12 +338,11 @@ export function ServiciosDialSection({ lang }: ServiciosDialSectionProps) {
     <section
       ref={sectionRef}
       id="servicios"
-      className="relative w-full overflow-hidden bg-[#FBF8F3]"
+      className="relative w-full overflow-hidden bg-[#FAF7F2]"
     >
-      <div className="mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-[1.18fr_0.82fr] lg:min-h-[700px]">
+      <div className="mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-[1.24fr_0.76fr] lg:min-h-[720px]">
         {/* LEFT SIDE: Masked Photo with Exact Torn Right Brush Edge (PC) / Bottom Brush Edge (Mobile) */}
-        <div className="relative h-[440px] sm:h-[520px] lg:h-auto lg:min-h-[700px] w-full">
-          {/* Desktop Right-Edge Torn Brush Photo */}
+        <div className="relative h-[440px] sm:h-[520px] lg:h-auto lg:min-h-[720px] w-full">
           <div
             style={rightBrushMaskStyle}
             className="hidden lg:block relative h-full w-full overflow-hidden"
@@ -362,7 +350,6 @@ export function ServiciosDialSection({ lang }: ServiciosDialSectionProps) {
             {servicePhotoInner}
           </div>
 
-          {/* Mobile Bottom-Edge Torn Brush Photo */}
           <div
             style={bottomBrushMaskStyle}
             className="lg:hidden relative h-full w-full overflow-hidden"
@@ -371,86 +358,68 @@ export function ServiciosDialSection({ lang }: ServiciosDialSectionProps) {
           </div>
         </div>
 
-        {/* RIGHT SIDE: Interactive Radial Clock Metric Dial + Giant Compass Watermark + Typography */}
+        {/* RIGHT SIDE: EXACT PDF Radial Clock Arc + Ultra-Subtle Concentric Compass + Pure Centered Diagram */}
         <div
           ref={dialZoneRef}
           onMouseMove={handleDialMouseMove}
           onTouchStart={handleDialTouchStart}
           onTouchMove={handleDialTouchMove}
           onTouchEnd={handleDialTouchEnd}
-          className="relative flex flex-col items-center justify-center px-6 sm:px-10 lg:pl-20 lg:pr-12 py-12 sm:py-16 lg:py-20 text-center select-none overflow-hidden cursor-ns-resize"
+          className="relative flex flex-col items-center justify-center px-6 sm:px-10 lg:pl-24 lg:pr-12 py-14 sm:py-16 lg:py-20 text-center select-none overflow-hidden cursor-ns-resize"
         >
-          {/* Giant Vintage Compass Watermark from NUEVA PAGINA WEB folder */}
-          <motion.img
-            src="./assets/new/watermark-compass-soft.png"
-            alt=""
+          {/* Concentric Compass + Radial Clock Arc Assembly — EXACT geometry of p04_4x.png! */}
+          <div
             aria-hidden="true"
-            animate={{ rotate: dialRotation * 0.45 }}
-            transition={{ type: "spring", stiffness: 160, damping: 24 }}
-            className="pointer-events-none absolute right-[-140px] lg:right-[-165px] top-1/2 -translate-y-1/2 w-[480px] sm:w-[580px] lg:w-[680px] max-w-none opacity-30 select-none"
-          />
-
-          {/* Interactive Radial Clock Metric Arc (Arco_Radial_4K.png rotated to hug the left arc like nuevo_p04.png) */}
-          <motion.div
-            aria-hidden="true"
-            animate={{
-              rotate: -90 + dialRotation,
-              scale: dialJolt ? 1.012 : 1,
-            }}
-            transition={{ type: "spring", stiffness: 260, damping: 24 }}
-            className="pointer-events-none hidden lg:flex items-center justify-center absolute -left-[220px] top-1/2 -translate-y-1/2 w-[780px] h-[780px]"
+            className="pointer-events-none absolute left-[24px] lg:left-[10px] top-1/2 -translate-y-1/2 flex items-center justify-center"
+            style={{ width: "860px", height: "860px" }}
           >
-            <img
-              src="./assets/new/arco-radial.png"
+            {/* Ultra-Subtle Vintage Compass Watermark centered concentrically inside the radial clock */}
+            <motion.img
+              src="./assets/new/watermark-compass-soft.png"
               alt=""
-              className="w-[760px] max-w-none opacity-82 select-none -translate-y-[185px]"
+              animate={{ rotate: dialRotation * 0.5 }}
+              transition={{ type: "spring", stiffness: 180, damping: 24 }}
+              className="absolute w-[670px] h-[670px] max-w-none object-contain opacity-[0.12] select-none"
             />
-          </motion.div>
 
-          {/* Clickable Dial Step Dots hugging the arc (instant tap/visual feedback for PC & Mobile) */}
-          <div className="relative z-20 mb-6 flex items-center gap-2.5 lg:absolute lg:left-7 lg:top-1/2 lg:-translate-y-1/2 lg:mb-0 lg:flex-col lg:gap-4">
-            {SERVICES.map((srv, idx) => {
-              const active = idx === activeIdx;
-              return (
-                <button
-                  key={srv.id}
-                  type="button"
-                  onClick={() => selectService(idx)}
-                  aria-label={`${srv.num} ${isEs ? srv.titleEs : srv.titleEn}`}
-                  className={cn(
-                    "flex items-center justify-center rounded-full text-[11px] font-bold transition-all cursor-pointer",
-                    active
-                      ? "h-8 w-8 bg-[#0C1728] text-[#F9EFDE] shadow-[0_6px_16px_rgba(12,23,40,0.28)] scale-110"
-                      : "h-7 w-7 border border-[#0C1728]/25 bg-white/70 text-[#0C1728]/60 hover:border-[#0C1728]/60 hover:text-[#0C1728]"
-                  )}
-                >
-                  {srv.num}
-                </button>
-              );
-            })}
+            {/* Crisp Full-Height Left Radial Clock Metric Ticks (Arco_Radial_4K rotated -90deg hugging left arc!) */}
+            <motion.div
+              animate={{
+                rotate: -90 + dialRotation,
+                scale: dialJolt ? 1.012 : 1,
+              }}
+              transition={{ type: "spring", stiffness: 280, damping: 24 }}
+              className="relative flex h-full w-full items-start justify-center"
+            >
+              <img
+                src="./assets/new/arco-radial.png"
+                alt=""
+                className="w-[820px] max-w-none opacity-88 select-none"
+              />
+            </motion.div>
           </div>
 
-          {/* Centered Display Heading matching nuevo_p04.png */}
-          <div className="relative z-20 max-w-[380px]">
-            <h2 className="text-[48px] sm:text-[60px] lg:text-[68px] leading-[0.88] tracking-[-0.04em] text-[#0C1728]">
+          {/* Exact Centered Typography Diagram matching p04_4x.png (NO extra text, NO extra dots!) */}
+          <div className="relative z-20 max-w-[390px]">
+            <h2 className="text-[52px] sm:text-[64px] lg:text-[74px] leading-[0.86] tracking-[-0.045em] text-[#0C1728]">
               <VariableWeightText
                 text={isEs ? "Conoce" : "Discover"}
                 active={isInView}
-                boldWeight={700}
+                boldWeight={600}
                 thinWeight={200}
               />
-              <span className="block font-davinci text-[64px] sm:text-[78px] lg:text-[88px] leading-[0.76] font-normal text-[#0C1728] -my-1">
+              <span className="block font-davinci text-[68px] sm:text-[82px] lg:text-[94px] leading-[0.74] font-normal text-[#0C1728] -my-1.5">
                 {isEs ? "nuestros" : "our"}
               </span>
               <VariableWeightText
                 text={isEs ? "servicios..." : "services..."}
                 active={isInView}
-                boldWeight={700}
+                boldWeight={600}
                 thinWeight={200}
               />
             </h2>
 
-            <div className="mt-6">
+            <div className="mt-7">
               <TypewriterText
                 text={
                   isEs
@@ -458,27 +427,20 @@ export function ServiciosDialSection({ lang }: ServiciosDialSectionProps) {
                     : "**Explore** everything **Rancho Pirata** has curated **for you.**"
                 }
                 active={isInView}
-                className="mx-auto max-w-[290px] text-[15px] sm:text-[16.5px] leading-[1.45] text-[#0C1728]"
+                className="mx-auto max-w-[320px] text-[15.5px] sm:text-[17.5px] leading-[1.38] tracking-[-0.015em] text-[#0C1728]"
                 boldClassName="font-bold text-[#0C1728]"
-                mutedClassName="font-light text-[#0C1728]/78"
+                mutedClassName="font-light text-[#0C1728]/82"
                 delayMs={160}
               />
             </div>
 
-            {/* Subtle interactive cue for clock dial */}
-            <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.18em] text-[#0C1728]/45">
-              {isEs
-                ? "Mueve ↑ ↓ en el reloj para cambiar"
-                : "Move ↑ ↓ along the dial to switch"}
-            </p>
-
-            {/* Primary CTA: Black HyperShinyButton + Flame Orange Star Badge -> Active Service WhatsApp */}
-            <div className="mt-6">
+            {/* Primary CTA: Black HyperShinyButton + Overlapping Flame Orange Exact Hand-Star Icon Badge */}
+            <div className="mt-7">
               <HyperShinyButton
                 variant="dark"
                 href={buildWhatsAppUrl(isEs ? current.waEs : current.waEn)}
                 target="_blank"
-                sideIcon={<Sparkles className="h-[17px] w-[17px] text-white stroke-[2.1]" />}
+                sideIcon={<PdfStarHandIcon className="h-[24px] w-[26px] text-white" />}
                 sideIconClassName="bg-[#F63218] text-white shadow-[0_8px_22px_rgba(246,50,24,0.36)]"
                 sideIconLabel={isEs ? "Cotizar por WhatsApp" : "Quote on WhatsApp"}
                 sideIconHref={buildWhatsAppUrl(isEs ? current.waEs : current.waEn)}

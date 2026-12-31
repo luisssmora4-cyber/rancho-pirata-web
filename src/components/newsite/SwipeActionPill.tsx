@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 interface SwipeActionPillProps {
   label: string;
-  /** Accent color of the draggable handle (e.g. #0A32A0 cobalt or #F63218 flame orange) */
+  /** Solid accent color that stretches with the dragged circle all the way to the right icon */
   handleColor: string;
   rightIcon: ReactNode;
   onComplete: () => void;
@@ -13,10 +13,11 @@ interface SwipeActionPillProps {
 }
 
 /**
- * Botón interactivo deslizante estilo Media Kit (Pointer + Touch):
- * - Funciona arrastrando con mouse en PC y deslizando con dedo en móvil
- * - Al llegar al final dispara vibración suave, animación de confirmación y ejecuta la acción
- * - Si se suelta antes del umbral vuelve suavemente a su origen con resorte
+ * Botón interactivo deslizante estilo Media Kit (Punto 5):
+ * - Al presionar y deslizar, el color sólido (#0A32A0 azul o #F63218 naranja) se estira y sigue
+ *   continuamente al círculo con flecha hasta llegar al ícono del lado derecho.
+ * - Conserva los íconos exactos del PDF original (lancha deportiva / llave diagonal).
+ * - Funciona arrastrando con cursor (PC) y deslizando con dedo (móvil).
  */
 export function SwipeActionPill({
   label,
@@ -30,13 +31,15 @@ export function SwipeActionPill({
   const [dragging, setDragging] = useState(false);
   const [completed, setCompleted] = useState(false);
   const startXRef = useRef(0);
-  const maxTravelRef = useRef(180);
+  const maxTravelRef = useRef(190);
 
-  const HANDLE_W = 54;
+  // Exact PDF left colored pill width at rest (matches p3_swipe_bar.png & p6_recab_swipe.png!)
+  const REST_FILL_W = 68;
+  const RIGHT_ICON_RESERVE = 64;
 
   const computeMaxTravel = () => {
-    const w = trackRef.current?.clientWidth || 280;
-    return Math.max(w - HANDLE_W - 8, 90);
+    const w = trackRef.current?.clientWidth || 320;
+    return Math.max(w - REST_FILL_W - RIGHT_ICON_RESERVE, 96);
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -79,47 +82,36 @@ export function SwipeActionPill({
   };
 
   const progress = Math.min(1, dragX / Math.max(maxTravelRef.current, 1));
+  const currentBarWidth = REST_FILL_W + dragX;
 
   return (
     <div
       ref={trackRef}
       className={cn(
-        "relative flex h-[52px] w-full max-w-[330px] items-center rounded-full bg-white p-1 shadow-[0_12px_30px_rgba(12,23,40,0.18)] border border-[#0C1728]/8 select-none touch-none overflow-hidden",
+        "relative flex h-[54px] w-full max-w-[350px] items-center rounded-full bg-white shadow-[0_12px_30px_rgba(12,23,40,0.16)] border border-[#0C1728]/8 select-none touch-none overflow-hidden",
         className
       )}
     >
-      {/* Dynamic color trail following the dragged handle */}
+      {/* Center prompt label (fades smoothly as the solid colored pill sweeps over it) */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-1 left-1 rounded-full transition-[width] duration-75"
-        style={{
-          width: `${HANDLE_W + dragX}px`,
-          backgroundColor: handleColor,
-          opacity: 0.14 + progress * 0.22,
-        }}
-      />
-
-      {/* Center prompt label */}
-      <div
-        className="pointer-events-none absolute inset-0 flex items-center justify-center pl-12 pr-12 text-[12px] sm:text-[12.5px] font-semibold tracking-[-0.01em] text-[#0C1728] transition-opacity duration-150"
-        style={{ opacity: Math.max(0.18, 1 - progress * 1.15) }}
+        className="pointer-events-none absolute inset-0 flex items-center justify-center pl-[74px] pr-[68px] text-[12px] sm:text-[12.5px] font-medium tracking-[-0.01em] text-[#0C1728] transition-opacity duration-150"
+        style={{ opacity: Math.max(0, 1 - progress * 1.45) }}
       >
         <span className="truncate">{label}</span>
       </div>
 
-      {/* Right visual icon (boat silhouette or key icon) */}
+      {/* Exact PDF Right Icon (Sport Motorboat or Thick Diagonal Key) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 flex items-center justify-center text-[#0C1728] transition-transform duration-200"
+        className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center text-[#0C1728] transition-transform duration-200"
         style={{
-          transform: `translateY(-50%) scale(${completed ? 1.16 : 1})`,
-          opacity: completed ? 1 : 0.9,
+          transform: `translateY(-50%) scale(${completed ? 1.14 : 1})`,
         }}
       >
         {rightIcon}
       </div>
 
-      {/* Draggable Handle */}
+      {/* Solid Color Expanding Draggable Pill — follows user smoothly from left edge all the way to the right icon! */}
       <motion.div
         role="slider"
         tabIndex={0}
@@ -137,17 +129,17 @@ export function SwipeActionPill({
             onComplete();
           }
         }}
-        animate={{ x: dragX }}
+        animate={{ width: currentBarWidth }}
         transition={
           dragging
             ? { type: "tween", duration: 0 }
             : { type: "spring", stiffness: 420, damping: 32 }
         }
         style={{ backgroundColor: handleColor }}
-        className="relative z-10 flex h-[44px] w-[54px] shrink-0 items-center justify-end pr-1.5 rounded-full text-white shadow-[0_6px_16px_rgba(10,50,160,0.34)] cursor-grab active:cursor-grabbing"
+        className="relative z-20 flex h-full shrink-0 items-center justify-end pr-2 rounded-full text-white shadow-[0_4px_16px_rgba(12,23,40,0.22)] cursor-grab active:cursor-grabbing"
       >
-        <span className="flex h-[32px] w-[32px] items-center justify-center rounded-full border border-white/80 bg-white/10">
-          <ChevronRight className="h-4 w-4 stroke-[2.4] text-white" />
+        <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border-[1.75px] border-white/95">
+          <ChevronRight className="h-[19px] w-[19px] stroke-[2] text-white translate-x-[1px]" />
         </span>
       </motion.div>
     </div>

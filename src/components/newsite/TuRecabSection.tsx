@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useInView } from "framer-motion";
-import { Download, KeyRound, RefreshCw, Share2, X } from "lucide-react";
+import { Download, RefreshCw, Share2, X } from "lucide-react";
 import { TypewriterText } from "./TypewriterText";
 import { SwipeActionPill } from "./SwipeActionPill";
 import { HyperShinyButton } from "./HyperShinyButton";
+import { PdfKeyIcon } from "./PdfExactIcons";
 import { cn } from "@/lib/utils";
 import type { SiteLang } from "./AdaptiveNotchNav";
 
@@ -18,7 +19,6 @@ interface RecapPhrase {
   en: { before: string; script: string; after: string };
 }
 
-// Poetic phrases with signature Rancho Pirata mixed typography (SF Pro + P22 Da Vinci highlight word!)
 const RECAP_PHRASES: RecapPhrase[] = [
   {
     es: { before: "Quien escucha el", script: "viento", after: "aprende a fluir con cualquier marea." },
@@ -54,7 +54,7 @@ const RECAP_PHRASES: RecapPhrase[] = [
   },
 ];
 
-// 5 artistic backgrounds straight from Luis's NUEVA PAGINA WEB Drive folder!
+// 5 artistic backgrounds straight from Luis's NUEVA PAGINA WEB Drive folder
 const RECAP_BACKGROUNDS = [
   { id: "bg1", src: "./assets/new/recap-bg-1.jpg", darkText: true, labelEs: "Arena", labelEn: "Sand" },
   { id: "bg2", src: "./assets/new/recap-bg-2.jpg", darkText: true, labelEs: "Brisa", labelEn: "Breeze" },
@@ -63,7 +63,7 @@ const RECAP_BACKGROUNDS = [
   { id: "bg5", src: "./assets/new/recap-bg-5.jpg", darkText: true, labelEs: "Horizonte", labelEn: "Horizon" },
 ];
 
-// 14 COMPLETELY UNIQUE real Los Roques photos — ZERO overlap with Servicios, Pesca, or Recap BGs (Rule 9)
+// 14 COMPLETELY UNIQUE real Los Roques photos — ZERO repeats anywhere else on the site (Rule 9)
 const GALLERY_PHOTOS: string[] = [
   "./assets/images/gallery-1.jpg",
   "./assets/images/gallery-2.jpg",
@@ -91,11 +91,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-function wrapWords(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  maxWidth: number
-): string[] {
+function wrapWords(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
   if (!text.trim()) return [];
   const words = text.trim().split(/\s+/);
   const lines: string[] = [];
@@ -113,10 +109,6 @@ function wrapWords(
   return lines;
 }
 
-/**
- * Renders the 1080x1920 Recap story card with the chosen Drive artistic background and
- * Luis's signature mixed typography (SF Pro + P22 Da Vinci calligraphic centerpiece!).
- */
 async function generateMixedTypeRecapPng(
   phrase: RecapPhrase,
   bgItem: (typeof RECAP_BACKGROUNDS)[number],
@@ -133,7 +125,6 @@ async function generateMixedTypeRecapPng(
   canvas.height = H;
   const ctx = canvas.getContext("2d")!;
 
-  // 1. Cover-crop selected artistic background (with soft marine gradient fallback if offline/slow)
   try {
     const bg = await loadImage(bgItem.src);
     const scale = Math.max(W / bg.width, H / bg.height);
@@ -148,7 +139,6 @@ async function generateMixedTypeRecapPng(
     ctx.fillRect(0, 0, W, H);
   }
 
-  // 2. Subtle atmospheric scrim tuned to light vs dark artwork
   const scrim = ctx.createLinearGradient(0, 0, 0, H);
   if (bgItem.darkText) {
     scrim.addColorStop(0, "rgba(255, 255, 255, 0.24)");
@@ -165,7 +155,6 @@ async function generateMixedTypeRecapPng(
   const ink = bgItem.darkText ? "#0C1728" : "#F9EFDE";
   const inkSoft = bgItem.darkText ? "rgba(12, 23, 40, 0.65)" : "rgba(249, 239, 222, 0.78)";
 
-  // 3. Circular Rancho Pirata emblem top center
   try {
     const crest = await loadImage(
       bgItem.darkText
@@ -175,10 +164,9 @@ async function generateMixedTypeRecapPng(
     const sz = 162;
     ctx.drawImage(crest, (W - sz) / 2, 160, sz, sz);
   } catch {
-    // skip if missing
+    // ignore
   }
 
-  // 4. Centered Mixed-Typography Phrase (SF Pro bold/light + P22 Da Vinci script centerpiece!)
   const part = isEs ? phrase.es : phrase.en;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
@@ -189,28 +177,21 @@ async function generateMixedTypeRecapPng(
 
   const sfLineH = 82;
   const scriptBlockH = 158;
-  const totalH =
-    beforeLines.length * sfLineH +
-    scriptBlockH +
-    afterLines.length * sfLineH;
-
+  const totalH = beforeLines.length * sfLineH + scriptBlockH + afterLines.length * sfLineH;
   let curY = (H - totalH) / 2 + 24;
 
-  // Before lines in clean SF Pro
   ctx.fillStyle = ink;
   for (const line of beforeLines) {
     ctx.fillText(line, W / 2, curY);
     curY += sfLineH;
   }
 
-  // Centerpiece poetic word in P22 Da Vinci calligraphic script
   curY += 26;
   ctx.font = '400 144px "P22 Da Vinci", Georgia, serif';
   ctx.fillStyle = ink;
   ctx.fillText(part.script, W / 2, curY);
   curY += scriptBlockH - 42;
 
-  // After lines in clean SF Pro
   ctx.font = '700 66px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif';
   ctx.fillStyle = ink;
   for (const line of afterLines) {
@@ -218,7 +199,6 @@ async function generateMixedTypeRecapPng(
     curY += sfLineH;
   }
 
-  // 5. Bottom signature in P22 Da Vinci + Los Roques subtitle
   ctx.fillStyle = ink;
   ctx.font = '400 34px "P22 Da Vinci", Georgia, serif';
   ctx.fillText("RANCHO PIRATA SINCE 1997", W / 2, H - 188);
@@ -234,12 +214,13 @@ async function generateMixedTypeRecapPng(
 }
 
 /**
- * Sección 6 — Tu Recab + Galería 3D Curva Inclinada (fiel a PAGINA WEB LOS ROQUES NUEVO.pdf página 6):
- * - Título "Tu Recab" en P22 Da Vinci azul marino (#0C1728)
- * - Frase aleatoria distinta cada vez que entras escrita con TypewriterText
- * - Botón deslizable coral ("Desliza obtén tu recab") + solo el ícono de flechas (RefreshCw) al lado para cambiar frase
- * - Modal Recap con los 5 fondos de Drive elegibles y frase central con juego tipográfico SF Pro + P22 Da Vinci
- * - Galería curva 3D estilo ruixen.ui/tilted-grid-hero con 14 fotos únicas reales; al pasar cursor se agranda y al presionar se abre
+ * Sección 6 — Tu Recab + Galería 3D Curva Perfectamente Alineada (100% FIEL a nuevo_p06.png):
+ * - Diagramación superior exacta del PDF: "Tu Recab" (14% izquierda) + frase aleatoria y deslizador coral
+ *   con llave diagonal exacta del PDF + solo ícono de flechas (RefreshCw) al lado.
+ * - Galería 3D curva con ZERO superposiciones ni tarjetas movidas en Safari/Chrome/Móvil (translateZ=0 con
+ *   curvatura cóncava limpia `rotateY` + escala armónica).
+ * - Se mueve suavemente cuando mueves el cursor a izquierda o derecha (PC) o deslizas con dedo (móvil),
+ *   se agranda un poco al posarte sobre una foto y la abre sin marcos al presionarla.
  */
 export function TuRecabSection({ lang, onOpenLightbox }: TuRecabSectionProps) {
   const isEs = lang === "es";
@@ -254,17 +235,30 @@ export function TuRecabSection({ lang, onOpenLightbox }: TuRecabSectionProps) {
   const [busy, setBusy] = useState(false);
   const [recap, setRecap] = useState<{ url: string; blob: Blob } | null>(null);
 
-  // Curved 3D perspective carousel state (14 unique real photos!)
-  const carouselViewportRef = useRef<HTMLDivElement | null>(null);
+  // Responsive viewport width & zero-overlap curved gallery motion state
+  const [vw, setVw] = useState(() => (typeof window !== "undefined" ? window.innerWidth : 1440));
   const [scrollPos, setScrollPos] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
+
+  // Smooth cursor-driven panning velocity (Point 10: moving cursor across gallery moves photos too!)
+  const pointerNormXRef = useRef<number | null>(null);
+  const hoveredRef = useRef<number | null>(null);
   const dragRef = useRef<{ active: boolean; startX: number; startPos: number; moved: boolean }>({
     active: false,
     startX: 0,
     startPos: 0,
     moved: false,
   });
+
+  useEffect(() => {
+    hoveredRef.current = hoveredCard;
+  }, [hoveredCard]);
+
+  useEffect(() => {
+    const onResize = () => setVw(window.innerWidth);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   const activePhraseObj = RECAP_PHRASES[phraseIdx % RECAP_PHRASES.length];
   const activePart = isEs ? activePhraseObj.es : activePhraseObj.en;
@@ -319,14 +313,17 @@ export function TuRecabSection({ lang, onOpenLightbox }: TuRecabSectionProps) {
         return;
       }
     } catch {
-      // Fallback to download
+      // Fallback
     }
     downloadRecap();
   };
 
-  // Smooth continuous drift of the 3D concave tilted photo ribbon (pauses on hover/drag!)
-  const CARD_STEP = 258; // card width + gap in px
-  const LOOP_WIDTH = GALLERY_PHOTOS.length * CARD_STEP;
+  // Mathematically guaranteed ZERO-OVERLAP card geometry across PC, tablet & mobile!
+  const cardW = vw >= 1024 ? 228 : vw >= 640 ? 196 : 168;
+  const cardH = vw >= 1024 ? 306 : vw >= 640 ? 268 : 230;
+  const cardGap = vw >= 1024 ? 24 : 18;
+  const cardStep = cardW + cardGap;
+  const loopWidth = GALLERY_PHOTOS.length * cardStep;
 
   useEffect(() => {
     let rafId = 0;
@@ -336,18 +333,41 @@ export function TuRecabSection({ lang, onOpenLightbox }: TuRecabSectionProps) {
       const dt = Math.min(now - lastTime, 48);
       lastTime = now;
 
-      if (!paused && !dragRef.current.active) {
-        setScrollPos((prev) => {
-          const next = prev + dt * 0.042;
-          return next >= LOOP_WIDTH ? next - LOOP_WIDTH : next;
-        });
+      if (!dragRef.current.active) {
+        const px = pointerNormXRef.current;
+        let speed = 0.036; // gentle idle ambient glide when cursor is outside
+
+        if (px !== null) {
+          // Cursor inside gallery: moving cursor left/right steers the photos smoothly!
+          // Near dead-center (|px| < 0.14) while inspecting a card -> gently slows so clicking is effortless
+          if (Math.abs(px) < 0.14 && hoveredRef.current !== null) {
+            speed = 0;
+          } else {
+            speed = px * 0.24;
+          }
+        }
+
+        if (speed !== 0) {
+          setScrollPos((prev) => {
+            let next = (prev + dt * speed) % loopWidth;
+            if (next < 0) next += loopWidth;
+            return next;
+          });
+        }
       }
+
       rafId = requestAnimationFrame(step);
     };
 
     rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
-  }, [paused, LOOP_WIDTH]);
+  }, [loopWidth]);
+
+  const handleRibbonMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const rel = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1; // -1 left .. +1 right
+    pointerNormXRef.current = Math.max(-1, Math.min(1, rel));
+  };
 
   const handleRibbonPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     dragRef.current = {
@@ -361,10 +381,10 @@ export function TuRecabSection({ lang, onOpenLightbox }: TuRecabSectionProps) {
   const handleRibbonPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dragRef.current.active) return;
     const dx = dragRef.current.startX - e.clientX;
-    if (Math.abs(dx) > 14) dragRef.current.moved = true;
+    if (Math.abs(dx) > 12) dragRef.current.moved = true;
     if (dragRef.current.moved) {
-      let next = (dragRef.current.startPos + dx) % LOOP_WIDTH;
-      if (next < 0) next += LOOP_WIDTH;
+      let next = (dragRef.current.startPos + dx) % loopWidth;
+      if (next < 0) next += loopWidth;
       setScrollPos(next);
     }
   };
@@ -379,50 +399,49 @@ export function TuRecabSection({ lang, onOpenLightbox }: TuRecabSectionProps) {
     }
   };
 
-  const viewportWidth =
-    typeof window !== "undefined" ? Math.min(window.innerWidth, 1600) : 1440;
+  const effWidth = Math.min(vw, 1520);
 
   return (
     <section
       ref={sectionRef}
       id="tu-recab"
-      className="relative w-full overflow-hidden bg-[#FDF8F2] pt-14 sm:pt-20 pb-14 sm:pb-20"
+      className="relative w-full overflow-hidden bg-[#FDF8F2] pt-12 sm:pt-16 lg:pt-20 pb-12 sm:pb-16"
     >
-      {/* TOP HEADER ROW: "Tu Recab" Left · Phrase + Swipe Pill + Refresh Arrows Icon Right */}
-      <div className="mx-auto max-w-[1320px] px-6 sm:px-10 lg:px-14">
-        <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] items-center gap-8 lg:gap-12">
+      {/* EXACT PDF Page 6 Top Header Diagram: "Tu Recab" Left (~14% inset) + Phrase & Coral Slider Right (~51%) */}
+      <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-16">
+        <div className="grid grid-cols-1 lg:grid-cols-[0.46fr_0.54fr] items-center gap-7 lg:gap-6">
           {/* Left: Giant "Tu Recab" in P22 Da Vinci Script */}
           <motion.h2
             initial={false}
             animate={
               isInView
                 ? { opacity: 1, y: 0, filter: "blur(0px)" }
-                : { opacity: 0, y: 20, filter: "blur(10px)" }
+                : { opacity: 0, y: 18, filter: "blur(10px)" }
             }
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="font-davinci text-center lg:text-left text-[82px] sm:text-[110px] lg:text-[138px] leading-[0.82] font-normal text-[#0C1728] select-none"
+            transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+            className="font-davinci text-center lg:text-right lg:pr-10 text-[84px] sm:text-[116px] lg:text-[148px] leading-[0.80] font-normal text-[#0C1728] select-none"
           >
             {isEs ? "Tu Recab" : "Your Recap"}
           </motion.h2>
 
-          {/* Right: Random Phrase + Coral Swipe Pill + Minimal Refresh Arrows Button ONLY */}
-          <div className="flex flex-col items-center lg:items-center text-center">
-            <div className="min-h-[68px] flex items-center justify-center max-w-[490px]">
+          {/* Right: Centered 2-line Phrase + Solid Coral Swipe Pill + Minimal Refresh Arrows Icon ONLY */}
+          <div className="flex flex-col items-center text-center lg:pl-4">
+            <div className="min-h-[66px] flex items-center justify-center max-w-[520px]">
               <TypewriterText
                 key={`${lang}-${phraseIdx}`}
                 text={`**${fullPhraseText}**`}
                 active={isInView}
-                className="text-[20px] sm:text-[24px] lg:text-[26px] leading-[1.3] tracking-[-0.02em] text-[#0C1728]"
+                className="text-[20px] sm:text-[25px] lg:text-[28px] leading-[1.24] tracking-[-0.025em] text-[#0C1728]"
                 boldClassName="font-medium text-[#0C1728]"
                 delayMs={120}
               />
             </div>
 
-            <div className="mt-6 flex items-center justify-center gap-3 w-full max-w-[380px]">
+            <div className="mt-5 sm:mt-6 flex items-center justify-center gap-3 w-full max-w-[400px]">
               <SwipeActionPill
                 label={isEs ? "Desliza obtén tu recab" : "Slide get your recap"}
                 handleColor="#F63218"
-                rightIcon={<KeyRound className="h-[19px] w-[19px] text-[#0C1728] stroke-[1.9]" />}
+                rightIcon={<PdfKeyIcon className="h-[22px] w-[22px] text-[#0C1728]" />}
                 onComplete={() => void renderRecapCard(bgIdx)}
                 className="flex-1"
               />
@@ -436,7 +455,7 @@ export function TuRecabSection({ lang, onOpenLightbox }: TuRecabSectionProps) {
                 transition={{ duration: 0.35 }}
                 aria-label={isEs ? "Generar otra frase" : "New phrase"}
                 title={isEs ? "Otra frase" : "New phrase"}
-                className="flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full border border-[#0C1728]/14 bg-white text-[#0C1728] shadow-[0_8px_22px_rgba(12,23,40,0.1)] hover:border-[#0C1728]/35 cursor-pointer"
+                className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border border-[#0C1728]/14 bg-white text-[#0C1728] shadow-[0_8px_22px_rgba(12,23,40,0.1)] hover:border-[#0C1728]/35 cursor-pointer"
               >
                 <RefreshCw className="h-[19px] w-[19px] stroke-[2.1]" />
               </motion.button>
@@ -445,12 +464,11 @@ export function TuRecabSection({ lang, onOpenLightbox }: TuRecabSectionProps) {
         </div>
       </div>
 
-      {/* BOTTOM: 3D Curved Perspective Tilted Photo Gallery (ruixen.ui/tilted-grid-hero matching nuevo_p06.png) */}
+      {/* BOTTOM: Zero-Overlap Concave 3D Curved Photo Gallery (responds to cursor movement + enlarges on hover + opens on tap!) */}
       <div
-        ref={carouselViewportRef}
-        onMouseEnter={() => setPaused(true)}
+        onMouseMove={handleRibbonMouseMove}
         onMouseLeave={() => {
-          setPaused(false);
+          pointerNormXRef.current = null;
           setHoveredCard(null);
           dragRef.current.active = false;
         }}
@@ -458,31 +476,25 @@ export function TuRecabSection({ lang, onOpenLightbox }: TuRecabSectionProps) {
         onPointerMove={handleRibbonPointerMove}
         onPointerUp={handleRibbonPointerUp}
         onPointerCancel={handleRibbonPointerUp}
-        className="relative mt-10 sm:mt-14 h-[310px] sm:h-[360px] lg:h-[400px] w-full overflow-hidden cursor-grab active:cursor-grabbing select-none"
-        style={{ perspective: "1150px" }}
+        className="relative mt-10 sm:mt-14 h-[290px] sm:h-[340px] lg:h-[388px] w-full overflow-hidden cursor-ew-resize select-none"
+        style={{ perspective: "1200px" }}
       >
-        <div
-          className="relative h-full w-full flex items-center justify-center"
-          style={{ transformStyle: "preserve-3d" }}
-        >
+        <div className="relative h-full w-full flex items-center justify-center">
           {GALLERY_PHOTOS.map((src, idx) => {
-            // Compute wrapped signed offset from center of viewport so the 14 photos loop seamlessly
-            let rawX = idx * CARD_STEP - scrollPos;
-            const halfLoop = LOOP_WIDTH / 2;
-            while (rawX > halfLoop) rawX -= LOOP_WIDTH;
-            while (rawX < -halfLoop) rawX += LOOP_WIDTH;
+            let rawX = idx * cardStep - scrollPos;
+            const halfLoop = loopWidth / 2;
+            while (rawX > halfLoop) rawX -= loopWidth;
+            while (rawX < -halfLoop) rawX += loopWidth;
 
-            // Cull far offscreen cards for 60fps performance
-            if (Math.abs(rawX) > viewportWidth * 0.78 + 260) return null;
+            if (Math.abs(rawX) > effWidth * 0.72 + cardStep) return null;
 
-            // Concave curved panoramic arc matching nuevo_p06.png:
-            // Strictly positive translateZ (+12px min) ensures every card stays in front of z=0 for 100% reliable clicks!
-            const norm = Math.max(-1.35, Math.min(1.35, rawX / (viewportWidth * 0.44)));
-            const rotateY = -norm * 32; // curves edges gracefully inward toward the viewer
-            const translateZ = Math.pow(Math.abs(norm), 1.8) * 115 + 12;
-            const baseScale = 0.84 + Math.pow(Math.abs(norm), 1.7) * 0.24;
+            // Exact concave panoramic geometry matching nuevo_p06.png with ZERO card overlap in Safari & Chrome:
+            // Keeping translateZ=0 prevents Safari Z-projection overlap while rotateY + concave scale creates the authentic arc!
+            const norm = Math.max(-1.25, Math.min(1.25, rawX / (effWidth * 0.48)));
+            const rotateY = -norm * 24;
+            const baseScale = 0.85 + Math.pow(Math.abs(norm), 1.65) * 0.21;
             const isHovered = hoveredCard === idx;
-            const finalScale = isHovered ? baseScale * 1.09 : baseScale;
+            const finalScale = isHovered ? baseScale * 1.075 : baseScale;
 
             return (
               <button
@@ -495,7 +507,7 @@ export function TuRecabSection({ lang, onOpenLightbox }: TuRecabSectionProps) {
                   e.stopPropagation();
                   const movedDist = Math.abs(e.clientX - dragRef.current.startX);
                   dragRef.current.active = false;
-                  if (movedDist < 14) {
+                  if (movedDist < 12) {
                     handleCardSelect(idx);
                   }
                 }}
@@ -504,13 +516,15 @@ export function TuRecabSection({ lang, onOpenLightbox }: TuRecabSectionProps) {
                   handleCardSelect(idx);
                 }}
                 style={{
-                  transform: `translate3d(${rawX}px, 0px, ${translateZ}px) rotateY(${rotateY}deg) scale(${finalScale})`,
-                  zIndex: isHovered ? 40 : Math.round(20 + Math.abs(norm) * 10),
+                  width: `${cardW}px`,
+                  height: `${cardH}px`,
+                  transform: `translate3d(${rawX}px, 0px, 0px) rotateY(${rotateY}deg) scale(${finalScale})`,
+                  zIndex: isHovered ? 40 : 10,
                   transition: dragRef.current.active
                     ? "none"
-                    : "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+                    : "transform 160ms cubic-bezier(0.22, 1, 0.36, 1)",
                 }}
-                className="absolute h-[245px] w-[200px] sm:h-[290px] sm:w-[228px] lg:h-[316px] lg:w-[242px] overflow-hidden rounded-[22px] sm:rounded-[26px] shadow-[0_20px_44px_rgba(12,23,40,0.22)] cursor-pointer will-change-transform p-0 border-0 bg-transparent focus:outline-none"
+                className="absolute overflow-hidden rounded-[22px] sm:rounded-[26px] shadow-[0_18px_38px_rgba(12,23,40,0.18)] cursor-pointer will-change-transform p-0 border-0 bg-transparent focus:outline-none"
               >
                 <img
                   src={src}
@@ -563,7 +577,6 @@ export function TuRecabSection({ lang, onOpenLightbox }: TuRecabSectionProps) {
                     </button>
                   </div>
 
-                  {/* Preview Canvas Image */}
                   <div className="relative flex min-h-[340px] items-center justify-center overflow-hidden rounded-[22px] bg-black/25">
                     {busy || !recap ? (
                       <span className="text-[13px] font-medium text-[#F9EFDE]/75 animate-pulse">
@@ -578,7 +591,6 @@ export function TuRecabSection({ lang, onOpenLightbox }: TuRecabSectionProps) {
                     )}
                   </div>
 
-                  {/* 5 Artistic Drive Background Selectors */}
                   <div className="mt-4">
                     <p className="mb-2 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F9EFDE]/65">
                       {isEs ? "Elige tu fondo" : "Choose your background"}
@@ -611,7 +623,6 @@ export function TuRecabSection({ lang, onOpenLightbox }: TuRecabSectionProps) {
                     </div>
                   </div>
 
-                  {/* Download & Share Actions */}
                   <div className="mt-4 grid grid-cols-2 gap-2.5">
                     <HyperShinyButton
                       variant="light"

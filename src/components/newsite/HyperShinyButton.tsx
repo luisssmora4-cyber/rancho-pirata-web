@@ -11,7 +11,7 @@ interface HyperShinyButtonProps {
   target?: "_blank" | "_self";
   className?: string;
   showChevron?: boolean;
-  /** Optional paired side icon pill (e.g. photo preview, blue map pin, orange star-hand, orange fish) */
+  /** Companion side icon pill overlapping right edge exactly as in PAGINA WEB LOS ROQUES NUEVO.pdf */
   sideIcon?: ReactNode;
   sideIconClassName?: string;
   sideIconLabel?: string;
@@ -20,10 +20,9 @@ interface HyperShinyButtonProps {
 }
 
 /**
- * hyperiux/shiny-button (Regla 7):
- * - Negro con letras blancas (variant="dark") o invertido blanco con letras negras (variant="light")
- * - Borde luminoso rotativo + barrido metálico continuo + feedback táctil suave
- * - Permite acoplar la cápsula de ícono lateral tal como en el diseño oficial de Rancho Pirata
+ * hyperiux/shiny-button (Regla 7 + Íconos acoplados exactos del PDF):
+ * - Negro con letras blancas (variant="dark") o invertido blanco/arena con letras negras (variant="light")
+ * - La cápsula de ícono lateral se superpone limpiamente al extremo derecho igual al PDF original
  */
 export function HyperShinyButton({
   children,
@@ -40,7 +39,8 @@ export function HyperShinyButton({
   sideIconOnClick,
 }: HyperShinyButtonProps) {
   const pillClasses = cn(
-    "inline-flex items-center justify-center gap-2 px-5 py-2.5 text-[13px] sm:text-[13.5px] font-medium tracking-[-0.01em] cursor-pointer select-none transition-transform",
+    "inline-flex items-center justify-center gap-2 py-2.5 text-[13.5px] sm:text-[14.5px] font-medium tracking-[-0.01em] cursor-pointer select-none transition-transform",
+    sideIcon ? "pl-5 pr-7" : "px-5",
     variant === "dark" ? "hyper-shiny-dark" : "hyper-shiny-light",
     className
   );
@@ -51,34 +51,35 @@ export function HyperShinyButton({
       target={target}
       rel={target === "_blank" ? "noopener noreferrer" : undefined}
       onClick={onClick}
-      whileHover={{ scale: 1.03 }}
+      whileHover={{ scale: 1.025 }}
       whileTap={{ scale: 0.96 }}
       className={pillClasses}
     >
       <span className="relative z-10 inline-flex items-center gap-1.5">
         {children}
-        {showChevron && <ChevronRight className="h-3.5 w-3.5 stroke-[2.3] opacity-90" />}
+        {showChevron && <ChevronRight className="h-3.5 w-3.5 stroke-[2.2] opacity-90" />}
       </span>
     </motion.a>
   ) : (
     <motion.button
       type="button"
       onClick={onClick}
-      whileHover={{ scale: 1.03 }}
+      whileHover={{ scale: 1.025 }}
       whileTap={{ scale: 0.96 }}
       className={pillClasses}
     >
       <span className="relative z-10 inline-flex items-center gap-1.5">
         {children}
-        {showChevron && <ChevronRight className="h-3.5 w-3.5 stroke-[2.3] opacity-90" />}
+        {showChevron && <ChevronRight className="h-3.5 w-3.5 stroke-[2.2] opacity-90" />}
       </span>
     </motion.button>
   );
 
   if (!sideIcon) return mainButton;
 
+  // Sculpted overlapping badge (-ml-3.5) matching PDF pages 2, 3, 4 & 5!
   const sideBaseClasses = cn(
-    "inline-flex h-[38px] min-w-[44px] items-center justify-center rounded-full px-3 shadow-[0_8px_20px_rgba(12,23,40,0.2)] cursor-pointer select-none transition-transform",
+    "relative z-20 -ml-3.5 inline-flex h-[42px] min-w-[48px] items-center justify-center rounded-[19px] px-3 shadow-[0_8px_22px_rgba(12,23,40,0.22)] cursor-pointer select-none transition-transform",
     sideIconClassName
   );
 
@@ -108,7 +109,7 @@ export function HyperShinyButton({
   );
 
   return (
-    <div className="inline-flex items-center gap-1.5">
+    <div className="inline-flex items-center">
       {mainButton}
       {sideEl}
     </div>

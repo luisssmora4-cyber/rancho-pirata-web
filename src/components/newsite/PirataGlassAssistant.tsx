@@ -15,13 +15,13 @@ interface ChatMessage {
 }
 
 /**
- * Pirata IA (Sección 1 — presente en TODAS las secciones):
- * - Aparece automáticamente después de 4 segundos de abrir la página.
- * - Diseño exacto al PDF: globo coral-rojo (#F63218) con cola inferior derecha, dos ojos blancos
- *   cápsula y burbuja blanca "Hi, Pirata." arriba a la izquierda.
- * - Ojos siguen suavemente el cursor (PC) o el toque (móvil).
- * - Cada vez que presionas cualquier parte de la página, los ojos se achican como un pestañeo vivo.
- * - Al presionarlo abre una ventana de conversación estilo Apple Messages con efecto cristal + blur.
+ * Pirata IA — 100% FIEL AL PDF ORIGINAL (p1_pirata.png):
+ * - Cuerpo squircle coral-rojo con halo luminoso suave airbrush en los bordes (#FF9F86 -> #FF3D20)
+ *   y cola inferior derecha en ángulo recto exacto al PDF.
+ * - Dos ojos blancos cápsula altos y gruesos centrados que siguen el cursor (PC) o toque (móvil)
+ *   y pestañean al presionar cualquier parte de la página.
+ * - Etiqueta blanca "Hi, Pirata." superpuesta exactamente en el borde superior izquierdo del personaje.
+ * - Aparece a los 4 segundos en todas las secciones y abre una ventana de conversación estilo Apple con cristal y blur.
  */
 export function PirataGlassAssistant({ lang }: PirataGlassAssistantProps) {
   const isEs = lang === "es";
@@ -44,7 +44,6 @@ export function PirataGlassAssistant({ lang }: PirataGlassAssistantProps) {
   const endRef = useRef<HTMLDivElement | null>(null);
   const blinkTimerRef = useRef<number | null>(null);
 
-  // Sync first greeting when toggling language if user hasn't chatted yet
   useEffect(() => {
     setMessages((prev) => {
       if (prev.length !== 1 || prev[0].from !== "pirata") return prev;
@@ -65,7 +64,7 @@ export function PirataGlassAssistant({ lang }: PirataGlassAssistantProps) {
     return () => window.clearTimeout(t);
   }, []);
 
-  // Track cursor/touch for eyes + blink whenever user presses anything on the page
+  // Eyes track cursor/touch + blink on ANY press on the page
   useEffect(() => {
     const updateEyes = (clientX: number, clientY: number) => {
       const el = orbRef.current;
@@ -74,10 +73,10 @@ export function PirataGlassAssistant({ lang }: PirataGlassAssistantProps) {
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
       const angle = Math.atan2(clientY - cy, clientX - cx);
-      const dist = Math.min(Math.hypot(clientX - cx, clientY - cy) / 140, 1);
+      const dist = Math.min(Math.hypot(clientX - cx, clientY - cy) / 145, 1);
       setEyeOffset({
-        x: Math.cos(angle) * 4.4 * dist,
-        y: Math.sin(angle) * 3.4 * dist,
+        x: Math.cos(angle) * 4.2 * dist,
+        y: Math.sin(angle) * 3.2 * dist,
       });
     };
 
@@ -100,8 +99,7 @@ export function PirataGlassAssistant({ lang }: PirataGlassAssistantProps) {
     window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("touchmove", onTouch, { passive: true });
 
-    // Subtle organic idle blink every ~4.6s
-    const idleBlink = window.setInterval(triggerBlink, 4600);
+    const idleBlink = window.setInterval(triggerBlink, 4700);
 
     return () => {
       window.removeEventListener("pointermove", onMove);
@@ -197,7 +195,7 @@ export function PirataGlassAssistant({ lang }: PirataGlassAssistantProps) {
     setInput("");
     window.setTimeout(() => {
       setMessages((prev) => [...prev, buildReply(clean)]);
-    }, 280);
+    }, 260);
   };
 
   const quickChips = isEs
@@ -206,79 +204,93 @@ export function PirataGlassAssistant({ lang }: PirataGlassAssistantProps) {
 
   return (
     <>
-      {/* Floating Mascot Button (Appears after 4s, exact PDF coral-red speech bubble + "Hi, Pirata.") */}
+      {/* EXACT PDF Pirata Mascot (soft glowing coral squircle + sharp right tail + overlapping "Hi, Pirata." pill) */}
       <AnimatePresence>
         {appeared && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.72, y: 26 }}
+            initial={{ opacity: 0, scale: 0.72, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.72, y: 26 }}
+            exit={{ opacity: 0, scale: 0.72, y: 24 }}
             transition={{ type: "spring", stiffness: 320, damping: 24 }}
-            className="fixed bottom-5 right-4 sm:bottom-7 sm:right-7 z-[75] pointer-events-none flex flex-col items-end"
+            className="fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-[75] pointer-events-none flex flex-col items-end"
           >
             <div className="relative pointer-events-auto">
-              {/* Crisp white floating badge "Hi, Pirata." perched top-left like nuevo_p01.png */}
+              {/* Crisp white "Hi, Pirata." pill overlapping top-left corner EXACTLY as in p1_pirata.png */}
               <AnimatePresence>
                 {!open && (
                   <motion.div
-                    initial={{ opacity: 0, y: 6, scale: 0.9 }}
+                    initial={{ opacity: 0, y: 5, scale: 0.92 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 4, scale: 0.9 }}
-                    transition={{ delay: 0.25, duration: 0.35 }}
-                    className="pointer-events-none absolute -top-3.5 -left-11 sm:-left-12 z-20 rounded-full bg-white px-2.5 py-1 text-[10.5px] sm:text-[11px] font-semibold tracking-[-0.01em] text-[#0C1728] shadow-[0_6px_18px_rgba(12,23,40,0.22)] whitespace-nowrap"
+                    exit={{ opacity: 0, y: 4, scale: 0.92 }}
+                    transition={{ delay: 0.2, duration: 0.3 }}
+                    className="pointer-events-none absolute -top-2.5 -left-10 sm:-left-11 z-20 rounded-full bg-white px-3 py-1 text-[11px] sm:text-[12px] font-bold tracking-[-0.02em] text-[#282120] shadow-[0_6px_18px_rgba(12,23,40,0.22)] whitespace-nowrap"
                   >
-                    {isEs ? "Hi, Pirata." : "Hi, Pirata."}
+                    Hi, Pirata.
                   </motion.div>
                 )}
               </AnimatePresence>
 
-              {/* Coral-Red Speech Bubble Character (#F63218) */}
+              {/* Exact Plump Soft-Glowing Coral Squircle Speech Bubble from PDF */}
               <motion.button
                 ref={orbRef}
                 type="button"
                 onClick={() => setOpen((v) => !v)}
                 aria-label={isEs ? "Abrir asistente Pirata IA" : "Open Pirata AI assistant"}
-                whileHover={{ scale: 1.07 }}
-                whileTap={{ scale: 0.93 }}
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.94 }}
                 animate={{ y: [0, -3, 0] }}
                 transition={{ y: { duration: 3.4, repeat: Infinity, ease: "easeInOut" } }}
-                className="relative flex h-[56px] w-[60px] sm:h-[62px] sm:w-[66px] items-center justify-center cursor-pointer select-none focus:outline-none drop-shadow-[0_14px_26px_rgba(246,50,24,0.42)]"
+                className="relative flex h-[66px] w-[66px] sm:h-[76px] sm:w-[76px] items-center justify-center cursor-pointer select-none focus:outline-none drop-shadow-[0_14px_26px_rgba(246,50,24,0.34)]"
               >
-                {/* Exact speech-bubble SVG silhouette matching nuevo_p01.png */}
                 <svg
-                  viewBox="0 0 72 68"
-                  className="absolute inset-0 h-full w-full"
+                  viewBox="0 0 124 124"
+                  className="absolute inset-0 h-full w-full overflow-visible"
                   aria-hidden="true"
                 >
                   <defs>
-                    <linearGradient id="pirataCoralGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#FF5336" />
-                      <stop offset="52%" stopColor="#F63218" />
-                      <stop offset="100%" stopColor="#DC230D" />
-                    </linearGradient>
+                    {/* Exact PDF airbrushed coral rim glow (soft peach outer edge -> vivid #FF3B1D core!) */}
+                    <radialGradient id="pirataExactBody" cx="50%" cy="46%" r="58%">
+                      <stop offset="0%" stopColor="#FF3B1D" />
+                      <stop offset="68%" stopColor="#FF4323" />
+                      <stop offset="86%" stopColor="#FF6B4D" />
+                      <stop offset="100%" stopColor="#FFA58C" />
+                    </radialGradient>
+                    <filter id="pirataInnerSoft" x="-10%" y="-10%" width="120%" height="120%">
+                      <feGaussianBlur in="SourceAlpha" stdDeviation="4.5" result="blur" />
+                      <feOffset dx="0" dy="0" />
+                      <feComposite in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="inner" />
+                      <feFlood floodColor="#FFC6B4" floodOpacity="0.88" />
+                      <feComposite in2="inner" operator="in" result="glow" />
+                      <feMerge>
+                        <feMergeNode in="SourceGraphic" />
+                        <feMergeNode in="glow" />
+                      </feMerge>
+                    </filter>
                   </defs>
+                  {/* Exact plump squircle silhouette with vertical-right bottom-right tail from p1_pirata.png */}
                   <path
-                    d="M36 4C17.2 4 4 15.8 4 31.8C4 47.6 17.2 59.2 36 59.2C43.2 59.2 49.8 57.5 55.2 54.6L66.8 62.8C67.9 63.6 69.3 62.4 68.7 61.1L63.8 49.8C66.6 44.7 68 38.5 68 31.8C68 15.8 54.8 4 36 4Z"
-                    fill="url(#pirataCoralGrad)"
+                    d="M62 6C22 6 8 20 8 54C8 88 22 103 60 103C66 103 71 102.5 76 101.8L102.5 116.5C103.8 117.2 105.2 116.3 105.2 114.8V94.5C113.5 85.5 117 72 117 54C117 20 102 6 62 6Z"
+                    fill="url(#pirataExactBody)"
+                    filter="url(#pirataInnerSoft)"
                   />
                 </svg>
 
-                {/* Two Expressive White Capsule Eyes that follow cursor & blink on page press */}
+                {/* Two Tall Thick Pure White Rounded Pill Eyes — exact proportions of p1_pirata.png */}
                 <div
-                  className="relative z-10 flex items-center gap-[9px] -mt-1 transition-transform duration-75"
+                  className="relative z-10 flex items-center gap-[12px] sm:gap-[14px] -mt-2 transition-transform duration-75"
                   style={{
                     transform: `translate3d(${eyeOffset.x}px, ${eyeOffset.y}px, 0)`,
                   }}
                 >
                   <motion.span
                     animate={{ scaleY: blinking ? 0.14 : 1 }}
-                    transition={{ duration: 0.12 }}
-                    className="block h-[16px] w-[7px] sm:h-[18px] sm:w-[7.5px] rounded-full bg-white shadow-[0_1px_6px_rgba(255,255,255,0.65)]"
+                    transition={{ duration: 0.11 }}
+                    className="block h-[23px] w-[10px] sm:h-[27px] sm:w-[11.5px] rounded-full bg-white shadow-[0_2px_6px_rgba(246,50,24,0.22)]"
                   />
                   <motion.span
                     animate={{ scaleY: blinking ? 0.14 : 1 }}
-                    transition={{ duration: 0.12 }}
-                    className="block h-[16px] w-[7px] sm:h-[18px] sm:w-[7.5px] rounded-full bg-white shadow-[0_1px_6px_rgba(255,255,255,0.65)]"
+                    transition={{ duration: 0.11 }}
+                    className="block h-[23px] w-[10px] sm:h-[27px] sm:w-[11.5px] rounded-full bg-white shadow-[0_2px_6px_rgba(246,50,24,0.22)]"
                   />
                 </div>
               </motion.button>
@@ -297,16 +309,16 @@ export function PirataGlassAssistant({ lang }: PirataGlassAssistantProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 18, scale: 0.94 }}
             transition={{ type: "spring", stiffness: 360, damping: 28 }}
-            className="fixed bottom-[88px] sm:bottom-[100px] right-3 left-3 sm:left-auto sm:right-7 sm:w-[376px] z-[85] overflow-hidden rounded-[30px] border border-white/55 bg-white/62 shadow-[0_28px_72px_rgba(12,23,40,0.34),inset_0_1px_1.5px_rgba(255,255,255,0.85)] backdrop-blur-3xl"
+            className="fixed bottom-[102px] sm:bottom-[118px] right-3 left-3 sm:left-auto sm:right-8 sm:w-[376px] z-[85] overflow-hidden rounded-[30px] border border-white/55 bg-white/62 shadow-[0_28px_72px_rgba(12,23,40,0.34),inset_0_1px_1.5px_rgba(255,255,255,0.85)] backdrop-blur-3xl"
             style={{ WebkitBackdropFilter: "blur(36px) saturate(180%)" }}
           >
             {/* Apple Frosted Glass Top Bar */}
             <div className="flex items-center justify-between border-b border-[#0C1728]/10 bg-white/45 px-4 py-3 backdrop-blur-xl">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F63218] shadow-[0_4px_12px_rgba(246,50,24,0.36)]">
-                  <span className="flex items-center gap-[3.5px]">
-                    <span className="h-[8px] w-[3px] rounded-full bg-white" />
-                    <span className="h-[8px] w-[3px] rounded-full bg-white" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF6B4D] via-[#F63218] to-[#FF3B1D] shadow-[0_4px_12px_rgba(246,50,24,0.36)]">
+                  <span className="flex items-center gap-[4px]">
+                    <span className="h-[10px] w-[4px] rounded-full bg-white" />
+                    <span className="h-[10px] w-[4px] rounded-full bg-white" />
                   </span>
                 </span>
                 <div>
@@ -315,7 +327,7 @@ export function PirataGlassAssistant({ lang }: PirataGlassAssistantProps) {
                   </div>
                   <div className="flex items-center gap-1.5 text-[10.5px] font-medium text-[#0C1728]/60">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                    <span>{isEs ? "Concierge · Los Roques" : "Concierge · Los Roques"}</span>
+                    <span>Concierge · Los Roques</span>
                   </div>
                 </div>
               </div>
