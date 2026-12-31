@@ -146,7 +146,8 @@ export function UbicacionLanchaSection({ lang }: UbicacionLanchaSectionProps) {
             <SwipeActionPill
               label={isEs ? "Desliza. Alquila tu lancha" : "Slide. Charter your boat"}
               handleColor="#0A32A0"
-              rightIcon={<PdfBoatIcon className="h-[25px] w-auto" />}
+              rightIcon={<PdfBoatIcon className="h-[20px] sm:h-[25px] w-auto" />}
+              labelPaddingClassName="pl-[66px] pr-[68px] sm:pl-[74px] sm:pr-[80px]"
               onComplete={handleBoatSwipeComplete}
             />
           </div>

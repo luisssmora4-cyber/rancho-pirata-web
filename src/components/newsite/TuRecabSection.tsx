@@ -441,7 +441,8 @@ export function TuRecabSection({ lang, onOpenLightbox }: TuRecabSectionProps) {
               <SwipeActionPill
                 label={isEs ? "Desliza obtén tu recab" : "Slide get your recap"}
                 handleColor="#F63218"
-                rightIcon={<PdfKeyIcon className="h-[22px] w-[22px] text-[#0C1728]" />}
+                rightIcon={<PdfKeyIcon className="h-[21px] w-[21px] text-[#0C1728]" />}
+                labelPaddingClassName="pl-[66px] pr-[42px] sm:pl-[74px] sm:pr-[54px]"
                 onComplete={() => void renderRecapCard(bgIdx)}
                 className="flex-1"
               />

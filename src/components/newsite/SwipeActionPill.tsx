@@ -10,6 +10,7 @@ interface SwipeActionPillProps {
   rightIcon: ReactNode;
   onComplete: () => void;
   className?: string;
+  labelPaddingClassName?: string;
 }
 
 /**
@@ -25,6 +26,7 @@ export function SwipeActionPill({
   rightIcon,
   onComplete,
   className,
+  labelPaddingClassName = "pl-[68px] pr-[52px] sm:pl-[74px] sm:pr-[64px]",
 }: SwipeActionPillProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [dragX, setDragX] = useState(0);
@@ -34,8 +36,8 @@ export function SwipeActionPill({
   const maxTravelRef = useRef(190);
 
   // Exact PDF left colored pill width at rest (matches p3_swipe_bar.png & p6_recab_swipe.png!)
-  const REST_FILL_W = 68;
-  const RIGHT_ICON_RESERVE = 64;
+  const REST_FILL_W = 62;
+  const RIGHT_ICON_RESERVE = 60;
 
   const computeMaxTravel = () => {
     const w = trackRef.current?.clientWidth || 320;
@@ -94,7 +96,10 @@ export function SwipeActionPill({
     >
       {/* Center prompt label (fades smoothly as the solid colored pill sweeps over it) */}
       <div
-        className="pointer-events-none absolute inset-0 flex items-center justify-center pl-[74px] pr-[68px] text-[12px] sm:text-[12.5px] font-medium tracking-[-0.01em] text-[#0C1728] transition-opacity duration-150"
+        className={cn(
+          "pointer-events-none absolute inset-0 flex items-center justify-center text-[11px] sm:text-[12.5px] font-medium tracking-[-0.015em] text-[#0C1728] transition-opacity duration-150",
+          labelPaddingClassName
+        )}
         style={{ opacity: Math.max(0, 1 - progress * 1.45) }}
       >
         <span className="truncate">{label}</span>
@@ -103,7 +108,7 @@ export function SwipeActionPill({
       {/* Exact PDF Right Icon (Sport Motorboat or Thick Diagonal Key) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center text-[#0C1728] transition-transform duration-200"
+        className="pointer-events-none absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center text-[#0C1728] transition-transform duration-200"
         style={{
           transform: `translateY(-50%) scale(${completed ? 1.14 : 1})`,
         }}
